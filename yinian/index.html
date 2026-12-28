@@ -312,6 +312,59 @@ html:lang(en) #lamp span{display:none}html:lang(en) #lamp:not(.lit) svg{display:
 @media(max-width:355px){html:lang(en) .tools #lamp.lit:after{display:none}}
 @media(max-width:650px){body.hasLotus #hint,body.hasLotus #gardenToast{top:55.7%;font-size:13px}}
 @media(max-width:520px){body.hasLotus #hint:lang(en){letter-spacing:0;font-size:12px}}
+/* 信灯只在有未拆的到期信件时亮起。 */
+#postLight[hidden],body.still #postLight{display:none}
+#postLight{position:absolute;pointer-events:auto;left:75%;top:64%;transform:translate(-50%,-50%);padding:0 8px;flex-direction:column;gap:0;color:#ffe2a4;text-shadow:0 1px 5px #071721;font-size:14px;letter-spacing:.1em;line-height:1.3}
+#postLight svg,.sealed svg{width:90px;height:66px;stroke:none;overflow:visible}
+#postLight svg{animation:floatPost 5.8s ease-in-out infinite}
+#postLight:hover svg,#postLight:focus-visible svg{filter:brightness(1.2)}
+#postLight:not([hidden])~#hint{opacity:0}
+#book{position:relative}
+#book.arrival:after{content:"";width:6px;height:6px;position:absolute;top:5px;right:1px;background:#ffda8a;border-radius:50%;box-shadow:0 0 9px #ffbf63}
+@keyframes floatPost{50%{transform:translateY(-3px) rotate(1.8deg)}}
+@media(max-width:900px){
+ #postLight{left:72%;top:62%;flex-direction:row;padding:0 6px;font-size:13px}
+ #postLight svg{width:68px;height:50px}
+}
+@media(max-width:900px) and (max-height:715px){#postLight{top:59%;left:69%}#postLight svg{width:57px;height:44px}}
+@media(prefers-reduced-motion:reduce){#postLight svg{animation:none}}
+.postForm input{min-width:0;max-width:100%;min-height:46px}
+.postForm textarea{min-height:135px}
+.postForm .hint{margin-block:8px}
+.postSwitch{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 0;min-height:44px;font-size:15px;letter-spacing:.02em}
+.postSwitch:before{content:"";flex:none;display:block;border-radius:50%;width:13px;height:13px;border:1px solid var(--muted)}
+.postSwitch[aria-checked=true]:before{border-color:var(--gold);background:var(--gold);box-shadow:inset 0 0 0 3px #142a3b,0 0 9px #fad79144}
+.sealed svg{margin:0 auto 7px;width:110px;height:80px}
+.sealed .tag{margin:5px auto 20px}
+.postWhen{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.postWhen input{margin:0;padding:6px 10px;width:auto;min-width:7em;max-width:100%;min-height:44px}
+.postPlan{border-block:1px solid var(--line);padding-block:16px;margin:12px 0;text-align:left}
+.postPlan a{display:flex;gap:10px;align-items:center;justify-content:center;text-decoration:none;line-height:1.5;text-align:center;letter-spacing:.04em}
+.postPlan a svg{width:20px;height:20px}
+.postPlan .hint{margin:10px 0 14px}
+.postPlan [role=status]:empty{display:none}
+.postPlan [role=status]{margin:10px 0 0;color:var(--gold)}
+.newPost,.postReply{color:var(--gold)}
+.postReply{padding:8px 0;min-height:44px;font-size:15px}
+.postReply+button{display:block}
+.letterPaper{padding:5px 0 3px;border-left:1px solid #edcf9966;padding-left:16px;margin:14px 0}
+.letterPaper .tag{font-size:14px;margin:0}
+.letterPaper .entry{margin-bottom:5px}
+@media(max-width:400px){.postPlan a{padding-inline:10px}.postWhen{font-size:15px}.postForm textarea{height:145px}}
+#postLight{width:max-content;white-space:nowrap}
+#postLight:not([hidden])~#hint{visibility:hidden}
+@media(max-height:760px),(max-width:490px){
+ #panel:is(:has(.sealed),:has(.postForm)){padding-block:14px 18px}
+ dialog:is(:has(.sealed),:has(.postForm)) .bar{padding-block:8px}
+ #panel:is(:has(.sealed),:has(.postForm)) .actions{margin-top:12px}
+ .sealed svg{height:60px;width:82px;margin-bottom:0}
+ .sealed .tag{margin:0 auto 8px}
+ .sealed .hint{margin:8px 0;text-wrap:balance}
+ .postForm input{margin:6px 0}
+ .postForm textarea{margin:8px 0;height:clamp(122px,21dvh,175px);min-height:110px}
+ .postForm .hint,.postPlan .hint{line-height:1.55;margin-block:6px 10px}
+ .postPlan{padding-block:12px}
+}
 </style>
 </head>
 <body>
@@ -327,6 +380,27 @@ html:lang(en) #lamp span{display:none}html:lang(en) #lamp:not(.lit) svg{display:
 <section class="hero"><h1 id="title">此刻，心在何处？</h1>
 <button class="invite" id="first"><span>说说此刻的心事</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></section>
 <nav aria-label="静心练习"></nav>
+<button id="postLight" hidden>
+<svg viewBox="0 0 96 70" aria-hidden="true">
+ <defs>
+  <radialGradient id="postGlow"><stop stop-color="#ffdda0" stop-opacity=".75"/><stop offset=".54" stop-color="#ffb461" stop-opacity=".27"/><stop offset="1" stop-color="#ffa65c" stop-opacity="0"/></radialGradient>
+  <linearGradient id="postGold" x2="0" y2="1"><stop stop-color="#fffada"/><stop offset=".48" stop-color="#ffd286"/><stop offset="1" stop-color="#cf7043"/></linearGradient>
+ </defs>
+ <circle cx="48" cy="32" r="48" fill="url(#postGlow)"/>
+ <g stroke="#ffcf82" fill="none" stroke-width=".9">
+  <ellipse cx="48" cy="50" rx="36" ry="4" opacity=".48"/>
+  <path d="M22 56q24 4 52 0M37 60h21M43 64h10" stroke-width="1.7" opacity=".55"/>
+ </g>
+ <path d="M48 2C53 12 60 14 55 23Q48 30 41 23C37 15 46 13 48 2" fill="url(#postGold)"/>
+ <path d="M48 12Q56 25 48 24Q41 24 48 12" fill="#fffbea"/>
+ <g fill="url(#postGold)" stroke="#fff0bb" stroke-width="1.1" stroke-linejoin="round">
+  <path d="M48 48Q24 51 13 29Q32 28 48 48M48 48Q72 51 83 29Q64 28 48 48"/>
+  <path d="M48 48Q26 47 25 18Q47 25 48 48M48 48Q70 47 71 18Q49 25 48 48"/>
+  <rect x="31" y="24" width="34" height="21" rx="2" fill="#ffe7ac"/>
+  <path d="M31 44l17-14 17 14M31 25l17 12 17-12" fill="#fff1c9" stroke="#bb7841"/>
+  <path d="M48 49Q33 50 24 36Q38 36 48 49Q58 36 72 36Q63 50 48 49"/>
+ </g>
+</svg><span></span></button>
 <div id="gardenToast" role="status"></div><div id="hint" aria-hidden="true"></div></main>
 <div id="ripple"><i></i><i></i><i></i></div>
 <dialog id="pop" aria-labelledby="heading"><div class="bar"><div class="head" id="heading"></div><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><section id="panel"></section><p id="notice" role="status"></p></dialog>
@@ -544,7 +618,6 @@ const translations={
   "请选择一种心情。": "Choose a mood first.",
   "想在哪一天拆信？": "When would you like to open this letter?",
   "亲爱的未来的我，": "Dear future me,",
-  "到期后，用同一浏览器回到「手记」拆信，不会收到邮件或提醒。封存仅在页面内生效，不是加密锁。": "Return to your journal in this browser on or after that day. There’s no email or reminder. The seal only hides the letter on this page.",
   "封存这封信": "Seal letter",
   "请选明天或以后的日期。": "Choose tomorrow or a later date.",
   "关于一念": "About YINIAN",
@@ -634,6 +707,7 @@ function toggleQuiet(){
 click('moon',toggleQuiet);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('still'))toggleQuiet()});
 function updateLanguage(){
+ refreshPost();
  updateGardenTools();
  document.documentElement.lang=english?'en':'zh-CN';
  document.title=t('一念 YINIAN · 月下观心');
@@ -805,11 +879,13 @@ function records(){
 function commit(items){localStorage.setItem(key,JSON.stringify(items))}
 function save(type,body,more={}){
  if(!body.trim())return warn(t('先写几个字吧。'));
+ let entry;
  try{
- let rows=records();rows.unshift({id:Date.now()+'-'+Math.random(),type,body:body.trim(),date:day(),...more});commit(rows)
+ let rows=records();entry={id:Date.now()+'-'+Math.random(),type,body:body.trim(),date:day(),...more};rows.unshift(entry);commit(rows)
  }catch{return warn(t('保存失败，请检查浏览器存储权限和剩余空间。文字还在这里。'))}
  completePractice(type,type!==0&&!more.moodOnly||type===0&&more.verseIndex===undefined);
- wave(type===7?t('信已封好，来日再见。'):t('已收进手记。'))
+ if(type===7)return sealedLetter(entry);
+ wave(t('已收进手记。'))
 }
 
 // 按本地日期轮换的短偈。每条内容中的换行对应分行显示。
@@ -1058,27 +1134,167 @@ function mood(){
  $$('.chip').forEach(b=>b.onclick=()=>{selected=b.textContent;notice.textContent='';$$('.chip').forEach(el=>{el.classList.toggle('selected',el===b);el.setAttribute('aria-pressed',el===b)})});
  click('record',()=>selected?save(5,$('#words').value.trim()||selected,{mood:selected,moodOnly:!$('#words').value.trim()}):warn(t('请选择一种心情。')))
 }
-function mail(){
- show(7,'<label for="opening">'+t('想在哪一天拆信？')+'</label><input type="date" id="opening" min="'+day(1)+'" value="'+day(30)+'">'+space(t('亲爱的未来的我，'),5)+'<p class="hint">'+t('到期后，用同一浏览器回到「手记」拆信，不会收到邮件或提醒。封存仅在页面内生效，不是加密锁。')+'</p><p class="hint">'+localHint()+'</p>'+buttons(action(t('封存这封信'),'seal')));
- click('seal',()=>{let date=$('#opening');if(!date.value||!date.checkValidity()||date.valueAsNumber<Date.parse(day(1)))return warn(t('请选明天或以后的日期。'));save(7,$('#words').value,{opens:date.value})})
+// 只在原浏览器内检查来信。日历文件不包含正文、回信、个人标识或查询参数。
+const isDue=e=>e.type===7&&e.opens&&e.opens<=day()&&!e.readOn&&e.lamp!==false;
+function refreshPost(){
+ let count=0;try{count=records().filter(isDue).length}catch{}
+ const light=$('#postLight');
+ light.hidden=!count;$('#book').classList.toggle('arrival',!!count);
+ const title=bilingual('你有 '+count+' 封来信，轻点拆阅',count===1?'Open your letter':'Open your '+count+' letters');
+ light.title=title;light.setAttribute('aria-label',title);
+ txt('#postLight span',bilingual('来信',count===1?'Letter':'Letters')+(count>1?' · '+count:''))
 }
-
+function openPost(){
+ let due;try{due=records().filter(isDue)}catch{return journal()}
+ if(!due.length){refreshPost();return journal()}
+ journal(due.length===1?due[0].id:null,true)
+}
+click('postLight',openPost);
+function postSwitch(initial){
+ const btn=document.createElement('button');
+ btn.className='postSwitch';btn.setAttribute('role','switch');
+ btn.setAttribute('aria-checked',String(initial));
+ btn.textContent=bilingual('到期时，在湖面点亮信灯','Light a lantern on that day');
+ btn.onclick=()=>btn.setAttribute('aria-checked',String(btn.getAttribute('aria-checked')!=='true'));
+ return btn
+}
+function mail(){
+ show(7,'<div class="postForm"><label for="opening">'+t('想在哪一天拆信？')+'</label><input type="date" id="opening" min="'+day(1)+'" max="9999-12-31" value="'+day(30)+'">'+space(t('亲爱的未来的我，'),4)+
+ '<div id="postOptions"></div><p class="hint">'+bilingual('封好后可添加日历提醒。请用这台设备的同一浏览器，回到这个网址拆信。','Add a calendar reminder after sealing. Return here in this browser on this device.')+'</p><p class="hint">'+localHint()+'</p></div>'+buttons(action(t('封存这封信'),'seal')));
+ const toggle=postSwitch(true);$('#postOptions').append(toggle);
+ click('seal',()=>{
+  const date=$('#opening');
+  if(!date.value||!date.checkValidity()||date.valueAsNumber<Date.parse(day(1)))return warn(t('请选明天或以后的日期。'));
+  save(7,$('#words').value,{opens:date.value,lamp:toggle.getAttribute('aria-checked')==='true'})
+ })
+}
+function sealedLetter(e){
+ const heading=bilingual('信已封好','Your letter is sealed');
+ show(7,'<div class="sealed center"><h2>'+heading+'</h2><p class="tag"></p><p class="hint">'+
+ (e.lamp?bilingual('到那天，湖上会有一盏灯等你。','Come back that day. A lantern will be waiting on the lake.'):bilingual('到那天，回到「手记」拆信。','Come back that day to open it in your journal.'))+
+ '</p></div><div id="postAdd"></div>'+buttons(action(bilingual('回到湖边','Back to the lake'),'lakeReturn','alt')));
+ const art=$('#postLight svg').cloneNode(true);
+ for(const id of ['postGlow','postGold']){
+  art.querySelector('#'+id).id=id+'Seal';
+  art.querySelectorAll('[fill="url(#'+id+')"]').forEach(el=>el.setAttribute('fill','url(#'+id+'Seal)'))
+ }
+ $('.sealed').prepend(art);
+ txt('.sealed .tag',bilingual('拆信日 · ','Open on ')+e.opens);
+ $('#postAdd').append(postPlan(e));
+ click('lakeReturn',()=>wave(t('信已封好，来日再见。')))
+}
+function makeCalendar(e,time){
+ if(!/^\d{4}-\d\d-\d\d$/.test(e.opens)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))throw Error('date');
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ const start=e.opens.replaceAll('-','')+'T'+time.replace(':','')+'00';
+ const title=bilingual('一念 · 你有一封来信','YINIAN · A letter awaits');
+ const url=location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):'';
+ const note=bilingual('请用写信时的设备和浏览器，回到一念的「手记」拆信。','Open your journal in the same browser and on the same device you used to write this letter.');
+ const esc=str=>str.replace(/[\\;,]/g,m=>'\\'+m).replace(/\r?\n/g,'\\n');
+ const encoder=new TextEncoder();
+ function fold(str){
+  let line='',length=0;
+  for(const c of str){
+   const n=encoder.encode(c).length;
+   if(length+n>75){line+='\r\n ';length=1}
+   line+=c;length+=n
+  }
+  return line
+ }
+ const uid=String(e.id).replace(/[^A-Za-z0-9.-]/g,'').slice(0,64);
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//YINIAN//Future Letter//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+ 'UID:letter-'+uid+'@yinian.local','DTSTAMP:'+stamp,'DTSTART:'+start,'DURATION:PT10M','TRANSP:TRANSPARENT','CLASS:PRIVATE',
+ 'SUMMARY:'+esc(title),'DESCRIPTION:'+esc(note+(url?'\n'+url:'')),...(url?['URL:'+url]:[]),
+ 'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+esc(title),'END:VALARM','END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n')
+}
+function postPlan(e){
+ const plan=document.createElement('div');plan.className='postPlan';
+ plan.innerHTML='<label class="postWhen">'+bilingual('拆信日提醒时间','Reminder time')+'<input type="time" value="09:00" required></label>'+
+ '<p class="hint">'+bilingual('打开下载的 .ics 文件，在日历中确认添加和通知时间。不含信件正文。','Open the .ics file in your calendar and confirm the alert time. Your letter stays out of the file.')+'</p>'+
+ '<a class="btn" href="#" download="YINIAN.ics"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 2v6m-3-3h6"/></svg>'+bilingual('添加到日历','Add to calendar')+'</a><p class="hint" role="status"></p>';
+ const a=plan.querySelector('a'),time=plan.querySelector('input'),status=plan.querySelector('[role=status]');
+ a.onclick=ev=>{
+  if(!time.reportValidity()){ev.preventDefault();return}
+  try{
+   const blob=new Blob([makeCalendar(e,time.value)],{type:'text/calendar;charset=utf-8'});
+   const url=URL.createObjectURL(blob);a.href=url;a.download='YINIAN-'+e.opens+'.ics';
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+   status.textContent=bilingual('请在日历里确认提醒已开启。删除本地信件时，也请在日历里单独取消提醒。','Check that alerts are enabled in your calendar. If you delete the letter, remove the event there too.')
+  }catch{ev.preventDefault();status.textContent=bilingual('无法创建日历文件，请手动添加提醒。','Unable to create a calendar file. Please set a reminder manually.')}
+ };
+ return plan
+}
+function replyTo(e){
+ show(7,'<h2>'+bilingual('给过去的自己回信','Reply to your past self')+'</h2><div class="letterPaper"><p class="tag"></p><p class="entry"></p></div>'+
+ space(bilingual('那时的我，见字如面。','Dear past me,'),4)+'<p class="hint">'+bilingual('回信会和原信一起保存在手记里。','Your reply stays with this letter in your journal.')+localHint()+'</p>'+buttons(action(bilingual('收好回信','Save reply'),'saveReply')));
+ txt('.letterPaper .tag',e.date);txt('.letterPaper .entry',e.body);
+ click('saveReply',()=>{
+  const words=$('#words').value.trim();
+  if(!words)return warn(t('先写几个字吧。'));
+  try{
+   const rows=records(),original=rows.find(x=>x.id===e.id&&x.type===7);
+   if(!original||original.reply||original.opens>day())return warn(bilingual('原信已变动，请先复制文字，再回到手记查看。','The letter has changed. Copy your reply before returning to your journal.'));
+   original.reply={body:words,date:day()};commit(rows)
+  }catch{return warn(t('保存失败，请检查浏览器存储权限和剩余空间。文字还在这里。'))}
+  journal(e.id)
+ })
+}
 // 用 textContent 读取用户原文。未来信按本地日期展示，未做加密。
-function journal(){
+function journal(focusId=null,inbox=false){
  let data,unavailable=false;try{data=records()}catch{data=[];unavailable=true}
  show(8,'<p class="hint">'+localHint()+'</p><div id="entries"></div><div class="rule"></div><details><summary style="cursor:pointer;letter-spacing:.08em">'+t('关于一念')+'</summary><p class="hint">'+t('一念 YINIAN · 月下观心')+'</p><p class="hint">'+t('八项练习都可免费使用。你写的内容留在你的设备上。树洞内容不会写入本地存储。未来信请在约定的日子回到这里拆阅。')+'</p><p class="hint">'+t('保存网页源码不包含个人记录。下载后可用浏览器打开，或用文本编辑器修改。')+'</p><a href="./index.html" download="YINIAN.html">'+t('下载完整源码 (.html)')+'</a></details>');
+ refreshPost();
+ if(inbox)data=data.filter(isDue);
+ if(inbox){
+  $('#heading').textContent=bilingual('一念 · 来信','Letters from the past');
+  const all=document.createElement('button');all.className='postReply';all.textContent=bilingual('查看全部手记','All journal entries');all.onclick=()=>journal();$('#entries').after(all)
+ }
  if(!data.length)txt('#entries',unavailable?t('手记暂时无法读取，请检查浏览器存储设置。'):t('这里还没有记录。写完一段话，选「存入手记」，就能在这里重读。'));
  data.forEach(e=>{
  let locked=e.opens&&e.opens>day(),item=document.createElement('section');item.style.borderBottom='1px solid var(--line)';
  const head=document.createElement('button');head.className='tile';head.style.borderBottom='0';head.style.fontSize='15px';
  let name=e.type===7?(locked?t('信笺 · ')+e.opens+t(' 可拆'):t('未来信 · 可以拆阅')):t(sectionKeys[e.type])+(e.mood?' · '+translateLabel(e.mood):'');
+ if(e.type===7&&e.readOn&&!locked)name=bilingual('未来信 · 已拆阅','Letter · Opened');
+ if(isDue(e))head.classList.add('newPost');
  head.textContent=e.date+'　'+name;head.setAttribute('aria-expanded','false');head.insertAdjacentHTML('beforeend',go);
  let detail=document.createElement('div');detail.hidden=true;
  if(!locked&&e.prompt){let p=document.createElement('p');p.className='tag';p.textContent=translateLabel(e.prompt);detail.append(p)}
  let content=document.createElement('p');content.className='entry';content.textContent=locked?t('这封信还在路上。请在 ')+e.opens+t(' 或之后回来。'):e.moodOnly?translateLabel(e.mood):Number.isInteger(e.verseIndex)&&poems[e.verseIndex]?t(poems[e.verseIndex]):e.body;detail.append(content);
- let del=document.createElement('button');del.className='delete';del.textContent=t('删除这条记录');del.onclick=()=>{if(confirm(t('删除后无法恢复，确定删除吗？'))){try{commit(records().filter(x=>x.id!==e.id));journal()}catch{warn(t('删除失败，请检查浏览器存储权限。'))}}};
- head.onclick=()=>{detail.hidden=!detail.hidden;head.setAttribute('aria-expanded',!detail.hidden)};
- detail.append(del);item.append(head,detail);$('#entries').append(item)
+ if(e.type===7&&locked){
+  const toggle=postSwitch(e.lamp!==false);
+  toggle.onclick=()=>{
+   try{
+    const rows=records(),original=rows.find(x=>x.id===e.id);
+    if(!original)return journal();
+    original.lamp=toggle.getAttribute('aria-checked')!=='true';commit(rows);
+    toggle.setAttribute('aria-checked',String(original.lamp));refreshPost()
+   }catch{warn(bilingual('设置未保存，请检查浏览器存储权限。','Unable to save. Check your browser storage settings.'))}
+  };
+  detail.append(toggle,postPlan(e))
+ }else if(e.type===7){
+  if(e.reply){
+   const paper=document.createElement('div');paper.className='letterPaper';
+   paper.innerHTML='<p class="tag"></p><p class="entry"></p>';
+   paper.firstChild.textContent=bilingual('回信 · ','Reply · ')+e.reply.date;
+   paper.lastChild.textContent=e.reply.body;detail.append(paper)
+  }else{
+   const answer=document.createElement('button');answer.className='postReply';answer.textContent=bilingual('给过去的自己回信','Reply to your past self');answer.onclick=()=>replyTo(e);detail.append(answer)
+  }
+ }
+ let del=document.createElement('button');del.className='delete';del.textContent=t('删除这条记录');del.onclick=()=>{if(confirm(e.type===7?bilingual('删除这封信及其回信？已添加的日历提醒需在日历里另行取消。','Delete this letter and any reply? Remove any calendar reminder separately.'):t('删除后无法恢复，确定删除吗？'))){try{commit(records().filter(x=>x.id!==e.id));journal()}catch{warn(t('删除失败，请检查浏览器存储权限。'))}}};
+ head.onclick=()=>{
+  if(e.type===7&&!!locked!==(e.opens>day()))return journal(e.id);
+  detail.hidden=!detail.hidden;head.setAttribute('aria-expanded',String(!detail.hidden));
+  if(e.type!==7||locked||detail.hidden||e.readOn)return;
+  try{
+   const rows=records(),original=rows.find(x=>x.id===e.id);
+   if(!original)return journal();
+   original.readOn=day();commit(rows);e.readOn=original.readOn;refreshPost();
+   head.classList.remove('newPost');head.firstChild.nodeValue=e.date+'　'+bilingual('未来信 · 已拆阅','Letter · Opened')
+  }catch{warn(bilingual('拆信状态未保存，下次仍可能提醒。','Read status could not be saved. The lantern may appear again.'))}
+ };
+ detail.append(del);item.append(head,detail);$('#entries').append(item);
+ if(focusId&&e.id===focusId){head.click();head.focus({preventScroll:true});head.scrollIntoView({block:'nearest'})}
  })
 }
 function openSection(n){
@@ -1187,15 +1403,19 @@ function openLamp(){
 }
 function refreshDay(){
  if(day()===latestDay)return;
+ refreshPost();
+ if(pop.open&&$('#entries'))journal();
  const next=activeWeather();if(next!==weather){weather=next;sky()}
  updateGardenTools();
  if(pop.open&&$('.lampHead'))openLamp()
 }
 function startGarden(){
  lamp.onclick=openLamp;sceneButton.onclick=openSeasons;
+ window.addEventListener('pageshow',refreshPost);
  setInterval(refreshDay,30000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay()});
  window.addEventListener('storage',e=>{
+  if(e.key===key||e.key===null)refreshPost();
   if(e.key==='yinian:garden-v1'||e.key===null){
    garden=loadGarden();updateGardenTools();drawScene(performance.now());if(pop.open&&$('.lampHead'))openLamp()
   }
