@@ -450,20 +450,41 @@ button.logo{padding:0;text-align:left;letter-spacing:normal}
 .ways small{display:block;letter-spacing:.025em;line-height:1.55}
 #panel:has(.ways){padding-block:8px 18px}
 .returnLink{font-size:15px;display:flex;margin:12px auto 0;color:var(--gold)}
-dialog:has(.welcome){width:min(390px,88%);background:linear-gradient(160deg,#19364cdb,#091e31e0);backdrop-filter:blur(11px);box-shadow:0 10px 70px #00101e44;text-align:center;border-color:#f3e1b74f;border-radius:22px;margin:auto;top:10svh;max-height:84svh;overflow-x:hidden}
-dialog:has(.welcome)::backdrop{backdrop-filter:none;background:#03172915}
+/* 月下欢迎页。让山水贯穿文字，局部压暗天际线以保留对比度。 */
+dialog:has(.welcome){
+ width:100%;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;
+ padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;
+ text-align:center;overflow-x:hidden;overscroll-behavior:contain
+}
+dialog:has(.welcome)::backdrop{
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+ background:linear-gradient(180deg,transparent 23%,#03162717 33%,#03182c5c 52%,#04172a47 64%,transparent 85%)
+}
 body:has(.welcome) .home :is(.hero,nav,#hint,#postLight,.tools){visibility:hidden}
-dialog:has(.welcome) .bar{background:none;border:none;padding:0;position:absolute;top:9px;right:10px}
+dialog:has(.welcome) .bar{position:absolute;top:max(calc(env(safe-area-inset-top) + 4px),3.6svh);right:max(env(safe-area-inset-right),4%);padding:0;background:transparent;border:0}
 dialog:has(.welcome) .head{position:absolute;overflow:hidden;clip-path:inset(100%);width:1px;height:1px}
-.welcome{padding:7px 0 0}
-.welcome .eyebrow{font:12px Georgia;color:#f1d6a3;letter-spacing:.3em}
-.welcome h2{font-size:27px;letter-spacing:.13em;margin:8px 0 17px}
-.welcome h2:lang(en){letter-spacing:0;font-size:24px}
-.welcome p{line-height:2;letter-spacing:.045em;font-size:16px}
-.welcome p+p{margin:12px auto 23px;color:#f2dfba;font-size:15px}
-.welcome .btn{min-width:148px}
-#enter:focus-visible{outline:none}
-.welcome:has(:focus-visible) .btn:active{outline:2px solid var(--gold)}
+dialog:has(.welcome) .close{width:44px;height:44px;color:#ecf4f6d4}
+dialog:has(.welcome) .close svg{width:21px;height:21px;stroke-width:1.15}
+#panel:has(.welcome){padding:33svh 14px max(24px,env(safe-area-inset-bottom));animation:none}
+.welcome{margin:auto;max-width:460px;text-shadow:0 2px 8px #001528b0,0 0 24px #08223988}
+.welcome .eyebrow{font:12px/1.5 Georgia,serif;color:#f4deb1;letter-spacing:.32em;padding-left:.32em}
+.welcome h2{font-size:clamp(24px,6.3vw,30px);letter-spacing:.14em;padding-left:.14em;line-height:1.55;margin:clamp(6px,1svh,14px) 0 clamp(14px,2.4svh,28px);color:var(--ivory)}
+.welcome h2:lang(en){letter-spacing:.02em;padding-left:0;font-size:24px}
+.welcome p{line-height:2.05;letter-spacing:.055em;font-size:16px;color:#f6f5ed}
+.welcome p+p{margin:clamp(12px,2.1svh,24px) auto clamp(22px,4.2svh,44px);color:#ffeac3;font-size:15px}
+.welcome #enter{min-height:46px;min-width:144px;letter-spacing:.16em;padding:7px 24px;color:var(--ivory);border:1px solid #fbe9bf8c;background:#09243a38;text-shadow:0 1px 5px #001526;box-shadow:none}
+.welcome #enter:hover,.welcome #enter:active{background:#fff0c21f;border-color:#ffe9b7ce}
+.welcome #enter:focus-visible{outline:1px solid #fff0c0;outline-offset:5px}
+@media(max-height:810px){
+ #panel:has(.welcome){padding-top:clamp(177px,calc(55svh - 172px),32svh)}
+ .welcome h2{font-size:24px;margin:6px 0 12px}
+ .welcome p{line-height:1.85}
+ .welcome p+p{margin-top:clamp(22px,3.7svh,30px)}
+}
+@media(max-height:540px){
+ #panel:has(.welcome){padding-top:170px}
+ dialog:has(.welcome)::backdrop{background:linear-gradient(transparent 18%,#00172b5c 54%,#00172b70)}
+}
 #bud{width:min(72vw,270px,33dvh);top:64%}
 #bud canvas{filter:sepia(.32) saturate(1.32) drop-shadow(0 0 7px #ffe1bb2b)}
 .hero.after h1{font-size:clamp(20px,2.1vw,32px);padding:0 5%;letter-spacing:.05em;text-wrap:balance}
@@ -503,18 +524,14 @@ body.shared .home{visibility:hidden}
  .hero.after .next{gap:3px 6px;margin-top:10px}
  .hero.after .next button{font-size:14px;padding:5px 6px}
  .welcome p{letter-spacing:0}
- #panel:has(.welcome){padding-inline:14px}
  .pondFlower svg{max-width:22vw}
  .shoreIntro p{font-size:15px}
  #bud{width:min(66vw,31dvh)}
 }
-@media(max-height:670px){.welcome{padding:0}.welcome p{line-height:1.75}.welcome h2{margin:4px auto 10px}.welcome p+p{margin:8px auto 12px}dialog:has(.welcome){top:0}#bud{top:60%}}
+@media(max-height:670px){#bud{top:60%}}
 @media(prefers-reduced-motion:reduce){#echo>*,.pondFlower,.pondFlower.launched svg{animation:none!important}}
 .doneMoon .clock{box-shadow:0 0 55px #ffe4ac33,inset 0 0 40px #ffcf8326}
 #panel:has(.ways) .tile small{color:#bed0db}
-#enter:focus-visible{outline:1px solid #f7e2b168;outline-offset:5px}
-@media(max-height:780px){dialog:has(.welcome){top:16svh;max-height:80svh}.welcome p{line-height:1.8}}
-@media(max-height:560px){dialog:has(.welcome){top:0;max-height:94svh}}
 @media(max-width:460px){.hero.after .next{width:96%}.hero.after .next button{letter-spacing:0}}
 @media(max-width:900px){
  nav,html:lang(en) nav{bottom:max(2%,env(safe-area-inset-bottom));row-gap:clamp(2px,1svh,10px)}
