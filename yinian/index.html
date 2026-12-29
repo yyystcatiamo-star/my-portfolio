@@ -16,31 +16,84 @@ button:disabled{opacity:.44;cursor:default}
 button:hover:not(:disabled),a:hover{color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 svg{display:block;width:23px;height:23px;flex:none;stroke:currentColor;stroke-width:1.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#night,#lake,.veil{position:fixed;inset:0;height:100%;width:100%;pointer-events:none}
-#lake{top:55%;height:45%}
-.veil{background:linear-gradient(transparent 58%,rgba(3,15,26,.12) 71%,rgba(3,13,24,.72) 100%)}
-.home{position:relative;height:100svh;min-height:600px;max-width:1920px;margin:auto}
+/* 月与倒影共用中轴。两侧的控件不占标题和湖面的留白。 */
+.veil{background:linear-gradient(transparent 64%,rgba(4,14,32,.1) 72%,rgba(3,12,27,.7) 100%)}
+.home{position:relative;height:100svh;min-height:568px;max-width:1920px;margin:auto;pointer-events:none}
+.home :is(header,.hero,nav,#moon){pointer-events:auto}
 header,.logo,.tools,.row,.bar,.actions,.head,.tile{display:flex;align-items:center}
-header{position:absolute;inset:max(env(safe-area-inset-top),4.9vh) 5.4% auto;justify-content:space-between;z-index:1}
-.logo{gap:13px;line-height:1}
-.logo svg{width:48px;height:48px;color:var(--ivory)}
-.logo b{font-weight:400;font-size:27px;letter-spacing:.19em}
-.logo small{display:block;font:10px/1.2 Georgia;letter-spacing:.39em;margin:8px 0 0 1px}
-.tools{gap:19px}
-.tools button{font-size:15px;padding:8px 5px}
-.tools button[aria-pressed=true]{color:var(--gold)}
-.tools i{height:15px;width:1px;background:#fffae642}
-.hero{position:absolute;top:34.5%;width:100%;text-align:center;text-shadow:0 1px 18px #00172daa}
+header{position:absolute;inset:max(env(safe-area-inset-top),4.5svh) max(5%,env(safe-area-inset-right)) auto max(5%,env(safe-area-inset-left));justify-content:space-between;z-index:3}
+button.logo{padding:0;min-height:44px;gap:12px;line-height:1;letter-spacing:normal;text-align:left;color:var(--ivory)}
+.logo svg{width:43px;height:43px}
+.logo b{font:400 25px/1 var(--serif);letter-spacing:.2em}
+.logo small{display:block;font:9px/1.2 Georgia,serif;letter-spacing:.43em;margin:8px 0 0 1px;color:inherit;opacity:.86}
+.tools{gap:clamp(10px,2vw,31px);color:#e9ebee}
+.tools button{min-height:44px;min-width:42px;gap:8px;padding:7px 2px;font-size:15px;letter-spacing:.09em}
+.tools svg{width:21px;height:21px;stroke-width:1.32}
+.tools button[aria-pressed=true],.tools button[aria-expanded=true],#audioMenu:has([aria-pressed=true]) #soundOpen{color:var(--gold)}
+#language{font:15px/1.4 Georgia,var(--serif);letter-spacing:.06em;min-width:34px;position:relative}
+#language:before{content:"";position:absolute;left:calc(-1 * clamp(5px,1vw,15.5px));height:14px;width:1px;background:#f4e8c743}
+#seasonNow{color:var(--gold);font-size:.88em}
+#sounds{position:absolute;top:calc(100% + 10px);right:0;width:min(212px,88vw);padding:7px 18px;background:linear-gradient(140deg,#192f45ef,#0c2035f5);border:1px solid #deebff2b;border-radius:18px;box-shadow:0 14px 40px #0002;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:show .25s ease-out}
+#sounds button{width:100%;display:flex;justify-content:flex-start;min-height:52px;gap:14px}
+#sounds button+button{border-top:1px solid #fff1cd1f}
+#sounds button:after{content:"";width:32px;height:18px;margin-left:auto;background:radial-gradient(circle at 8px 50%,currentColor 5px,transparent 6px);border:1px solid #d3e3eb66;border-radius:11px}
+#sounds button[aria-pressed=true]:after{background:radial-gradient(circle at 24px 50%,currentColor 5px,transparent 6px) #efdcb71c;border-color:currentColor}
+#sounds .slash{display:none}
+#music.waiting{color:var(--gold)}
+.hero{position:absolute;top:33%;width:100%;text-align:center;text-shadow:0 2px 16px #041a33aa;background:radial-gradient(ellipse closest-side,#06193229,transparent)}
 h1,h2,h3,p{margin:0;font-weight:400}
-h1{font-size:clamp(32px,3.55vw,69px);line-height:1.45;letter-spacing:.16em;padding-left:.45em}
-.invite{border-radius:40px;margin-top:clamp(18px,3.4vh,40px);font-size:16px;letter-spacing:.17em;gap:16px;padding:11px 26px 11px 30px;border:1px solid #fff3d575;color:var(--ivory);background:#122c4080;backdrop-filter:blur(8px)}
-.invite svg{width:18px}
-.invite:hover{background:#122c40c9;border-color:var(--gold)}
-nav{position:absolute;bottom:max(7.5%,env(safe-area-inset-bottom));width:min(90%,1190px);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(8,1fr);align-items:start}
-nav button{padding:10px 0;display:flex;flex-direction:column;gap:14px;font-size:clamp(16px,1.21vw,20px);letter-spacing:.14em;white-space:nowrap;text-shadow:0 1px 9px #051522}
-nav button svg{width:38px;height:38px;color:#f5dfb7;stroke-width:1.22;filter:drop-shadow(0 0 8px #f8dd9b23);transition:transform .4s}
-nav button:hover svg{transform:translateY(-5px)}
-nav button:last-child{letter-spacing:.02em}
+h1{font-size:clamp(32px,min(3.36vw,5.4svh),62px);line-height:1.48;letter-spacing:.19em;padding-left:.52em}
+.couplet:lang(zh){font-family:"Kaiti SC","STKaiti","KaiTi",var(--serif)}
+#title{outline:0;color:#fff9eb;text-shadow:0 2px 15px #0b183bb0}
+#first,.welcome #enter{position:relative;min-height:44px;margin-top:clamp(10px,2.15svh,28px);padding:6px 13px;letter-spacing:.14em;padding-left:calc(13px + .14em);color:#fff8e6;text-shadow:0 1px 4px #091932d9,0 0 13px #0b203b}
+#first:after,.welcome #enter:after{content:"";height:1px;position:absolute;left:-5px;right:-5px;bottom:1px;background:linear-gradient(90deg,transparent,#f3dfb797 24%,#f3dfb797 76%,transparent)}
+#first svg{position:absolute;left:calc(100% - 6px);width:15px;height:15px;transform:rotate(-90deg);transition:transform .35s}
+#first:hover svg{transform:translateX(3px) rotate(-90deg)}
+#first:hover,.welcome #enter:hover{color:var(--gold)}
+nav{position:absolute;bottom:max(7%,env(safe-area-inset-bottom));width:min(90%,1200px);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:start}
+nav button{display:flex;flex-direction:column;gap:14px;padding:9px 0;color:#f8f5e9;font:400 clamp(15px,1.22vw,19px)/1.5 var(--serif);letter-spacing:.12em;white-space:nowrap;text-shadow:0 1px 9px #041524}
+nav button svg{width:36px;height:36px;color:#f1dcb2;stroke-width:1.38;transition:transform .5s}
+nav button:lang(zh) span{padding-left:.12em}
+@media(hover:hover){nav button:hover svg{transform:translateY(-4px)}}
+@media(max-width:900px){
+ header{top:max(env(safe-area-inset-top),3svh)}
+ .logo svg{width:36px;height:36px}
+ .logo b{font-size:22px}.logo small{font-size:8px;margin-top:6px}
+ #seasonNow{display:none}
+ .tools{gap:clamp(2px,1.5vw,14px)}
+ .tools button{font-size:14px;gap:5px}
+ .hero{top:32.4%}
+ h1{font-size:clamp(23px,min(7.05vw,4.85svh),40px);letter-spacing:.15em;padding-left:.48em}
+ #first{font-size:15px;margin-top:clamp(8px,1.8svh,20px)}
+ nav{grid-template-columns:repeat(4,minmax(0,1fr));bottom:max(4.8%,calc(env(safe-area-inset-bottom) + 6px));width:min(94%,640px);row-gap:clamp(8px,1.9svh,20px)}
+ nav button{font-size:clamp(14px,3.8vw,16px);padding:7px 0;gap:8px;letter-spacing:.085em}
+ nav button svg{width:31px;height:31px;stroke-width:1.45}
+}
+@media(max-width:620px){
+ .logo svg,#book span,#soundOpen span,#seasonOpen svg,#lamp.lit:after{display:none}
+ .tools{gap:clamp(3px,1.8vw,10px)}
+ .tools button{min-width:40px;padding:6px 0;letter-spacing:.05em}
+ .tools #lamp{margin-right:4px}
+ #lamp svg{height:17px;width:17px}
+ #language{font-size:14px;min-width:32px}
+ #language:before{display:none}
+}
+@media(max-width:359px){
+ header{left:4%;right:4%}
+ .logo b{font-size:20px}.logo small{font-size:8px}
+ .tools button{min-width:36px}.tools #lamp{margin-right:0}
+ #lamp svg{display:none}.tools{gap:3px}
+}
+@media(max-height:715px) and (max-width:900px){
+ nav{row-gap:6px;bottom:max(3%,env(safe-area-inset-bottom))}
+ nav button{gap:6px;padding:6px 0}
+ nav button svg{width:28px;height:28px}
+ #first{margin-top:8px}
+}
+@media(max-height:670px) and (min-width:901px){
+ .hero{top:31.5%}
+ nav{bottom:4%}
+}
 dialog{--pad:clamp(22px,4vw,40px);padding:0;width:min(540px,92%);max-height:90dvh;background:linear-gradient(150deg,#182e40f7,#091926fa);color:inherit;border:1px solid var(--line);box-shadow:0 26px 95px #0005;border-radius:24px;scrollbar-width:thin;scrollbar-color:#7d909c44 transparent;overscroll-behavior:contain}
 dialog[open]{animation:show .35s ease-out}
 dialog::backdrop{background:#03132199;backdrop-filter:blur(10px)}
@@ -114,113 +167,46 @@ textarea:focus,input:focus{outline:none;border-color:#e6ca916e}
 .copyline b{font-weight:400;color:var(--gold)}
 .copyline .bad{color:#ffc4ba;text-decoration:underline}
 a{color:var(--ivory);text-underline-offset:5px}
-@media(max-width:900px){
-nav{grid-template-columns:repeat(4,1fr);bottom:5%;width:min(94%,640px);gap:2vh 0}
-nav button{gap:8px;font-size:16px}
-nav button svg{width:32px;height:32px}
-nav button:last-child{white-space:normal}
-nav button:last-child span{width:4.25em}
-header{inset:max(env(safe-area-inset-top),3.6vh) 5.4% auto}
-.logo{gap:8px}.logo b{font-size:23px}.logo svg{width:39px;height:39px}.logo small{font-size:9px;margin-top:6px}
-.tools{gap:11px}.tools button{font-size:14px;gap:6px;padding:9px 2px}
-.hero{top:32.5%}
-h1{font-size:clamp(25px,6.65vw,42px);letter-spacing:.1em}
-.invite{margin-top:2.8vh;font-size:15px;padding:10px 20px 10px 24px}
-}
-@media(max-width:490px){
-nav{bottom:calc(3.2% + env(safe-area-inset-bottom));width:97%}
-nav button{letter-spacing:.06em}
-nav button:last-child{line-height:1.45}
-nav button:last-child span{width:4.25em}
-}
-@media(max-height:690px){
-nav{bottom:2%;gap:0}
-nav button{font-size:15px;padding:6px 0}
-nav button svg{width:29px;height:29px}
-.hero{top:32%}
-.invite{margin-top:12px}
-}
-@media(max-height:595px){#night{height:600px}#lake{top:330px;height:270px}#night,#lake,.veil{position:absolute}.veil{height:600px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
-@media(min-width:901px) and (max-width:1140px){
-nav button:last-child{white-space:normal;line-height:1.45}
-nav button:last-child span{width:4.25em}
-}
-@media(max-width:360px){nav button{font-size:14px}.tools{gap:6px}.logo{gap:5px}}
-@media(max-height:790px) and (min-width:901px){.hero{top:32%}h1{font-size:min(6vh,3.55vw)}.invite{margin-top:2vh;padding-block:8px}}
-
-#language{font:16px/1.4 Georgia,var(--serif);min-width:36px;min-height:44px;letter-spacing:.04em;color:var(--ivory)}
-#language:hover{color:var(--gold)}
-#language[lang=zh-CN]{font:15px var(--serif)}
 html:lang(en){--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif}
-:lang(en) :is(button,.head,.tag){letter-spacing:.02em}
-html:lang(en) .hero h1{font-size:clamp(32px,3.65vw,65px);letter-spacing:.028em;padding:0 .4em}
+:lang(en) :is(button,.head,.tag),#first:lang(en){letter-spacing:.025em}
+#title:lang(en),.welcome h2:lang(en){font-family:var(--serif);letter-spacing:.025em}
+.hero:not(.after) #title:lang(en){font-size:clamp(22px,min(6.45vw,5.3svh),59px);padding:0 .3em}
 html:lang(en) .verse{letter-spacing:.01em;line-height:1.65;font-size:clamp(20px,4.5vw,24px)}
 html:lang(en) .entry,html:lang(en) textarea,html:lang(en) h2,html:lang(en) .hint{letter-spacing:normal}
 .copyline:lang(en){font-size:21px;letter-spacing:.01em;line-height:1.7}
-html:lang(en) nav button:last-child span{width:auto}
 html:lang(en) .tile{white-space:normal;overflow-wrap:anywhere}
 html:lang(en) .chip{padding:7px 12px}
-html:lang(en) :is(.alt,.btn){padding:9px 17px}
+html:lang(en) :is(.alt,.btn){padding-inline:17px}
 html:lang(en) .actions{gap:10px}
-html:lang(en) .invite{font-size:17px}
-#moon{position:absolute;z-index:2;border-radius:50%;padding:0;aspect-ratio:1;left:50%;top:20.5%;transform:translate(-50%,-50%);width:min(15.8svh,24.8vw);min-width:44px}
+html:lang(en) nav button{white-space:normal;line-height:1.3;text-wrap:balance}
+#language[lang=zh-CN]{font-size:14px}
+@media(max-width:1140px){
+ html:lang(en) nav button{font-size:15px}
+}
+@media(max-width:620px){
+ html:lang(en) .tools{gap:4px}
+ html:lang(en) #lamp span{display:none}
+ html:lang(en) #lamp svg{display:block;width:20px;height:20px}
+ html:lang(en) nav button{font-size:clamp(13px,3.6vw,16px);padding:4px 1px;letter-spacing:0}
+ html:lang(en) nav button span{max-width:5em;min-height:2.6em}
+ html:lang(en) #first{font-size:16px}
+ html:lang(en) .hero.after #title{font-size:clamp(17px,4.35vw,22px);line-height:1.42}
+ html:lang(en) .hero.after .next button{font-size:14px;letter-spacing:0;padding-inline:4px}
+
+}
+#moon{position:absolute;z-index:2;border-radius:50%;padding:0;aspect-ratio:1;left:50%;top:20.5%;transform:translate(-50%,-50%);width:min(max(89px,15.8svh),24.8vw);min-width:44px}
 #moon:hover{box-shadow:0 0 30px #ffeabc4d}
 #moon:focus-visible{outline-offset:9px}
 #hint{position:absolute;top:59%;width:100%;text-align:center;color:#f4efdf;font-size:14px;letter-spacing:.09em;line-height:1.55;text-shadow:0 1px 6px #001123,0 0 12px #001123;pointer-events:none;opacity:.91}
-header,.hero,nav,.veil,#hint{transition:opacity .6s}
+header,.hero,nav,.veil,#hint,#postLight,#shore{transition:opacity .68s ease-out}
 body.still :is(header,.hero,nav,.veil,#hint),body.touched #hint{opacity:0;pointer-events:none}
 body.still{cursor:default}
-#night,#lake,.veil{position:absolute;height:max(600px,100svh)}
-#lake{top:max(330px,55svh);height:max(270px,45svh);pointer-events:auto;touch-action:pan-y}
-.home{pointer-events:none}
-.home :is(header,.hero,nav,#moon){pointer-events:auto}
+#night,#lake,.veil{position:absolute;inset:0;width:100%;height:max(568px,100svh);pointer-events:none}
+#lake{top:max(312.4px,55svh);height:max(255.6px,45svh);pointer-events:auto;touch-action:pan-y}
 body.still .home :is(header,.hero,nav){pointer-events:none}
-@media(max-width:900px){
- #moon{top:19.7%}
- .tools{gap:8px}
- html:lang(en) .hero h1{font-size:clamp(22px,6.65vw,37px)}
- html:lang(en) nav button{white-space:normal;font-size:16px;line-height:1.25}
- html:lang(en) .tools{gap:7px}
- #hint{font-size:13px;letter-spacing:.04em}
-}
-@media(max-width:520px){
- .tools{gap:7px}
- #wind span{display:none}
- #wind{padding:9px 5px}
- html:lang(en) nav button{font-size:15px;padding-inline:3px}
- html:lang(en) nav button span{max-width:5em;min-height:2.5em;white-space:normal}
- html:lang(en) nav{row-gap:1vh}
- html:lang(en) .hero h1{letter-spacing:0}
-}
-@media(max-width:360px){
- html:lang(en) nav button{font-size:14px;padding-inline:1px}
- .tools{gap:4px}
- html:lang(en) .tools{gap:4px}
- .logo svg{width:34px}
- .logo b{font-size:20px}
- .logo small{font-size:8px}
- header{left:4%;right:4%}
-}
-@media(max-height:715px) and (max-width:900px){#hint{top:56.5%}html:lang(en) nav{row-gap:0}}
-@media(max-height:790px) and (min-width:901px){html:lang(en) .hero h1{font-size:min(6vh,3.55vw)}}
-@media(prefers-reduced-motion:reduce){#hint{transition:none}}
-#waterSound .slash{display:none}
-#waterSound[aria-pressed=false] .slash{display:block}
-#waterSound[aria-pressed=true] svg{fill:#edcf9917}
-#waterSound,#wind{min-height:44px}
-@media(max-width:620px){
- #waterSound span,#wind span{display:none}
- #waterSound,#wind{width:40px;padding:8px 0}
- .tools,html:lang(en) .tools{gap:3px}
- .tools i{margin:0 3px}
- #language{min-width:39px}
-}
-@media(max-width:390px){
- #book span,.tools i{display:none}
- #book{min-width:40px;min-height:44px;padding:7px 0}
- .tools,html:lang(en) .tools{gap:1px}
-}
+@media(max-width:900px){#moon{top:19.7%}#hint{font-size:13px;letter-spacing:.04em}}
+@media(max-height:715px) and (max-width:900px){#hint{top:56.5%}}
 .scribeTop,.scribeFoot,.scripture summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .scribeTop{margin:-10px 0 12px}
 .scribeTop .tag{margin:0;letter-spacing:.045em;line-height:1.6}
@@ -241,7 +227,7 @@ body.still .home :is(header,.hero,nav){pointer-events:none}
 #copy{min-height:98px;line-height:1.85}
 #practice .actions{margin-top:17px}
 @media(max-width:380px){#practice .actions{gap:8px}#practice .actions button{padding-inline:14px}#model{letter-spacing:.035em}}
-#scenery{position:absolute;inset:0;width:100%;height:max(600px,100svh);pointer-events:none}
+#scenery{position:absolute;inset:0;width:100%;height:max(568px,100svh);pointer-events:none}
 .tools .gardenLink{gap:7px;min-height:44px;white-space:nowrap}
 #lamp.lit,#lamp.lit svg,.gold{color:var(--gold)}
 #lamp.lit svg{fill:#ffca6c44;filter:drop-shadow(0 0 5px #ffac45ad)}
@@ -275,27 +261,8 @@ body.still #gardenToast{visibility:hidden}
 .practiceGrid svg{width:18px;height:18px;color:var(--gold)}
 .growth summary{color:var(--gold);padding:9px 0;cursor:pointer}
 .growth p{margin:6px 0}
-@media(max-width:1040px){.tools,html:lang(en) .tools{gap:9px}.tools .gardenLink{gap:4px}}
-@media(max-width:830px){#seasonNow,.tools i,#wind span,#waterSound span{display:none}.tools,html:lang(en) .tools{gap:6px}#book,#wind,#waterSound{min-width:37px}}
-@media(max-width:620px){#book span,.gardenLink svg.seasonsIcon,#lamp span{display:none}#lamp:not(.lit) span{display:inline;font-size:14px}#lamp:not(.lit) svg{display:none}
-#lamp,#book,#language,#waterSound,#wind{min-width:35px;min-height:44px;padding:7px 0;width:auto}
-.tools,html:lang(en) .tools{gap:3px}
-#seasonOpen,#lamp{font-size:14px;letter-spacing:.03em}
-html:lang(en) #lamp span{display:none}html:lang(en) #lamp:not(.lit) svg{display:block}
-#gardenToast{font-size:14px}
-}
-@media(max-width:410px){header{left:3%;right:3%}.logo{gap:4px}.logo svg{width:31px}.logo b{font-size:20px}.logo small{font-size:8px}.tools,html:lang(en) .tools{gap:1px}}
-@media(max-width:355px){.logo svg{display:none}#language,#book,#waterSound,#wind{min-width:32px}}
+@media(max-width:620px){#gardenToast{font-size:14px}}
 @media(max-height:720px) and (max-width:900px){#gardenToast{top:56%}}
-@media(max-width:620px){
- html:lang(zh-CN) .tools #lamp span{display:inline;font-size:14px}
- html:lang(zh-CN) .tools #lamp.lit:after{display:none}
- html:lang(zh-CN) .tools #lamp svg{display:block;width:18px}
- .tools,html:lang(en) .tools{gap:4px}
- #seasonOpen{padding-inline:3px}
-}
-@media(max-width:370px){.tools,html:lang(en) .tools{gap:2px}.logo svg{display:none}}
-@media(max-width:355px){html:lang(en) .tools #lamp.lit:after{display:none}}
 @media(max-width:650px){body.hasLotus #hint,body.hasLotus #gardenToast{top:55.7%;font-size:13px}}
 @media(max-width:520px){body.hasLotus #hint:lang(en){letter-spacing:0;font-size:12px}}
 /* 信灯只在有未拆的到期信件时亮起。 */
@@ -351,14 +318,6 @@ html:lang(en) #lamp span{display:none}html:lang(en) #lamp:not(.lit) svg{display:
  .postForm .hint,.postPlan .hint{line-height:1.55;margin-block:6px 10px}
  .postPlan{padding-block:12px}
 }
-#music{min-height:44px;min-width:38px;gap:4px}
-#music[aria-pressed=true]:not(.waiting) .slash{display:none}
-#music.waiting{color:var(--gold)}
-@media(max-width:1080px){.tools,html:lang(en) .tools{gap:6px}#music span{display:none}}
-@media(max-width:830px){.tools,html:lang(en) .tools{gap:3px}#music{padding-inline:0}}
-@media(max-width:520px){.tools,html:lang(en) .tools{gap:1px}.logo svg{display:none}#music{min-width:34px}#music svg{width:20px}}
-@media(max-width:389px){html:lang(zh-CN) .tools #lamp span{display:none}.tools #lamp.lit:after{display:none}#lamp,#language,#wind,#waterSound,#music,#book{min-width:31px}#seasonOpen{padding-inline:0}}
-@media(max-width:349px){.tools #seasonOpen span{display:none}.tools #seasonOpen svg.seasonsIcon{display:block;width:20px}#seasonOpen{min-width:31px}}
 body.drawingSign .home{visibility:hidden}
 dialog.ritual{width:100%;height:100dvh;max-height:none;max-width:none;margin:0;border:none;border-radius:0;background:none;box-shadow:none;overflow:auto}
 dialog.ritual::backdrop{background:linear-gradient(#09172922 15%,#04132255 43%,#04162822 60%,#030e20ad);backdrop-filter:none}
@@ -428,52 +387,42 @@ body.drawingSign .ritual .bar{z-index:4}
 .ritual .bar{left:auto}
 @media(max-width:420px){.ritualIntro h2:lang(en){font-size:21px}}
 [hidden],.actions[hidden]{display:none!important}
-button.logo{padding:0;text-align:left;letter-spacing:normal}
 .ways .tile{justify-content:flex-start;gap:19px;padding:14px 4px;font-size:18px}
 .ways .tile:last-child{border:none}
 .ways .tile>svg:first-child,#publishChoice svg{width:31px;height:31px;stroke-width:1.25;color:var(--gold)}
 .ways .tile>svg:last-child{margin-left:auto}
 .ways small{display:block;letter-spacing:.025em;line-height:1.55}
 #panel:has(.ways){padding-block:8px 18px}
+@media(max-width:460px){
+ dialog:has(.ways) .bar{padding-block:8px}
+ dialog:has(.ways) .head{font-size:17px;letter-spacing:.08em}
+ .ways .tile small{font-size:13px}
+ #panel:has(.ways) .returnLink{margin-top:8px}
+}
+@media(max-height:720px){
+ #panel:has(.ways){padding-block:4px 12px}
+ #panel .ways .tile{padding-block:8px}
+}
+
 .returnLink{font-size:15px;display:flex;margin:12px auto 0;color:var(--gold)}
-/* 月下欢迎页。让山水贯穿文字，局部压暗天际线以保留对比度。 */
-dialog:has(.welcome){
- width:100%;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;
- padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;
- text-align:center;overflow-x:hidden;overscroll-behavior:contain
-}
-dialog:has(.welcome)::backdrop{
- -webkit-backdrop-filter:none;backdrop-filter:none;
- background:linear-gradient(180deg,transparent 23%,#03162717 33%,#03182c5c 52%,#04172a47 64%,transparent 85%)
-}
-body:has(.welcome) .home :is(.hero,nav,#hint,#postLight,.tools){visibility:hidden}
+/* 轻点左上角的「一念」，可随时回看引导。 */
+dialog:has(.welcome){width:100%;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;text-align:center;overflow-x:hidden}
+dialog:has(.welcome)::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(transparent 18%,#02173042 40%,#04162964 59%,transparent)}
+body:has(.welcome) .home :is(.hero,nav,#hint,#postLight,.tools,#gardenToast){visibility:hidden}
 dialog:has(.welcome) .bar{position:absolute;top:max(calc(env(safe-area-inset-top) + 4px),3.6svh);right:max(env(safe-area-inset-right),4%);padding:0;background:transparent;border:0}
 dialog:has(.welcome) .head{position:absolute;overflow:hidden;clip-path:inset(100%);width:1px;height:1px}
 dialog:has(.welcome) .close{width:44px;height:44px;color:#ecf4f6d4}
-dialog:has(.welcome) .close svg{width:21px;height:21px;stroke-width:1.15}
-#panel:has(.welcome){padding:33svh 14px max(24px,env(safe-area-inset-bottom));animation:none}
-.welcome{margin:auto;max-width:460px;text-shadow:0 2px 8px #001528b0,0 0 24px #08223988}
-.welcome .eyebrow{font:12px/1.5 Georgia,serif;color:#f4deb1;letter-spacing:.32em;padding-left:.32em}
-.welcome h2{font-size:clamp(24px,6.3vw,30px);letter-spacing:.14em;padding-left:.14em;line-height:1.55;margin:clamp(6px,1svh,14px) 0 clamp(14px,2.4svh,28px);color:var(--ivory)}
-.welcome h2:lang(en){letter-spacing:.02em;padding-left:0;font-size:24px}
-.welcome p{line-height:2.05;letter-spacing:.055em;font-size:16px;color:#f6f5ed}
-.welcome p+p{margin:clamp(12px,2.1svh,24px) auto clamp(22px,4.2svh,44px);color:#ffeac3;font-size:15px}
-.welcome #enter{min-height:46px;min-width:144px;letter-spacing:.16em;padding:7px 24px;color:var(--ivory);border:1px solid #fbe9bf8c;background:#09243a38;text-shadow:0 1px 5px #001526;box-shadow:none}
-.welcome #enter:hover,.welcome #enter:active{background:#fff0c21f;border-color:#ffe9b7ce}
-.welcome #enter:focus-visible{outline:1px solid #fff0c0;outline-offset:5px}
-@media(max-height:810px){
- #panel:has(.welcome){padding-top:clamp(177px,calc(55svh - 172px),32svh)}
- .welcome h2{font-size:24px;margin:6px 0 12px}
- .welcome p{line-height:1.85}
- .welcome p+p{margin-top:clamp(22px,3.7svh,30px)}
-}
-@media(max-height:540px){
- #panel:has(.welcome){padding-top:170px}
- dialog:has(.welcome)::backdrop{background:linear-gradient(transparent 18%,#00172b5c 54%,#00172b70)}
-}
+#panel:has(.welcome){padding:max(192px,32svh) 12px max(24px,env(safe-area-inset-bottom));animation:none}
+.welcome{margin:auto;max-width:460px;text-shadow:0 2px 7px #001528d1,0 0 24px #082239ac}
+.welcome h2{font-size:clamp(24px,6.3vw,31px);letter-spacing:.16em;padding-left:.16em;line-height:1.55;color:var(--ivory)}
+.welcome h2:lang(en){letter-spacing:.02em;padding-left:0}
+.welcome p{margin:1.7svh auto 0;line-height:2;letter-spacing:.06em;font-size:16px;color:#f6f5ed;text-wrap:balance}
+.welcome .guide{margin:clamp(75px,14svh,154px) auto 0;font-size:14px;letter-spacing:.04em}
+.welcome #enter{border:0;border-radius:0;background:transparent;margin-top:2svh;min-width:128px}
+@media(max-width:375px){.welcome .guide{font-size:13px;letter-spacing:0}}
 #bud{width:min(72vw,270px,33dvh);top:64%}
 #bud canvas{filter:sepia(.32) saturate(1.32) drop-shadow(0 0 7px #ffe1bb2b)}
-.hero.after h1{font-size:clamp(20px,2.1vw,32px);padding:0 5%;letter-spacing:.05em;text-wrap:balance}
+.hero.after #title{padding:0 5%;letter-spacing:.05em;text-wrap:balance;font-size:clamp(19px,4.9vw,29px);line-height:1.65}
 .hero.after #first{display:none}
 .next:not(:empty){display:flex;justify-content:center;flex-wrap:wrap;gap:3px 14px;margin:18px auto 0}
 .next button{padding:6px 12px;border-bottom:1px solid #fff6dc66;font-size:15px;letter-spacing:.04em}
@@ -482,7 +431,7 @@ dialog:has(.welcome) .close svg{width:21px;height:21px;stroke-width:1.15}
 .noteText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;margin:12px 0;font-size:18px}
 #mine .noteText{border-top:1px solid var(--line);padding-top:12px}
 body.shared .home{visibility:hidden}
-#shore{position:absolute;top:0;left:0;width:100%;height:max(600px,100svh);pointer-events:none;text-align:center}
+#shore{position:absolute;top:0;left:0;width:100%;height:max(568px,100svh);pointer-events:none;text-align:center}
 #shore button{pointer-events:auto}
 #exitShore,#myShore{position:absolute;top:max(4%,env(safe-area-inset-top));left:3%}
 #myShore{left:auto;right:3%}
@@ -498,8 +447,8 @@ body.shared .home{visibility:hidden}
 @keyframes afloat{from{transform:translate(10vw,8vh) scale(1.15);opacity:.24}}
 @media(max-width:600px){
  .ways .tile{padding-block:11px;gap:14px;font-size:17px}
- .hero.after .next{gap:3px 6px;margin-top:10px}
- .hero.after .next button{font-size:14px;padding:5px 6px}
+ .hero.after .next{gap:3px 14px;margin-top:10px}
+ .hero.after .next button{font-size:15px;padding:5px 8px}
  .welcome p{letter-spacing:0}
  .pondFlower svg{max-width:22vw}
  .shoreIntro p{font-size:15px}
@@ -509,44 +458,9 @@ body.shared .home{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.pondFlower,.pondFlower.launched svg{animation:none!important}}
 .doneMoon .clock{box-shadow:0 0 55px #ffe4ac33,inset 0 0 40px #ffcf8326}
 #panel:has(.ways) .tile small{color:#bed0db}
-@media(max-width:460px){.hero.after .next{width:96%}.hero.after .next button{letter-spacing:0}}
-@media(max-width:900px){
- nav,html:lang(en) nav{bottom:max(2%,env(safe-area-inset-bottom));row-gap:clamp(2px,1svh,10px)}
- nav button{gap:6px;padding:6px 0}
- nav button:last-child span{width:4.3em}
-}
-@media(max-height:700px) and (max-width:900px){
- nav button{gap:4px;padding:4px 0}
- nav button svg{height:26px}
-}
-/* 月下题笺 */
-#title,.welcome h2,.couplet:lang(zh){font-family:"Kaiti SC","STKaiti","KaiTi",var(--serif)}
-.hero:not(.after) h1:lang(zh){letter-spacing:.15em;padding-left:.12em;text-shadow:0 2px 13px #0e233c80}
-.hero:not(.after) h1:lang(zh)::after,.welcome h2:lang(zh)::after{
- content:"一念";display:inline-block;vertical-align:middle;writing-mode:vertical-rl;
- font:12px/1.12 var(--serif);letter-spacing:2px;padding:4px 2px 2px;
- margin-left:.55em;transform:rotate(-4deg);border:1px solid #f4b192ad;border-radius:3px 2px 4px 2px;
- background:#a74434e0;color:#ffe3c3;text-shadow:none;box-shadow:inset 0 0 0 1px #9b4637
-}
-.welcome h2:lang(zh)::after{margin-left:9px}
-.welcome .eyebrow{font-size:11px;letter-spacing:.42em}
-#first.invite,.welcome #enter,.welcome #enter:hover{
- background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;
- color:#fff7df;text-shadow:0 1px 6px #031c30;position:relative;
- padding:5px 9px;letter-spacing:.15em;min-height:44px;gap:9px
-}
-#first.invite{margin-top:clamp(9px,1.7svh,24px)}
-#first.invite:after,.welcome #enter:after{
- content:"";height:1px;position:absolute;left:0;right:0;bottom:2px;
- background:linear-gradient(90deg,transparent,#f3dfb7b3 18%,#f3dfb7b3 82%,transparent)
-}
-.welcome #enter:before{content:"";position:absolute;width:5px;height:5px;bottom:0;left:50%;background:#ffeab4;transform:rotate(45deg)}
-#first.invite:hover,.welcome #enter:hover{color:var(--gold)}
-#first.invite svg{width:16px;transform:rotate(-90deg)}
-.watching .hero,.watching nav,.watching header,.watching #gardenToast,.hero.after~#hint{opacity:0;visibility:hidden;pointer-events:none}
-.hero.after~#gardenToast{opacity:0}
-#title{outline:0}
-.hero.after #title{font-size:clamp(19px,4.9vw,29px);line-height:1.65}
+@media(max-width:460px){.hero.after .next{width:96%}.hero.after .next button{letter-spacing:.04em}}
+/* 放流期间，湖面留给月光。 */
+.watching :is(.hero,nav,header,#gardenToast,#postLight,#shore),.hero.after~:is(#hint,#gardenToast){opacity:0;visibility:hidden;pointer-events:none}
 #more:not(:empty){animation:show .75s ease-out both}
 #more button{min-height:44px}
 #pairOpen,#fromSign{font-size:14px;letter-spacing:.03em;font-weight:400;color:#d0dce3}
@@ -573,7 +487,7 @@ dialog:is(:has(.signPage),:has(.readPage)) .couplet:lang(zh){
 .signPage .choices b{color:#854133}
 .signPage h3,#swipeVerse h3{color:#8b402c}
 .signPage .meaning,.readPage .meaning{letter-spacing:.03em}
-@media(max-width:380px){.hero:not(.after) h1:lang(zh){letter-spacing:.1em}}
+
 </style>
 </head>
 <body>
@@ -584,10 +498,22 @@ dialog:is(:has(.signPage),:has(.readPage)) .couplet:lang(zh){
 <button class="logo">
 <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" stroke="none" d="M39 10C25-8 0 5 2 27s36 27 43 4c3-10-1-17-5-20 8 14 1 33-15 32C3 42 2 13 20 8c7-2 14 0 18 4L35 8Z"/><path d="M9 30c9-2 19 2 29-1M15 34q8-1 16 0M19 25a5 5 0 0 1 10 0"/></svg>
 <div><b>一念</b><small>YINIAN</small></div></button>
-<div class="tools"><button class="gardenLink" id="seasonOpen"><svg aria-hidden="true" class="seasonsIcon" viewBox="0 0 24 24"><path d="M12 10C3 1 21 1 12 10C21 0 27 17 14 12C27 14 13 28 12 14C10 28 -3 17 10 12C-3 17 3 0 12 10Z"/></svg><span>四季</span><small id="seasonNow"></small></button><button class="gardenLink" id="lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c0 6-6 6-5 12-2-1-2.5-3-2.5-4.5C-1 24 21 26 20 13c-.2-3-2-7-7-11Z"/><path d="M12 21c-4-1-3-4 0-7 0 2 4 4 0 7Z"/></svg><span>心灯</span></button><i></i><button id="language" lang="en" aria-label="Switch to English">EN</button><i></i><button id="music" aria-label="开启音乐" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 18V6l12-3v13M8 9l12-3"/><ellipse cx="5.2" cy="18.9" rx="3.1" ry="2.5"/><ellipse cx="17.1" cy="16.9" rx="3.1" ry="2.5"/><path class="slash" d="M3 3l18 18"/></svg><span>乐</span></button><button id="waterSound" aria-label="水声" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 6 5 10 5 14.5a7 7 0 1 0 14 0C19 10 14 6 12 2Z"/><path d="M8.5 14.5c0 1.9 1.5 3.5 3.5 3.5"/><path class="slash" d="M3 3l18 18"/></svg><span>水声</span></button><button id="wind" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a2.8 2.8 0 1 0-2.8-2.8M4 16h10a2.7 2.7 0 1 1-2.7 2.7"/></svg><span>风声</span></button><i></i><button id="book"><svg viewBox="0 0 24 24"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1ZM12 5v16"/></svg><span>手记</span></button></div>
+<div class="tools">
+<button class="gardenLink" id="seasonOpen"><svg aria-hidden="true" class="seasonsIcon" viewBox="0 0 24 24"><path d="M12 10C3 1 21 1 12 10C21 0 27 17 14 12C27 14 13 28 12 14C10 28 -3 17 10 12C-3 17 3 0 12 10Z"/></svg><span>四季</span><small id="seasonNow"></small></button>
+<button class="gardenLink" id="lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c0 6-6 6-5 12-2-1-2.5-3-2.5-4.5C-1 24 21 26 20 13c-.2-3-2-7-7-11Z"/><path d="M12 21c-4-1-3-4 0-7 0 2 4 4 0 7Z"/></svg><span>心灯</span></button>
+<div id="audioMenu">
+<button id="soundOpen" aria-expanded="false" aria-controls="sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4"/></svg><span>声音</span></button>
+<div id="sounds" hidden role="group">
+<button id="music" aria-label="开启音乐" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 18V6l12-3v13M8 9l12-3"/><ellipse cx="5.2" cy="18.9" rx="3.1" ry="2.5"/><ellipse cx="17.1" cy="16.9" rx="3.1" ry="2.5"/><path class="slash" d="M3 3l18 18"/></svg><span>乐</span></button>
+<button id="waterSound" aria-label="水声" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 6 5 10 5 14.5a7 7 0 1 0 14 0C19 10 14 6 12 2Z"/><path d="M8.5 14.5c0 1.9 1.5 3.5 3.5 3.5"/><path class="slash" d="M3 3l18 18"/></svg><span>水声</span></button>
+<button id="wind" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a2.8 2.8 0 1 0-2.8-2.8M4 16h10a2.7 2.7 0 1 1-2.7 2.7"/></svg><span>风声</span></button>
+</div></div>
+<button id="book"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1ZM12 5v16"/></svg><span>手记</span></button>
+<button id="language" lang="en" aria-label="Switch to English">EN</button>
+</div>
 </header>
 <section class="hero"><h1 id="title" tabindex="-1" aria-live="polite">此刻，心在何处？</h1>
-<button class="invite" id="first"><span>说说此刻的心事</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button><div class="next" id="more"></div></section>
+<button id="first"><span>说说此刻的心事</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button><div class="next" id="more"></div></section>
 <nav aria-label="静心练习"></nav>
 <button id="postLight" hidden>
 <svg viewBox="0 0 96 70" aria-hidden="true">
@@ -625,149 +551,219 @@ let seed=17, w,h,sw,sh, ripples=[], lastPaint=0;
 function rand(){seed=seed*16807%2147483647;return seed/2147483647}
 function grad(c,y,z,colors){let g=c.createLinearGradient(0,y,0,z);colors.forEach(([n,k])=>g.addColorStop(n,k));return g}
 function glow(c,x,y,r,color){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'rgba(136,192,222,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+// 静态山色只在季节或尺寸变化时绘制，湖面取它的倒影。
+const lakeBase=document.createElement('canvas')
 function sky(){
-seed=571;let d=Math.min(2,devicePixelRatio||1);
-w=night.width=Math.round(night.offsetWidth*d);h=night.height=Math.round(night.offsetHeight*d);
-sw=lake.width=Math.round(lake.offsetWidth*Math.min(d,1.45));sh=lake.height=Math.round(lake.offsetHeight*Math.min(d,1.45));
-let x=w*.5,y=h*(innerWidth<=900 ? .197 : .205),r=Math.min(h*.079,w*.124);
-ctx.fillStyle=grad(ctx,0,h*.56,palette(0,[[0,'#040e1f'],[.39,'#102840'],[.8,'#2e5269'],[.95,'#547485'],[1,'#889da3']]));ctx.fillRect(0,0,w,h);
-glow(ctx,x,y,r*5.8,'#7cb8d347');glow(ctx,x,y,r*2.6,'#ebf3db4a');glow(ctx,x,y,r*1.37,'#fff1be5c');
-for(let i=0;i<w*h/6500;i++){
-let a=rand()*w,b=rand()*h*.45;
-ctx.fillStyle='rgba(241,248,250,'+rand()*.54+')';ctx.beginPath();ctx.arc(a,b,rand()*d*.85,0,tau);ctx.fill();
-}
-ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.clip();
-ctx.fillStyle=grad(ctx,y-r,y+r,[[0,'#fffce8'],[.6,'#fff4d4'],[1,'#ffe8bb']]);ctx.fillRect(x-r,y-r,2*r,2*r);
-for(let i=0;i<920;i++){
-let a=rand()*2-1,b=rand()*2-1;
-if(Math.sin(a*7+b*5)+Math.cos(b*10-a*3)+Math.sin(b*13+a*11)>.25){
-ctx.fillStyle='rgba(143,125,95,'+rand()*.044+')';ctx.beginPath();ctx.arc(x+a*r,y+b*r,rand()*r*.12,0,tau);ctx.fill()}
-}
-ctx.restore();
-for(let j=0;j<5;j++){
-ctx.beginPath();let p=rand()*20;
-for(let i=0;i<=w;i+=1){
-let u=i/w,v=Math.abs(u-.5)*2,m=v**2*(.11-j*.014),z=0;
-for(let k=1;k<140;k*=2)z+=Math.sin(u*9.5*k+p*k*3.3)/(k**.83);
-ctx.lineTo(i,h*(.533+.006*j-m*(1+z*.225)-.005*z))}
-ctx.lineTo(w,h*.58);ctx.lineTo(0,h*.58);ctx.fillStyle=['#1b3a5036','#122f4463','#0e283b7a','#0c26398c','#0a24389c'][j];ctx.fill()
-}
-ctx.save();ctx.scale(1,.09);glow(ctx,x,h*.55/.09,w*.42,'#ffead35c');ctx.restore();
-ripples=[];
-for(let i=0;i<sw*6;i++){
-let v=rand(),a=rand(),s=rand();
-ripples.push([a,v,(.001+rand()*.023)*(.1+v*2),s,tau*rand()])}
-water(0);resetScene()
-}
-// 练习完成时，水面反光和波峰用同一条时间线。
-let releaseAt=-10000
-function rippling(now){
- const age=(now-releaseAt)/1000
- if(age<0||age>6.5||reduce.matches)return null
- const radius=Math.min(sw*.68,sh*2.05)
- const aspect=Math.min(.31,sh*.29/radius)
- const waves=[]
- for(let i=0;i<5;i++){
-  const p=(age-i*.46)/4.6
-  if(p<0||p>1)continue
-  const u=1-(1-p)**1.65
-  waves.push({r:radius*u,alpha:Math.min(1,p*15)*(1-p**1.65)*(1-i*.095)})
+ seed=571
+ const d=Math.min(2,devicePixelRatio||1)
+ w=night.width=Math.round(night.offsetWidth*d);h=night.height=Math.round(night.offsetHeight*d)
+ sw=lake.width=Math.round(lake.offsetWidth*Math.min(d,1.6));sh=lake.height=Math.round(lake.offsetHeight*Math.min(d,1.6))
+ const x=w*.5,y=h*(innerWidth<=900 ? .197 : .205),r=$('#moon').offsetWidth*d*.5
+ ctx.fillStyle=grad(ctx,0,h*.55,palette(0,[[0,'#050f23'],[.40,'#1a3451'],[.77,'#35536f'],[.93,'#8498a5'],[1,'#ffdfbe']]))
+ ctx.fillRect(0,0,w,h)
+ glow(ctx,x,y,r*5.6,'#9ebfdf33');glow(ctx,x,y,r*2.8,'#dcedff39')
+ glow(ctx,x,y,r*1.75,'#fff2cb42');glow(ctx,x,y,r*1.16,'#ffefc05c')
+ for(let i=0;i<w*h/(d*d*3200);i++){
+  const a=rand()*w,b=rand()*h*.45,k=rand()
+  ctx.globalAlpha=(.2+rand()*.66)*(1-b/h*1.85)
+  if(k>.94&&b>h*.11)glow(ctx,a,b,d*4,'#b7dfff87')
+  oval(ctx,a,b,d*(.26+.65*k),d*(.26+.65*k),'#fff9ea')
  }
- return {waves,age,aspect,x:sw*.5,y:sh*.28}
+ ctx.globalAlpha=1
+ ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.clip()
+ ctx.fillStyle=grad(ctx,y-r,y+r,[[0,'#fffef3'],[.5,'#fff8de'],[1,'#ffe9bf']])
+ ctx.fillRect(x-r,y-r,2*r,2*r)
+ // 月海的边缘深浅交错，保留月心的亮度。
+ for(let i=0;i<2200;i++){
+  const a=rand()*2-1,b=rand()*2-1
+  const f=Math.sin(6*a+4*b)+Math.cos(9*b-a*3)+Math.sin(b*14+a*11)*.65+Math.sin(b*32-a*25)*.4
+  if(f<.18)continue
+  ctx.fillStyle='rgba(121,111,101,'+rand()*(.01+.012*f)+')'
+  ctx.beginPath();ctx.arc(x+a*r,y+b*r,rand()*r*.094,0,tau);ctx.fill()
+ }
+ ctx.restore()
+ // 两岸一远一近，山腰留雾，远景不穿过标题。
+ seed=innerWidth<=900?187456250:1392880461
+ const horizon=.55*h
+ for(let layer=0;layer<5;layer++){
+  const p=rand()*17, edge=h*(.148-layer*.019),foot=h*(.031-layer*.011)
+  const color=['#42537554','#223d5961','#142f4a94','#0c2339be','#081b2ef7'][layer]
+  const ridge=new Path2D()
+  for(let i=0;i<=w;i++){
+   const u=i/w,v=Math.abs(u-.485)*2
+   let n=0
+   for(let k=1;k<=128;k*=2)n+=Math.sin((u*11+p)*k+p*k*k)/(k**.87)
+   const rise=foot+edge*(.84+.21*n)*v**(1.9-layer*.14)+(.011-layer*.001)*h*n
+   const a=horizon-rise
+   ridge.lineTo(i,a)
+   if(layer===4&&a<horizon&&rand()<.45){
+    const len=d*(.6+rand()**2*5)*Math.min(1,rise/(.03*h))
+    ridge.lineTo(i-d*.4,a-len*.38)
+    ridge.lineTo(i,a-len)
+    ridge.lineTo(i+.36*d,a-len*.39)
+    ridge.lineTo(i,a)
+   }
+  }
+  ridge.lineTo(w,horizon+2);ridge.lineTo(0,horizon+2);ridge.closePath()
+  ctx.fillStyle=color;ctx.fill(ridge)
+  if(layer===4)break
+  ctx.save();ctx.scale(1,h/w*.086)
+  glow(ctx,x,horizon*w/h/.086,w*.39,'#ffedcf2f')
+  ctx.restore()
+  for(let i=0;i<6;i++){
+   const u=rand(),v=(.005+.05*rand())*h
+   ctx.save();ctx.translate(u*w,horizon-v)
+   ctx.scale(1,h/w*(.022+rand()*.025))
+   glow(ctx,0,0,w*(.085+.23*rand()),'#e1ebfa1a')
+   ctx.restore()
+  }
+ }
+ ctx.save();ctx.scale(1,h/w*.078);glow(ctx,x,horizon*w/h/.078,w*.20,'#fff2d795');ctx.restore()
+ ripples=[]
+ for(let i=0;i<sw*3.3;i++){
+  let v=rand()
+  ripples.push([rand(),v,(.001+rand()*.012)*(.12+v*1.45),rand(),tau*rand()])
+ }
+ // 月光在中间形成一条由远到近、逐渐变宽的光路。
+ for(let i=0;i<Math.min(sh*1.35,980);i++){
+  const v=rand()**1.28
+  ripples.push([.5+(rand()+rand()-1)*(.014+v*.088),v,(.003+.026*rand())*(.13+v*1.18),.35+.65*rand(),tau*rand()])
+ }
+ lakeBase.width=sw;lakeBase.height=sh
+ const base=lakeBase.getContext('2d')
+ base.fillStyle=grad(base,0,sh,palette(5,[[0,'#aebdcd'],[.085,'#456680'],[.3,'#1a3b59'],[.66,'#0d253e'],[1,'#061525']]))
+ base.fillRect(0,0,sw,sh)
+ // 折碎的山影衔接岸线，越远离岸边越浅。
+ for(let j=0;j<sh*.28;j++){
+  const depth=j/(sh*.28),line=horizon-j*1.34*h*.45/sh
+  const offset=sw*(.001+depth*.024)*(Math.sin(j*3.2)+rand()-.5)
+  base.globalAlpha=.84*(1-depth)**2.35
+  base.drawImage(night,0,line,w,2,-Math.abs(offset)+offset,j,sw+2*Math.abs(offset),1)
+ }
+ base.globalAlpha=1
+ base.save();base.translate(sw/2,0);base.scale(1,sh/sw*5)
+ glow(base,0,0,sw*.185,'#b7d5f144');glow(base,0,0,sw*.08,'#fff0c936')
+ base.restore()
+ water(0);resetScene()
+}
+// 一次入水共三道波峰。完成练习和公开放流都以同一个原点、速度和衰减绘制。
+const waveLife=4250,waveDelay=580,releaseDuration=waveLife+waveDelay*2
+let releaseAt=-Infinity
+function releasing(now){return !reduce.matches&&now-releaseAt<releaseDuration}
+function rippling(now){
+ if(!releasing(now))return null
+ const age=now-releaseAt,radius=Math.min(sw*.72,sh*1.95)
+ const waves=[]
+ for(let i=0;i<3;i++){
+  const p=(age-i*waveDelay)/waveLife
+  if(p<0||p>=1)continue
+  const u=1-(1-p)**1.62
+  waves.push({r:radius*u,alpha:Math.min(1,p*11)*(1-p**1.45)*(1-.18*i)})
+ }
+ return {waves,age,aspect:Math.min(.265,sh*.246/radius),x:sw*.5,y:sh*.286}
+}
+// 光落在水脊上，背光一侧留一道浅影。两端渐隐，避免整圈描边。
+function crest(c,r,ry,alpha,phase,unit){
+ if(r<unit*2||alpha<.008)return
+ const band=c.createLinearGradient(-r,0,r,0)
+ const shade=c.createLinearGradient(-r,0,r,0)
+ shade.addColorStop(0,"#06214000");shade.addColorStop(.5,"#051c39c4");shade.addColorStop(1,"#06214000")
+ for(let i=0;i<=36;i++){
+  const a=i/18-1
+  const k=(1-a*a)**1.16*(.58+.24*Math.cos(12*a+phase)+.16*Math.sin(56*a-phase)+.09*Math.sin(95*a))
+  band.addColorStop(i/36,'rgba(255,242,208,'+Math.max(0,k)+')')
+ }
+ const steps=Math.min(230,Math.ceil(38+r/unit*.37))
+ for(const side of [-1,1]){
+  const depth=side>0?1:.69
+  const arc=new Path2D()
+  for(let k=0;k<=steps;k++){
+   const u=k*2/steps-1,v=Math.sqrt(1-u*u)
+   const shift=(Math.sin(u*22+phase)+Math.sin(u*65-phase)*.43)*Math.min(unit*.46,ry*.025)
+   arc.lineTo(r*u,side*ry*v*(1+.1*side*v)+shift)
+  }
+  c.save()
+  c.translate(0,depth*unit*2.5)
+  c.strokeStyle=shade;c.globalAlpha=alpha*depth*.37;c.lineWidth=unit*3*depth;c.stroke(arc)
+  c.translate(0,-depth*unit*2.5)
+  c.strokeStyle=band
+  c.globalAlpha=alpha*depth*.27;c.lineWidth=unit*5*depth;c.stroke(arc)
+  c.globalAlpha=alpha*depth*.89;c.lineWidth=unit*1.35*depth;c.stroke(arc)
+  c.restore()
+ }
 }
 function spread(c,fx){
  const {waves,age,x,y,aspect}=fx
- c.save()
- c.translate(x,y)
- if(age<1.8){
-  c.globalAlpha=(1-age/1.8)*.8
-  c.save();c.scale(1,.28);glow(c,0,0,Math.min(sw*.20,sh*.4),'#fff5bfad');c.restore()
+ c.save();c.translate(x,y)
+ if(age<1900){
+  c.save();c.scale(1,.28)
+  c.globalAlpha=(1-age/1900)*.9
+  glow(c,0,0,Math.min(sw*.15,sh*.32),'#fff0b8a1')
+  c.restore()
  }
- const unit=sw/lake.clientWidth
- for(const {r,alpha} of waves){
-  if(r<2)continue
-  const ry=r*aspect
-  // 波峰在近岸更宽，左右两端没入湖色。
-  for(const side of [-1,1]){
-   const depth=side>0?1:.76
-   const band=c.createLinearGradient(-r,0,r,0)
-   for(let i=0;i<=28;i++){
-    const u=i/14-1
-    const light=(1-u*u)**1.18*(.55+.24*Math.sin(17*u+age*1.8+ry*.08)+.18*Math.cos(49*u-age*2.6))
-    band.addColorStop(i/28,'rgba(255,241,207,'+light+')')
-   }
-   const steps=Math.ceil(Math.min(260,Math.max(48,r*.55)))
-   c.beginPath()
-   for(let k=0;k<=steps;k++){
-    const u=k*2/steps-1,v=Math.sqrt(1-u*u)
-    const shimmer=(Math.sin(u*24+age+ry*.05)+Math.sin(u*53-age*2)*.56)*Math.min(.55,ry/62)*unit
-    c.lineTo(r*u,side*ry*v*(1+side*.12*v)+shimmer)
-   }
-   c.save()
-   c.strokeStyle=band
-   c.shadowColor='rgba(1,17,36,.95)';c.shadowOffsetY=3*unit;c.shadowBlur=2*unit
-   c.globalAlpha=alpha*depth*.38;c.lineWidth=unit*5*depth;c.stroke()
-   c.shadowColor='transparent';c.globalAlpha=alpha*depth*.94;c.lineWidth=unit*1.4*depth;c.stroke()
-   c.restore()
-  }
- }
+ for(const {r,alpha} of waves)crest(c,r,r*aspect,alpha,age*.0019+r/sw*11,sw/lake.clientWidth)
  c.restore()
 }
 function water(t){
-const fx=rippling(performance.now())
-let c=sea;
-c.fillStyle=grad(c,0,sh,palette(5,[[0,'#58798a'],[.04,'#3c6076'],[.22,'#1c425c'],[.65,'#0d273f'],[1,'#061525']]));
-c.fillRect(0,0,sw,sh);
-c.save();c.translate(sw/2,0);c.scale(1,sh*5/sw);glow(c,0,0,sw*.21,'#b8deee52');c.restore();
-for(let [u,v,k,s,p] of ripples){
-let a=u+Math.sin(p+t*.24+v*12)*.006,z=v+.003*v*Math.sin(p+t*.5),b=.013+.088*v+.016*Math.sin(v*46+t*.28);
-if(fx){
- const dx=a*sw-fx.x,dy=(z*sh-fx.y)/fx.aspect,distance=Math.hypot(dx,dy)
- for(const wave of fx.waves){
-  const offset=(distance-wave.r)/Math.max(10,sw*.032)
-  if(Math.abs(offset)>2.8)continue
-  const amount=Math.sin(offset*3.14)*Math.exp(-offset*offset)*wave.alpha
-  z+=amount*.023*dy/(1+distance);a+=amount*.009*dx/(1+distance)
+ const now=performance.now(),fx=rippling(now),c=sea
+ c.drawImage(lakeBase,0,0)
+ for(let [u,v,k,s,p] of ripples){
+  let a=u+Math.sin(p+t*.26+v*12)*.004,z=v+.003*v*Math.sin(p+t*.57)
+  if(fx){
+   const dx=a*sw-fx.x,dy=(z*sh-fx.y)/fx.aspect,distance=Math.hypot(dx,dy)
+   for(const wave of fx.waves){
+    const offset=(distance-wave.r)/Math.max(10,sw*.037)
+    if(Math.abs(offset)>2.7)continue
+    const bend=Math.sin(offset*Math.PI)*Math.exp(-offset*offset)*wave.alpha/(1+distance)
+    z+=bend*.027*dy;a+=bend*.016*dx
+   }
+  }
+  const mid=Math.abs(a-.5+.003*Math.sin(t*.68+v*61))
+  const flash=Math.max(0,1-mid/(.013+.083*v+.005*Math.sin(v*76+t*.44)))
+  const power=.5+.5*Math.sin(p+t*(.55+s*.46)+v*38)
+  if(flash>0&&s>.32){
+   c.fillStyle='#fff1cf';c.globalAlpha=flash**.9*(.15+power*.67)*(1-v)**1.4
+  }else{
+   c.fillStyle=s>.56?'#b7d4e6':'#04101f';c.globalAlpha=(.029+s*.064+power*.045)*(1.1-v*.72)
+  }
+  const len=k*sw*(.58+power*.78),ht=(.42+s*1.36)*(.7+v)
+  c.fillRect(a*sw-len*.5,z*sh,len,ht)
  }
-}
-let mid=Math.abs(a-.5+.003*Math.sin(t*.7+v*52));
-let flash=Math.max(0,1-mid/b),power=(.46+.54*Math.sin(p+t*(.69+s*.52)+v*34));
-if(flash>0&&s>.32){
-c.fillStyle='#fff0ca';c.globalAlpha=flash**.75*(.38+power*.56)*(1-v*.85)
-}else{
-c.fillStyle=s>.54?'#a2c6d9':'#041424';c.globalAlpha=(.035+s*.076+power*.067)*(1.12-v*.5)
-}
-c.fillRect(a*sw-k*sw*.5,z*sh,k*sw*(.64+power*.72),Math.min(4,(.5+s*1.8)*(.72+v)))
-}
-c.globalAlpha=1;
+ c.globalAlpha=1
  if(fx)spread(c,fx)
- paintRings(c,performance.now())
+ else paintRings(c,now)
 }
-function tick(now){if(!document.hidden&&!reduce.matches&&now-lastPaint>(now-releaseAt<6500?31:65)&&(!pop.open||pop.classList.contains('ritual'))){water(now/1000);drawScene(now);lastPaint=now}requestAnimationFrame(tick)}
-// 轻触或拖过水面产生涟漪。只在湖上收集坐标，限制同时绘制的波纹数。
-let rings=[],lastTouch=-1000;
+function tick(now){
+ const active=releasing(now)||rings.length>0
+ if(!document.hidden&&!reduce.matches&&now-lastPaint>(active?31:76)&&(!pop.open||pop.classList.contains('ritual'))){
+  water(now/1000);drawScene(now);lastPaint=now
+ }
+ requestAnimationFrame(tick)
+}
+// 轻触只激起两道更浅、更短的水纹。放流时不再叠加别的波纹。
+let rings=[],lastTouch=-1000
 function splash(x,y){
- if(reduce.matches)return;
- rings.push({x,y,born:performance.now()});
- if(rings.length>15)rings.shift()
+ const born=performance.now()
+ if(reduce.matches||releasing(born))return
+ rings.push({x,y,born})
+ if(rings.length>4)rings.shift()
 }
 function paintRings(c,now){
- rings=rings.filter(r=>now-r.born<3300);
- c.save();
+ rings=rings.filter(r=>now-r.born<2540)
  for(const ring of rings){
-  for(let i=0;i<3;i++){
-   let phase=(now-ring.born-i*240)/2800;
-   if(phase<0||phase>1)continue;
-   let radius=(1-(1-phase)**2)*Math.min(sw*.34,sh*.61)*(1+ring.y*.4);
-   c.globalAlpha=(1-phase)**1.7;
-   c.strokeStyle='#ffedbc';c.lineWidth=1.5;
-   c.beginPath();c.ellipse(ring.x*sw,ring.y*sh,radius,radius*(.15+ring.y*.17),0,0,tau);c.stroke()
+  c.save();c.translate(ring.x*sw,ring.y*sh)
+  for(let i=0;i<2;i++){
+   const p=(now-ring.born-i*340)/2200
+   if(p<0||p>=1)continue
+   const r=(1-(1-p)**1.8)*Math.min(sw*.36,sh*.76)
+   crest(c,r,r*(.16+ring.y*.15),Math.min(1,p*10)*(1-p)**1.4*.83,p*3,.8*sw/lake.clientWidth)
   }
+  c.restore()
  }
- c.restore()
 }
 function touchLake(e){
- if(e.type==='pointermove'&&(!e.buttons||performance.now()-lastTouch<150))return;
+ if(afterWave){if(e.type==='pointerdown')revealLake();return}
+ if(e.type==='pointermove'&&(!e.buttons||performance.now()-lastTouch<200))return;
  lastTouch=performance.now();let box=lake.getBoundingClientRect();
  const x=(e.clientX-box.left)/box.width, y=(e.clientY-box.top)/box.height;
  if(selection&&!document.body.classList.contains('shared')&&!document.body.classList.contains('still')&&e.type==='pointerdown'&&e.isPrimary!==false&&e.button===0){
@@ -781,6 +777,7 @@ function touchLake(e){
   const dx=e.clientX-box.left-flower.x,dy=e.clientY-scene.getBoundingClientRect().top-flower.y;
   if(Math.abs(dx)<65*flower.zoom&&dy>=-58*flower.zoom&&dy<9*flower.zoom)bloomStart=lastTouch
  }
+ if(releasing(lastTouch))return
  splash(x,y);
  if(e.isPrimary!==false && (e.type!=='pointerdown'||e.button===0))drop(x,y,e.type==='pointermove');
  document.body.classList.add('touched')
@@ -930,14 +927,14 @@ function translateLabel(s){
 }
 const sectionKeys=['今日一念','在线抄经','静坐计时','烦恼树洞','每日观心','情绪记录','放下执念','给未来的自己写信','我的手记'];
 const icons=[
-'M20 34Q7 24 20 5q13 19 0 29ZM19 34Q6 31 5 13q7 1 10 6M21 34q13-3 14-21-7 1-10 6M5 34h30',
-'M7 33Q4 24 14 23l3 3q-1 8-10 7ZM14 23 28 6q5-4 6 2L17 26M23 13l5 5M5 36h30',
-'M7 24a14 14 0 1 1 26 0M4 31q8-2 16 0t16 0M11 36h18M9 26h22M20 9v10l6 3',
-'M10 34q6-6 5-14l-6-6m6 6 5-6m-5 11 6-2q6-2 8-7m-7 18q-4-4-3-10M6 21q-8-8 4-12 2-8 12-4 9-3 11 8 8 9-4 13M5 35h28',
-'M3 20Q20-3 37 20 20 43 3 20ZM26 20a6 6 0 1 1-6-6M24 10q3-3 2-6M16 10q-3-3-2-6',
-'M6 6q8-2 14 2 6-4 14-2v27q-8-2-14 2-6-4-14-2ZM20 8v27M11 14h4m-4 6h4m10-6h4m-4 6h4',
-'M5 35Q15 21 30 12M11 28Q5 10 34 5q0 28-23 23ZM18 21l7-1M19 20l1-6M24 34h11',
-'M4 10h32v22H4ZM4 11l16 12 16-12M4 32l12-12m8 0 12 12',
+'M20 33C11 26 12 15 20 5C28 15 29 26 20 33ZM19 33Q5 30 4 13Q10 14 14 18M21 33Q35 30 36 13Q30 14 26 18M5 35H35',
+'M5 32C11 31 6 23 15 22L19 26C17 34 10 35 5 32ZM15 22L29 6Q33 2 35 7L19 26M24 12L29 16M4 36H35',
+'M6 24A14 14 0 1 1 34 24M20 10V19L26 22M7 27Q13 26 20 27T33 27M4 31Q12 30 20 31T36 31M12 35H28',
+'M5 35H35M13 35Q20 29 19 20L13 14M19 20L25 13M19 25L27 21M26 35Q21 31 21 25M12 26C1 26 2 15 8 13C7 7 15 3 20 6C26 2 34 8 32 14C40 20 33 28 27 26',
+'M3 20Q20 -2 37 20Q20 42 3 20ZM27 20A7 7 0 1 1 20 13A6 6 0 0 0 27 20ZM20 4V7M10 6L12 9M30 6L28 9',
+'M10 5H32V35H10Q6 35 6 31V9Q6 5 10 5ZM12 5V35M17 14H27M17 20H24M26 27V35',
+'M5 35Q16 21 29 12M11 28Q5 11 34 5Q35 33 11 28ZM18 21L26 20M19 20L20 13M22 34H35',
+'M4 9H36V32H4ZM4 10L19 22Q20 23 21 22L36 10M4 32L16 20M24 20L36 32',
 'M7 5h26v30H7ZM12 5v30m10-30v13l4-3 4 3V5'];
 const icon=i=>'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+icons[i]+'"/></svg>';
 const nav=$('nav'),pop=$('#pop'),panel=$('#panel'),notice=$('#notice');
@@ -956,14 +953,13 @@ let leave=null;
 
 // 共用对话框。传入页面模板，不插入用户书写的原文。
 function show(n,html){
- resetNext();
+ revealLake();closeSound();resetNext();
  leaveRitual();
  leave=null;notice.textContent='';$('#heading').innerHTML=icon(n)+t(sectionKeys[n]);panel.innerHTML=html;
  if(!pop.open)pop.showModal();pop.scrollTop=0;$('.close').focus({preventScroll:true});
 }
 function warn(str){notice.textContent=str;notice.scrollIntoView({block:'nearest'})}
 function finish(){
- if($('.welcome'))localWrite('welcomed-v1','yes')
  leaveRitual();stopClock();pop.close();panel.replaceChildren();leave=null}
 function closePanel(){
  if(pop.dataset.busy==='yes')return;
@@ -980,12 +976,29 @@ function updateMoon(){
  $('#moon').setAttribute('aria-label',name);
  $('#moon').title=name;
  $('#moon').setAttribute('aria-pressed',String(still));
- txt('#hint',english?'Tap the moon for quiet · Touch the water':'点月隐去菜单 · 轻触水面泛起涟漪');
+ txt('#hint',english?'Tap the moon to hide or show the menus':'轻点月亮，隐去菜单');
  $('#wind').setAttribute('aria-label',english?'Wind sounds':'风声');
  $('#book').setAttribute('aria-label',english?'Journal':'手记');
  waterLabel()
 }
+function closeSound(){
+ $('#sounds').hidden=true
+ $('#soundOpen').setAttribute('aria-expanded','false')
+}
+click('soundOpen',()=>{
+ if(!$('#sounds').hidden)return closeSound()
+ $('#sounds').hidden=false
+ $('#soundOpen').setAttribute('aria-expanded','true')
+})
+function dismissSound(e){if(!$('#sounds').hidden&&!$('#audioMenu').contains(e.target))closeSound()}
+document.addEventListener('pointerdown',dismissSound)
+document.addEventListener('focusin',dismissSound)
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('#sounds').hidden){closeSound();$('#soundOpen').focus()}
+})
 function toggleQuiet(){
+ if(afterWave)return revealLake()
+ closeSound()
  intention=''
  resetNext();
  let still=document.body.classList.toggle('still');
@@ -996,7 +1009,7 @@ function toggleQuiet(){
 click('moon',toggleQuiet);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('still'))toggleQuiet()});
 function updateLanguage(){
- labelMusic();
+ revealLake();labelMusic();
  refreshPost();
  updateGardenTools();
  document.documentElement.lang=english?'en':'zh-CN';
@@ -1005,8 +1018,12 @@ function updateLanguage(){
  button.textContent=english?'中文':'EN';
  button.lang=english?'zh-CN':'en';
  button.setAttribute('aria-label',english?'切换到中文':'Switch to English');
- txt('#wind span',$('#wind').getAttribute('aria-pressed')==='true'?t('风声开'):t('风声'));
+ txt('#wind span',t('风声'));
  txt('#book span',t('手记'));
+ const soundName=english?'Sounds':'声音';
+ txt('#soundOpen span',soundName);
+ $('#soundOpen').setAttribute('aria-label',soundName);
+ $('#sounds').setAttribute('aria-label',soundName);
  txt('#title',t('此刻，心在何处？'));
  txt('#first span',t('说说此刻的心事'));
  nav.setAttribute('aria-label',t('静心练习'));
@@ -1019,14 +1036,32 @@ click('language',()=>{
  try{localStorage.setItem('yinian:language',english?'en':'zh-CN')}catch{}
  updateLanguage()
 });
-// 八项练习完成后共用一次水面反馈。取消、退出和普通触水不经过这里。
-function releaseWave(){
- document.body.classList.add('touched')
- if(reduce.matches)return
- rings.length=0
- releaseAt=performance.now()
- water(releaseAt/1000)
+// 八项练习共用一次入水，取消或退出时不触发。点湖面可提前看下一步。
+let returnTimer,afterWave=null
+function revealLake(){
+ if(!afterWave)return
+ clearTimeout(returnTimer)
+ const reveal=afterWave;afterWave=null
+ document.body.classList.remove('watching')
+ reveal()
 }
+function releaseWave(reveal){
+ clearTimeout(returnTimer)
+ document.body.classList.add('touched')
+ rings.length=0
+ afterWave=reveal
+ if(reduce.matches)return revealLake()
+ document.body.classList.add('watching')
+ releaseAt=performance.now()
+ water(releaseAt/1000);drawScene(releaseAt)
+ returnTimer=setTimeout(revealLake,2600)
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&afterWave)revealLake()
+})
+reduce.addEventListener('change',()=>{
+ if(reduce.matches){releaseAt=-Infinity;rings.length=0;revealLake()}
+})
 
 // 水声和风声共用一个 AudioContext，各自有独立的音量开关。
 // 将短音效内嵌在源码中，离线打开时也能播放。
@@ -1159,7 +1194,7 @@ click('wind',async()=>{
  let wind=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),s=ac.createGain();
  wind.buffer=buf;wind.loop=true;f.type='lowpass';f.frequency.value=470;f.Q.value=-6;l.frequency.value=.045;s.gain.value=80;l.connect(s).connect(f.frequency);wind.connect(f).connect(g).connect(ac.destination);g.gain.value=0;l.start();wind.start();audio={ac,g}
  }
- let {ac,g}=audio,on=b.getAttribute('aria-pressed')!=='true';await ac.resume();g.gain.setTargetAtTime(on ? .29 : 0,ac.currentTime,.28);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?t('风声开'):t('风声');
+ let {ac,g}=audio,on=b.getAttribute('aria-pressed')!=='true';await ac.resume();g.gain.setTargetAtTime(on ? .29 : 0,ac.currentTime,.28);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=t('风声');
  }catch{alert(t('这个浏览器暂时无法播放风声。'))}
 });
 
@@ -1178,7 +1213,8 @@ function save(type,body,more={}){
  }catch{return warn(t('保存失败，请检查浏览器存储权限和剩余空间。文字还在这里。'))}
  completePractice(type,type!==0&&!more.moodOnly||type===0&&more.verseIndex===undefined&&more.poemId===undefined&&more.signId===undefined);
  if(type===7)return sealedLetter(entry);
- follow(t('已收进手记。'),type===5?['lake','book']:type===4?['tree','sit']:type===0?['copy','book']:['breath','book'])
+ const saved=type===5?say('这一刻，记下了。','This moment is in your journal.'):t('已收进手记。')
+ follow(saved,afterSaving(type,more.mood))
 }
 
 // 按本地日期轮换的短偈。每条内容中的换行对应分行显示。
@@ -1587,7 +1623,7 @@ function verse(){
   if(selection)return showSign(selection.id);
   const id=chooseLotus();
   opening=true;bud.classList.add('picked');
-  if(withBell)chime(true);splash(.5,.26);
+  if(withBell)chime(true);
   if(reduce.matches)return showSign(id);
   browse.hidden=true;bud.setAttribute('aria-disabled','true');
   txt('.ritualIntro h2',say('花开见心','A lotus opens'));
@@ -1626,7 +1662,7 @@ function showSign(id){
  txt('.couplet',p.line);txt('.meaning',p.gloss);
  txt('#heading',''+say('一念莲花签','Lotus draw'))
  click('keep',()=>keepReading(id,true));
- click('signDone',()=>follow(say('今日的签，留在湖上。','Today’s lotus rests on the lake.'),['write']));
+ click('signDone',()=>follow(say('今日的签，留在湖上。','Today’s lotus rests on the lake.'),intention==='unsure'?'letter':'write'));
  click('reflect',()=>write(0,p.ask,t('读到这一句，你想起了什么？'),p.number+' · '+p.name));
  click('browse',()=>readVerse());
  if(pickTemporary)warn(say('存储不可用，今日签只在本次打开期间保留。','Storage unavailable. Your draw lasts for this visit.'))
@@ -1649,7 +1685,7 @@ function readVerse(){
   click('keep',()=>keepReading(id,false))
  };
  cycle(0);click('prev',()=>cycle(-1));click('next',()=>cycle(1));
- click('readVerse',()=>{completePractice(0);follow(say('一偈入心。','A moment with a verse.'),['copy','write'])});
+ click('readVerse',()=>{completePractice(0);follow(say('一偈入心。','A moment with a verse.'),'copy')});
  click('backSign',dailyChoice);
  const swipe=$('#swipeVerse');let start;
  swipe.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
@@ -1778,13 +1814,13 @@ function copySutra(pair=daily(passages),original=!english,whole=false){
  a.oninput=e=>{if(!e.isComposing)render()};a.oncompositionend=render;render();
  function proceed(pause){
   if(!done.disabled&&last){
-   markHeart(0);finishCopy();follow(say('《心经》抄完了。','Heart Sutra complete.'),['sit','verse']);return
+   markHeart(0);finishCopy();follow(say('《心经》抄完了。','Heart Sutra complete.'),'sit');return
   }
   const next=i+Number(!done.disabled),ok=markHeart(next);
   if(pause){
    if(!ok)return warn(say('浏览器无法记住进度，请记下段落。','This browser cannot save the part number.'));
    if(!done.disabled)finishCopy();else{intention='';finish();toast(say('下次从第 '+(next+1)+' 段开始。','Resume at part '+(next+1)+' next time.'));return}
-   follow(say('下次从第 '+(next+1)+' 段开始。','Resume at part '+(next+1)+' next time.'),['sit','verse']);return
+   follow(say('下次从第 '+(next+1)+' 段开始。','Resume at part '+(next+1)+' next time.'),'sit');return
   }
   if(!done.disabled)completePractice(1);
   copySutra([0,next],original,true);
@@ -1797,7 +1833,7 @@ function copySutra(pair=daily(passages),original=!english,whole=false){
   }
   if(canSwitch())copySutra(passages[(passages.findIndex(([x,y])=>x===b&&y===i)+1)%passages.length],original)
  });
- click('done',()=>{if(whole)return proceed(false);finishCopy();follow(t('一字一息，慢慢来。'),['sit','verse'])})
+ click('done',()=>{if(whole)return proceed(false);finishCopy();follow(t('一字一息，慢慢来。'),'sit')})
 }
 
 // 静坐计时以实际结束时间为准，降低后台计时器延迟带来的误差。
@@ -1856,7 +1892,7 @@ function clock(startGuided=false){
   remaining=Math.max(0,endAt-Date.now());
   if(!remaining){
    stopClock();completePractice(2);leave=null
-   follow(t('时间到了，慢慢睁开眼睛。'),guided?['mood']:['verse'])
+   follow(guided?say('此刻，感觉怎样？','How do you feel now?'):t('时间到了，慢慢睁开眼睛。'),'mood')
    return
   }
   paint()
@@ -1884,15 +1920,12 @@ function write(n,prompt,place,label=''){
  const tree=n===3;
  show(n,(label?'<p class="tag">'+label+'</p>':'')+'<h2>'+prompt+'</h2>'+space(place)+'<p class="hint">'+(tree?say('随水放下会清空文字，不会公开。手记只保存在当前浏览器，未加密。','Release clears your words privately. Journal entries stay in this browser, unencrypted.'):t('「随水放下」会清空文字。「存入手记」')+localHint())+'</p>'+buttons(action(t('随水放下'),'release'),action(t('存入手记'),'store','alt')));
  click('release',()=>{
- const field=$('#words');
- letWaterFlow();
- const done=()=>{if(field.value.trim())completePractice(n,true);field.value='';follow(say('今天，就先放在这里吧。','Let it rest here for today.'),['breath','verse'],true)};
- if(reduce.matches||!field.value||!field.animate)return done();
- field.readOnly=true;
- $$('#panel button').forEach(b=>b.disabled=true);
- const fading=field.animate([{opacity:1},{opacity:0,filter:'blur(5px)',transform:'translateY(8px)'}],{duration:980,easing:'ease-in-out',fill:'forwards'});
- fading.onfinish=()=>{if(field.isConnected)done()}
- });
+  const field=$('#words')
+  if(field.value.trim())completePractice(n,true)
+  field.value=''
+  letWaterFlow()
+  follow(say('今天，就先放在这里吧。','Let it rest here for today.'),n===4?'mood':n===6?'sit':'breath')
+ })
  click('store',()=>save(n,$('#words').value,{prompt}));if(tree)treeChoices()
 }
 const questions=['今天哪一个瞬间，你感到自己可以慢下来？','此刻，你的身体最想告诉你什么？','今天，你为自己做过的一件小事是什么？','最近有什么是你一直想说，却没说出口的？','此刻，你想好好感谢自己什么？','今天，有什么小事值得再回味一次？','有什么答案，可以允许自己暂时不知道？','今天哪个瞬间，让你感觉被理解了？','上一次发自内心地笑，是为了什么？','接下来的一小时，你想留给什么？','如果心情像天气，此刻的天空是什么样的？'];
@@ -1949,7 +1982,7 @@ function sealedLetter(e){
  $('.sealed').prepend(art);
  txt('.sealed .tag',bilingual('拆信日 · ','Open on ')+e.opens);
  $('#postAdd').append(postPlan(e));
- click('lakeReturn',()=>follow(t('信已封好，来日再见。'),['release','breath']))
+ click('lakeReturn',()=>follow(t('信已封好，来日再见。'),'unsent'))
 }
 function makeCalendar(e,time){
  if(!/^\d{4}-\d\d-\d\d$/.test(e.opens)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))throw Error('date');
@@ -2162,13 +2195,14 @@ function specialPanel(title,svg,html){
 function openSeasons(){
  const say=bilingual;
  specialPanel(say('四季','Seasons'),sceneButton.querySelector('svg').outerHTML,
- '<p class="hint">'+say('此刻 · ','Now · ')+seasonName()+say('　自动模式按当地月份切换。',' · Seasonal mode follows the month.')+'</p><div class="sceneGrid">'+seasons.map(([key,zh,en,color,path])=>'<button data-scene="'+key+'" aria-pressed="'+(key===chosen)+'" style="background:radial-gradient(ellipse at bottom,'+color+',#122839)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'+say(zh,en)+'</button>').join('')+'</div>'+soundMarkup());
+ '<p class="hint">'+say('此刻 · ','Now · ')+seasonName()+say('　自动模式按当地月份切换。',' · Seasonal mode follows the month.')+'</p><div class="sceneGrid">'+seasons.map(([key,zh,en,color,path])=>'<button data-scene="'+key+'" aria-pressed="'+(key===chosen)+'" style="background:radial-gradient(ellipse at bottom,'+color+',#122839)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'+say(zh,en)+'</button>').join('')+'</div>');
  $$('[data-scene]').forEach(b=>b.onclick=()=>{
   chosen=b.dataset.scene;weather=activeWeather();const ok=localWrite('landscape',chosen);
   finish();updateGardenTools();sky();toast((chosen==='auto'?say('随季节变化 · ','Seasonal · '):'')+seasonName()+(ok?'':say(' · 仅本次',' · This visit only')))
- });bindSound()
+ })
 }
 function openLamp(){
+ intention=''
  const {mask,n,stage,streak}=stats(),say=bilingual;
  const streakLine=streak?(mask?say('已连续点亮 '+streak+' 天',streak+' day'+(streak===1?'':'s')+' alight'):say('已连续点亮 '+streak+' 天，今天再续一盏。','Keep your '+streak+'-day streak alive today.')):say('从今天的第一盏灯开始。','Light your first spark today.');
  const items=sectionKeys.slice(0,8).map((k,i)=>{
@@ -2210,10 +2244,10 @@ function startGarden(){
 // 独立透明画布。天空与湖面保留原来的纹理，季节只改变色温与前景。
 const scene=$('#scenery'),brush=scene.getContext('2d');
 const tint={
- spring:['#080f27','#303153','#785e80','#bc8e98','#e9bbad','#95768c','#6d607b','#383f5b','#182541','#080f22'],
+ spring:['#070e24','#2b3459','#65567a','#ac8197','#ffd3b2','#c298a3','#665b79','#333d5f','#162341','#080f22'],
  summer:['#02141e','#072c39','#17525c','#56847b','#abc1a4','#538080','#235a63','#0e414b','#072734','#041624'],
  autumn:['#110f20','#31273b','#674555','#b57963','#f3bf89','#936759','#6e4e50','#493747','#231e32','#0f1121'],
- winter:['#061326','#203955','#527088','#8ea8b8','#c5d5de','#779ab2','#517288','#2f506a','#112940','#071829'],
+ winter:['#071427','#203959','#455f7b','#8497ad','#ebd9ce','#aec1d3','#51708b','#233f5e','#112940','#071829'],
  rain:['#060e19','#102335','#2c4654','#607782','#8c9ca4','#486778','#385364','#233f50','#102739','#07131f']
 };
 function palette(offset,stops){return stops.map(([k,v],i)=>[k,tint[weather]?.[offset+i]||v])}
@@ -2228,16 +2262,13 @@ function resetScene(){
 function oval(c,x,y,rx,ry,color,rot=0){
  c.beginPath();c.ellipse(x,y,rx,ry,rot,0,tau);c.fillStyle=color;c.fill()
 }
-function pondRing(c,x,y,r,a){
- c.save();c.globalAlpha=a;c.strokeStyle='#f7eccf';c.lineWidth=.85;
- c.beginPath();c.ellipse(x,y,r,r*.19,0,0,tau);c.stroke();c.restore()
-}
 const maple=new Path2D('M0 7 L-2 4 -7 5 -6 3 -11 -1 -7 -1 -8 -5 -3 -3 -4 -9 -2 -8 0 -14 2 -8 4 -9 3 -3 8 -5 7 -1 11 -1 6 3 7 5 2 4 .5 7 1 11 0 11Z');
 const petal=new Path2D('M0 6 Q-10 -2 -2 -7 L0 -5 2 -7 Q9 -2 0 6');
 function weatherLayer(c,t){
  if(weather==='clear')return;
+ const resting=!reduce.matches&&!releasing(t*1000);
  const snow=weather==='winter',rain=weather==='rain',fly=weather==='summer',pink=weather==='spring';
- const count=Math.round((snow?155:rain?176:fly?48:pink?36:24)*Math.min(1.35,Math.max(.54,W/1150)));
+ const count=Math.round((snow?96:rain?135:fly?28:pink?23:15)*Math.min(1.35,Math.max(.54,W/1150)));
  for(let i=0;i<count;i++){
   const [u,v,s,p,g]=flakes[i],depth=.35+s*.75;
   let x=u*W,y;
@@ -2254,16 +2285,19 @@ function weatherLayer(c,t){
   x=((x+W+W*.078*phase+Math.sin(p*38+t*.63)*(rain?1:22))%W);
   if(elapsed>=.88){
    let q=(elapsed-.88)/.12;
-   if(!snow&&!reduce.matches)pondRing(c,x,surface,(rain?16:28)*depth*q,.38*(1-q));
+   if(!snow&&resting){
+    c.globalAlpha=.28*Math.sin(q*Math.PI)
+    oval(c,x,surface,(rain?8:14)*depth*q,.55,'#f6ecd7')
+   }
    if(snow||rain)continue
   }
   const quiet=(Math.abs(x-W*.5)<Math.min(W*.4,290)&&y<H*.54)||(y<H*.11);
-  c.globalAlpha=(quiet?.28:.78)*depth;
+  c.globalAlpha=(quiet?.13:.68)*depth;
   if(rain){
    c.beginPath();c.moveTo(x,y);c.lineTo(x-2*depth,y-17*depth);c.strokeStyle='#c6ebff73';c.lineWidth=.85;c.stroke()
   }else if(snow){
    if(s>.88)glow(c,x,y,5,'#e8f8ff99');
-   oval(c,x,y,depth*2.15,depth*2.15,'#eefaff')
+   oval(c,x,y,depth*1.64,depth*1.64,'#eefaff')
   }else{
    c.save();c.translate(x,y);c.rotate(p*40+Math.sin(t*.8+p*13)*.94+t*.24);
    let size=depth*(W<550?.74:1);c.scale(size*(.64+.36*Math.cos(t*.8+v*25)),size*(elapsed>=.88?.35:1));
@@ -2407,7 +2441,7 @@ function lotus(c,x,y,z,age,t,mood=-1){
  const beat=(Math.sin(t*1.15)+1)/2;
  arc(41+23*spread+beat*4,.34-.14*beat,-.6,1.1);arc(43+25*spread+beat*3,.31,1.9,3.74);
  arc(20+spread*15,.48,0,Math.PI);
- if(age<1)pondRing(c,0,2,25+75*spread,.5*(1-spread));
+ if(age<1&&!releasing(t*1000))arc(25+75*spread,.42*(1-spread),.36,2.65);
  const halo=c.createRadialGradient(0,-15,2,0,-15,56+spread*14);
  halo.addColorStop(0,realms[mood]?realms[mood][5]+'85':'#ffbe8980');halo.addColorStop(1,'#fa86a100');
  c.fillStyle=halo;c.fillRect(-72,-86,144,144);
@@ -2434,7 +2468,7 @@ function drawScene(now){
   for(let i=0;i<14;i++){let l=(14-i)/14;c.globalAlpha=l*.58;oval(c,a+Math.sin(i+t*2)*4,b+5+i*2,2+l*6,.7,'#ffd996')}
   c.globalAlpha=1
  }
- if(garden.visits>=2){bird(c,W*.86,H*.632,S);pondRing(c,W*.86,H*.632+21*S,21*S,.35)}
+ if(garden.visits>=2){bird(c,W*.86,H*.632,S);oval(c,W*.86,H*.632+21*S,15*S,.7,'#ffebc353')}
  if(garden.pad){lily(c,x+55*zoom,y+7*zoom,zoom);lily(c,x-38*zoom,y-3*zoom,zoom*.58)}
  if(garden.flower){
   const age=reduce.matches?1:Math.max(0,Math.min(1,(now-bloomStart)/lotusDuration));
@@ -2489,7 +2523,7 @@ function labelMusic(){
  musicButton.setAttribute('aria-pressed',String(musicOn));
  musicButton.title=waiting?bilingual('轻点播放音乐','Tap to play music'):musicOn?bilingual('暂停音乐','Pause music'):bilingual('开启音乐','Play music');
  musicButton.setAttribute('aria-label',musicButton.title);
- txt('#music span',bilingual('乐','Music'))
+ txt('#music span',bilingual('音乐','Music'))
 }
 function playMusic(){
  if(!musicOn||document.hidden||(!song.paused&&!needsTap))return;
@@ -2529,11 +2563,12 @@ function homeNav(){
  nav.replaceChildren()
  sectionKeys.slice(0,8).forEach((label,i)=>{
   const el=document.createElement('button')
-  el.innerHTML=icon(i)+'<span>'+t(label)+'</span>'
+  el.innerHTML=icon(i)+'<span>'+(i===7?say('写给未来',t(label)):t(label))+'</span>'
+  if(i===7&&!english){el.setAttribute('aria-label',label);el.title=label}
   el.onclick=()=>{intention='';openSection(i)}
   nav.append(el)
  })
- $('.logo').setAttribute('aria-label',say('一念 · 查看欢迎卡','Yinian · Welcome'))
+ $('.logo').setAttribute('aria-label',say('一念 · 使用引导','Yinian · Welcome'))
 }
 function choices(title,mark,lines,extra=''){
  specialPanel(title,icon(mark),'<div class="ways">'+lines.map(([i,cn,en,desc,eng],j)=>'<button class="tile" data-go="'+j+'">'+icon(i)+'<span>'+say(cn,en)+'<small>'+say(desc,eng)+'</small></span>'+go+'</button>').join('')+'</div>'+extra)
@@ -2551,81 +2586,71 @@ function feelings(){
  intention=''
  choices(say('此刻，哪一句更像你？','How do you feel?'),4,[
   [2,'我有些焦虑','I feel anxious','月下呼吸 · 一分钟','Breathe for one minute',breathe],
-  [3,'我有些难过','I feel sad','去树洞，说说心事','Write in a quiet space',()=>openSection(3)],
+  [3,'我有些难过','I feel sad','去树洞，说说心事','Write in a quiet space',()=>{intention='sad';openSection(3)}],
   [7,'我放不下一个人','I miss someone','给未来的自己写一封信','Write to your future self',mail],
-  [0,'我有些迷茫','I feel unsure','带着问题，抽一支莲花签','Draw a lotus with a question in mind',verse],
+  [0,'我有些迷茫','I feel unsure','带着问题，抽一支莲花签','Draw a lotus with a question in mind',()=>{intention='unsure';verse()}],
   [6,'我只想静一静','I need some quiet','随缘读一首小偈','Read a short verse',readVerse],
   [5,'我今天很开心','I feel happy','把这一刻记进手记','Save this moment in your journal',()=>{mood();$('.chip').click()}]
  ],'<button id="justLake" class="returnLink">'+say('什么都不做，看看月亮','Just watch the moon')+'</button>')
- $$('[data-go]').forEach((el,i)=>{
-  const fn=el.onclick
-  el.onclick=()=>{intention=['anxious','sad','missing','unsure','quiet','happy'][i];fn()}
- })
  click('justLake',()=>{finish();toggleQuiet()})
 }
 function welcome(){
  const header=say('欢迎来到一念','Welcome to Yinian')
- specialPanel(header,icon(0),'<div class="welcome"><div class="eyebrow">Y I N I A N</div><h2>'+header+'</h2><p>'+say('这里有一片属于你的湖。<br>写下心事，读一首小偈，<br>或是什么都不做，看看月亮。','A quiet lake of your own.<br>Write a thought, read a verse,<br>or simply watch the moon.')+'</p><p>'+say('给自己三分钟，安顿一下内心。','Take three minutes for yourself.')+'</p>'+action(say('进入一念','Enter Yinian'),'enter')+'</div>')
+ specialPanel(header,icon(0),'<div class="welcome"><h2>'+header+'</h2><p>'+say('给自己三分钟，安顿一下内心。','Take three minutes for yourself.')+'</p><p class="guide">'+say('点月亮，藏起菜单。再点一下，回到湖边。<br>轻触水面，看月光慢慢散开。','Tap the moon to hide or show the menus.<br>Touch the lake to ripple the moonlight.')+'</p>'+action(say('回到湖边','Back to the lake'),'enter')+'</div>')
  click('enter',finish);$('#enter').focus()
 }
 $('.logo').onclick=welcome
-let pathEnd=false
+// 只给一个可选的下一步。来意只在当前练习中使用，不转存或传递用户写下的内容。
+let intention='',pathEnd=false
 function resetNext(){
- clearTimeout(nextTimer);document.body.classList.remove('watching')
  if(!pathEnd)return
- pathEnd=false
- $('.hero').classList.remove('after');$('#more').replaceChildren()
+ pathEnd=false;intention=''
+ $('.hero').classList.remove('after')
+ $('#more').replaceChildren()
  txt('#title',t('此刻，心在何处？'))
 }
 const again={
  mood:['记下此刻','Note my mood',mood],
- unsent:['把余下的话放下','Let go',()=>write(6,say('还有哪句话，想留在今晚的湖边？','What would you leave here tonight?'),say('不用寄出，写到这里就好。','These words are just for you.'))],
+ unsent:['放下余念','Let go',()=>write(6,say('还有什么想放下的？','What would you like to let go of?'),say('不用寄出，写到这里就好。','These words are just for you.'))],
  letter:['写给明天的自己','Write to tomorrow',()=>{mail();$('#opening').value=day(1)}],
  breath:['呼吸一分钟','Breathe for a minute',breathe],
  verse:['读一首小偈','Read a verse',readVerse],
  copy:['抄一段经文','Copy a passage',()=>copySutra()],
  sit:['静坐片刻','Meditate',()=>{minutes=3;clock(false)}],
- write:['写下感受','Reflect',()=>openSection(4)],
- release:['放下执念','Let go',()=>topics(6)],
- lake:['去众生湖送祝福','Send a blessing',sharedLake],
- book:['看看手记','My journal',()=>journal()],
- tree:['写下心事','Write a thought',()=>openSection(3)],
- home:['回到湖边','Back to the lake',()=>{finish();resetNext()}]
+ write:['写下感受','Reflect',()=>{
+  syncPick()
+  if(selection)write(4,cardInfo(selection.id).ask,t('今天的我…'),dateLine())
+  else openSection(4)
+ }],
+ tree:['去树洞说说','Write a thought',()=>openSection(3)],
+ home:['回到湖边','Back to the lake',()=>$('#first').focus({preventScroll:true})]
 }
-// 当前一次练习的来意只在内存里保留，不记录原文。
-let intention='',nextTimer
-const pathsAfter={
- anxious:['呼吸慢下来了，此刻感觉怎样？','How do you feel after breathing?','mood'],
- sad:['已收进手记，先歇一会儿。','Saved. Take a moment to rest.','breath'],
- missing:['信已封好。把没说完的话交给湖水吧。','Your letter is sealed. Let the water take the rest.','unsent'],
- unsure:['把这一念，留给明天的自己。','Keep this thought for tomorrow.','letter'],
- quiet:['读过一句，也可以慢慢写一句。','Stay with a few words on the page.','copy'],
- happy:['这一刻已记下。也送一份祝福吧。','Saved. Pass a kind wish along.','lake']
-}
-function nextLinks(target,keys){
- target.replaceChildren()
- const suggestion=pathsAfter[intention]?.[2]||keys[0]
- const items=intention==='last'||!suggestion?['home']:[suggestion,'home']
- for(const k of items){
-  const [cn,en,fn]=again[k],btn=document.createElement('button')
-  btn.textContent=say(cn,en)
-  btn.onclick=()=>{resetNext();intention=k==='home'?'':'last';fn()}
-  target.append(btn)
+function afterSaving(type,feeling){
+ if(type===0)return 'copy'
+ if(type===4)return 'mood'
+ if(type===5){
+  if([t('喜悦'),t('期待')].includes(feeling))return 'letter'
+  if([t('难过'),t('委屈'),t('生气')].includes(feeling))return 'tree'
+  if(feeling===t('平静'))return 'verse'
  }
+ return 'breath'
 }
-function follow(message,keys,flow=false){
- const path=pathsAfter[intention]
- const saved=message===t('已收进手记。')
- const heading=path&&!flow&&(!saved||intention==='happy'||intention==='sad')?path[english?1:0]:message
- finish();txt('#title',heading);pathEnd=true;releaseWave()
+function follow(message,suggestion){
+ const next=intention==='last'?['home']:[suggestion,'home']
+ intention=''
+ finish()
+ pathEnd=true
  $('.hero').classList.add('after')
- const box=$('#more')
- const offer=()=>{if(!pathEnd)return;nextLinks(box,keys);if(!pop.open)$('#title').focus({preventScroll:true})}
- if(!reduce.matches){
-  document.body.classList.add('watching')
-  nextTimer=setTimeout(()=>{document.body.classList.remove('watching');offer()},2800)
- }else offer()
-
+ txt('#title',message)
+ releaseWave(()=>{
+  for(const k of next){
+   const [cn,en,fn]=again[k],btn=document.createElement('button')
+   btn.textContent=say(cn,en)
+   btn.onclick=()=>{resetNext();intention=k==='home'?'':'last';fn()}
+   $('#more').append(btn)
+  }
+  $('#title').focus({preventScroll:true})
+ })
 }
 function treeChoices(){
  const link=document.createElement('button')
@@ -2653,7 +2678,7 @@ function treeChoices(){
    try{
     await pond('publish',{key,id,note,share:true})
     if(!submit.isConnected)return
-    field.value='';completePractice(3,true);letWaterFlow();finish();sharedLake(id);releaseWave()
+    field.value='';completePractice(3,true);letWaterFlow();sharedLake(id)
    }catch(e){if(submit.isConnected)warn(e.message)}
    finally{busy(false);if(submit.isConnected)submit.textContent=say('确认公开放流','Publish note')}
   })
@@ -2738,7 +2763,8 @@ async function sharedLake(newId){
  click('exitShore',backHome);click('myShore',myNotes)
  click('addNote',()=>{backHome();openSection(3)})
  click('againLake',()=>sharedLake())
- $('#exitShore').focus({preventScroll:true})
+ const focusBack=()=>$('#exitShore')?.focus({preventScroll:true})
+ if(newId)releaseWave(focusBack);else focusBack()
  const info=$('#pondMessage')
  info.textContent=newId?say('心事已放流，愿你安好。','Your note is afloat.'):say('静候花开…','Waiting for flowers…')
  try{
@@ -2789,7 +2815,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.open&&!$('#sho
 
 syncPick();startGarden();updateLanguage();sky();
 window.addEventListener('hashchange',receivePair)
-if(!receivePair()&&!localRead('welcomed-v1'))welcome()
+// 直接来到湖边，初次来访只在水面留一句短提示。
+if(!receivePair()){
+ if(localRead('welcomed-v1'))document.body.classList.add('touched')
+ else{
+  localWrite('welcomed-v1','yes')
+  setTimeout(()=>document.body.classList.add('touched'),6500)
+ }
+}
 </script>
 </body>
 </html>
