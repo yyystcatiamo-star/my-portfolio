@@ -950,7 +950,22 @@ function touchLake(e){
 }
 lake.addEventListener('pointerdown',touchLake);
 lake.addEventListener('pointermove',touchLake);
-requestAnimationFrame(tick);let resize;window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(sky,120)});
+requestAnimationFrame(tick);
+// 手机工具栏展开后，画布高度可能单独变化。按实际显示尺寸重画，避免把圆月纵向压扁。
+function fitSky(){
+ const d=Math.min(2,devicePixelRatio||1)
+ const width=night.offsetWidth,height=night.offsetHeight
+ if(width&&height&&(night.width!==Math.round(width*d)||night.height!==Math.round(height*d)))sky()
+}
+if('ResizeObserver' in window)new ResizeObserver(fitSky).observe(night)
+let fitFrame=0
+function scheduleSkyFit(){
+ if(!fitFrame)fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitSky()})
+}
+window.addEventListener('resize',scheduleSkyFit)
+window.visualViewport?.addEventListener('resize',scheduleSkyFit)
+window.addEventListener('pageshow',scheduleSkyFit)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleSkyFit()})
 
 // 八项练习和手记的名称与图标。顺序与 openSection 的页面索引一致。
 // 中文为界面文案的键。仅切换内置文案，用户自行书写的文字不做转换。
