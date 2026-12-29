@@ -47,8 +47,6 @@ h1{font-size:clamp(32px,min(3.36vw,5.4svh),62px);line-height:1.48;letter-spacing
 #title{outline:0;color:#fff9eb;text-shadow:0 2px 15px #0b183bb0}
 #first,.welcome #enter{position:relative;min-height:44px;margin-top:clamp(10px,2.15svh,28px);padding:6px 13px;letter-spacing:.14em;padding-left:calc(13px + .14em);color:#fff8e6;text-shadow:0 1px 4px #091932d9,0 0 13px #0b203b}
 #first:after,.welcome #enter:after{content:"";height:1px;position:absolute;left:-5px;right:-5px;bottom:1px;background:linear-gradient(90deg,transparent,#f3dfb797 24%,#f3dfb797 76%,transparent)}
-#first svg{position:absolute;left:calc(100% - 6px);width:15px;height:15px;transform:rotate(-90deg);transition:transform .35s}
-#first:hover svg{transform:translateX(3px) rotate(-90deg)}
 #first:hover,.welcome #enter:hover{color:var(--gold)}
 nav{position:absolute;bottom:max(7%,env(safe-area-inset-bottom));width:min(90%,1200px);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:start}
 nav button{display:flex;flex-direction:column;gap:14px;padding:9px 0;color:#f8f5e9;font:400 clamp(15px,1.22vw,19px)/1.5 var(--serif);letter-spacing:.12em;white-space:nowrap;text-shadow:0 1px 9px #041524}
@@ -654,6 +652,28 @@ dialog:has(.readPage,.signPage,#entries,.sceneGrid)::backdrop{backdrop-filter:no
 #feelingsOn{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
 .monthBook[open]~#entries section{border-color:#e3cea65e}
 
+/* 文字浮上来时，湖上的近景淡去。 */
+#scenery{transition:opacity .55s ease}
+body:has(#pop[open]:not(.ritual)) #scenery{opacity:.065}
+#lake{transition:filter .42s ease}
+body:has(#pop[open].lakeside) #lake{filter:brightness(.87)}
+#first svg{position:absolute;bottom:-7px;left:calc(50% - 19px);height:15px;width:38px;stroke-width:1.05;color:#ffe6b7;transition:transform .6s}
+#first:after{left:-7px;right:-7px;bottom:1px;background:linear-gradient(90deg,transparent,#f3dfb7ad 22%,#f3dfb7ad calc(50% - 19px),transparent calc(50% - 18px),transparent calc(50% + 18px),#f3dfb7ad calc(50% + 19px),#f3dfb7ad 78%,transparent)}
+#first:is(:focus-visible,:hover) svg{transform:scale(1.11)}
+nav button{position:relative}
+nav button:before{content:"";position:absolute;top:-10px;width:92px;max-width:100%;height:72px;pointer-events:none;opacity:0;background:radial-gradient(ellipse,#ffda8930,transparent 68%);transition:opacity .54s}
+nav button:focus-visible:before{opacity:.92}
+@media(hover:hover){
+ nav button:hover:before{opacity:.92}
+ nav button:hover svg{color:#fff2ca}
+}
+/* 首访提示位于倒影正上方，用极窄的暗部隔开字与碎光。 */
+#hint,#gardenToast:not(:empty){
+ color:#fffaed;text-shadow:0 1px 2px #031429,0 0 6px #031429,0 0 13px #071b30;
+ padding:14px 0;margin-top:-14px;
+ background:radial-gradient(ellipse min(166px,47vw) 49% at 50% 50%,#07162e76,transparent)
+}
+
 </style>
 </head>
 <body>
@@ -679,7 +699,7 @@ dialog:has(.readPage,.signPage,#entries,.sceneGrid)::backdrop{backdrop-filter:no
 </div>
 </header>
 <section class="hero"><h1 id="title" tabindex="-1" aria-live="polite">此刻，心在何处？</h1>
-<button id="first"><span>说说此刻的心事</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button><div class="next" id="more"></div></section>
+<button id="first"><span>说说此刻的心事</span><svg viewBox="0 0 38 15" aria-hidden="true"><path d="M13 7a6 6 0 0 1 12 0M1 7q6-.75 16 0t20 0M9 10q4-.6 10 0t10 0M16 13h6"/></svg></button><div class="next" id="more"></div></section>
 <nav aria-label="静心练习"></nav>
 <button id="postLight" hidden>
 <svg viewBox="0 0 96 70" aria-hidden="true">
@@ -719,7 +739,85 @@ function grad(c,y,z,colors){let g=c.createLinearGradient(0,y,0,z);colors.forEach
 function glow(c,x,y,r,color){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'rgba(136,192,222,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
 // 静态山色只在季节或尺寸变化时绘制，湖面取它的倒影。
 const lakeBase=document.createElement('canvas')
+// 山岚和月面的纹理只在换景或改变尺寸时生成，不参与逐帧动画。
+function cloudNoise(key){
+ const field=new Float32Array(128*128)
+ for(let i=0;i<field.length;i++){key=key*16807%2147483647;field[i]=key/2147483647}
+ return (x,y)=>{
+  const a=Math.floor(x),b=Math.floor(y),u=a&127,v=(a+1)&127,j=(b&127)*128,k=((b+1)&127)*128
+  x-=a;y-=b;x=x*x*(3-2*x);y=y*y*(3-2*y)
+  return (field[j+u]*(1-x)+field[j+v]*x)*(1-y)+(field[k+u]*(1-x)+field[k+v]*x)*y
+ }
+}
+function skyWash(){
+ const mist=document.createElement('canvas'),n=cloudNoise(419)
+ const width=mist.width=Math.min(800,Math.round(w*.65)),height=mist.height=Math.min(340,Math.round(h*.34))
+ const pen=mist.getContext('2d'),pixels=pen.createImageData(width,height),data=pixels.data
+ const tint=weather==='spring'||weather==='autumn'
+ for(let j=0,idx=0;j<height;j++)for(let i=0;i<width;i++,idx+=4){
+  const u=i/width,v=j/height,edge=Math.abs(u-.5)*2
+  // 沿山脊横向铺开，月下与题字处留空。
+  const a=u*5.4,b=v*16+n(3*u,v*3)*2.45
+  const f=.5*n(a,b)+.27*n(a*2.4,b*2.22)+.14*n(a*5,b*5)+.09*n(a*12,b*11)
+  const veil=Math.min(1,edge*edge*1.85+.025)*Math.sin(v*Math.PI)**1.45
+  data[idx]=tint?255:205;data[idx+1]=tint?213:231;data[idx+2]=tint?199:255
+  data[idx+3]=Math.max(0,f-.44)*veil*(weather==='rain'?146:86)
+ }
+ pen.putImageData(pixels,0,0)
+ ctx.drawImage(mist,0,0,w,h*.55)
+}
+// 山脚的杉林有疏密和远近，近处的树冠打破笔直的水岸。
+function fir(c,x,y,height,lean){
+ c.save();c.translate(x,y);c.scale(height,height);c.transform(1,0,lean,1,0,0)
+ c.beginPath();c.moveTo(-.022,.03);c.lineTo(0,-1);c.lineTo(.021,.03)
+ for(const side of [-1,1]){
+  for(let i=0;i<12;i++){
+   const v=i/15,r=(.022+.252*v)*(.54+rand()*.7)*side
+   c.moveTo(0,-1+v)
+   c.lineTo(r*.62,-.93+v);c.lineTo(r,-.91+v+rand()*.046)
+   c.lineTo(r*.59,-.919+v);c.lineTo(r*.86,-.875+v)
+   c.lineTo(0,-.89+v)
+  }
+ }
+ c.fill();c.restore()
+}
+function forest(profile,layer,d){
+ const saved=seed
+ seed=83274+layer
+ const z=Math.min(w/d/660,1.25,h/d/725)
+ const unit=d*Math.max(.68,z)*(layer===4?1:.48)
+ // 用局部坐标安排树丛，横竖屏的笔触保持同一尺度。
+ ctx.save()
+ ctx.fillStyle=layer===4?'#081b2e':'#132f47'
+ for(let i=0;i<w;i+=unit*(1.1+rand()*2.4)){
+  const u=i/w,y=profile[Math.floor(i)]
+  const group=Math.max(0,.36+.32*Math.sin(47*u)+.2*Math.sin(113*u)+.19*Math.sin(21*u))
+  const extent=Math.min(1,(h*.55-y)/(.024*h))
+  if(extent<=0||Math.abs(u-.5)<.16)continue
+  const size=(3.4+group*(5+rand()**3*22))*extent
+  ctx.globalAlpha=layer===4?.93:.58
+  fir(ctx,i,y+unit*size*.22,unit*size,(rand()-.5)*.15)
+ }
+ ctx.restore();seed=saved
+}
+function shoreMist(c,d){
+ const saved=seed
+ seed=96830
+ c.save()
+ for(let i=0;i<60;i++){
+  let u=rand(),x=u*w,y=h*(.55-rand()**2*.022)
+  const width=w*(.028+rand()*.14)
+  const height=d*(.42+rand()**2*4.8)
+  c.save();c.translate(x,y);c.scale(1,height/width)
+  c.globalAlpha=.018+rand()*.04
+  glow(c,0,0,width,'#e1e9f4')
+  c.restore()
+ }
+ c.restore();seed=saved
+}
+
 function sky(){
+ if(!night.offsetWidth||!lake.offsetWidth)return
  seed=571
  const d=Math.min(2,devicePixelRatio||1)
  w=night.width=Math.round(night.offsetWidth*d);h=night.height=Math.round(night.offsetHeight*d)
@@ -727,6 +825,7 @@ function sky(){
  const x=w*.5,y=h*(innerWidth<=900 ? .197 : .205),r=$('#moon').offsetWidth*d*.5
  ctx.fillStyle=grad(ctx,0,h*.55,palette(0,[[0,'#050f23'],[.40,'#1a3451'],[.77,'#35536f'],[.93,'#8498a5'],[1,'#ffdfbe']]))
  ctx.fillRect(0,0,w,h)
+ skyWash()
  glow(ctx,x,y,r*5.6,'#9ebfdf33');glow(ctx,x,y,r*2.8,'#dcedff39')
  glow(ctx,x,y,r*1.75,'#fff2cb42');glow(ctx,x,y,r*1.16,'#ffefc05c')
  for(let i=0;i<w*h/(d*d*3200);i++){
@@ -754,13 +853,14 @@ function sky(){
  for(let layer=0;layer<5;layer++){
   const p=rand()*17, edge=h*(.148-layer*.019),foot=h*(.031-layer*.011)
   const color=['#42537554','#223d5961','#142f4a94','#0c2339be','#081b2ef7'][layer]
-  const ridge=new Path2D()
+  const ridge=new Path2D(),profile=new Float32Array(w)
   for(let i=0;i<=w;i++){
    const u=i/w,v=Math.abs(u-.485)*2
    let n=0
    for(let k=1;k<=128;k*=2)n+=Math.sin((u*11+p)*k+p*k*k)/(k**.87)
    const rise=foot+edge*(.84+.21*n)*v**(1.9-layer*.14)+(.011-layer*.001)*h*n
    const a=horizon-rise
+   if(i<w)profile[i]=a
    ridge.lineTo(i,a)
    if(layer===4&&a<horizon&&rand()<.45){
     const len=d*(.6+rand()**2*5)*Math.min(1,rise/(.03*h))
@@ -772,6 +872,7 @@ function sky(){
   }
   ridge.lineTo(w,horizon+2);ridge.lineTo(0,horizon+2);ridge.closePath()
   ctx.fillStyle=color;ctx.fill(ridge)
+  if(layer>=3)forest(profile,layer,d)
   if(layer===4)break
   ctx.save();ctx.scale(1,h/w*.086)
   glow(ctx,x,horizon*w/h/.086,w*.39,'#ffedcf2f')
@@ -784,16 +885,12 @@ function sky(){
    ctx.restore()
   }
  }
+ shoreMist(ctx,d)
  ctx.save();ctx.scale(1,h/w*.078);glow(ctx,x,horizon*w/h/.078,w*.20,'#fff2d795');ctx.restore()
  ripples=[]
  for(let i=0;i<sw*3.3;i++){
   let v=rand()
   ripples.push([rand(),v,(.001+rand()*.012)*(.12+v*1.45),rand(),tau*rand()])
- }
- // 月光在中间形成一条由远到近、逐渐变宽的光路。
- for(let i=0;i<Math.min(sh*1.35,980);i++){
-  const v=rand()**1.28
-  ripples.push([.5+(rand()+rand()-1)*(.014+v*.088),v,(.003+.026*rand())*(.13+v*1.18),.35+.65*rand(),tau*rand()])
  }
  lakeBase.width=sw;lakeBase.height=sh
  const base=lakeBase.getContext('2d')
@@ -810,6 +907,7 @@ function sky(){
  base.save();base.translate(sw/2,0);base.scale(1,sh/sw*5)
  glow(base,0,0,sw*.185,'#b7d5f144');glow(base,0,0,sw*.08,'#fff0c936')
  base.restore()
+ layReflections(base)
  water(0);resetScene()
 }
 // 一次入水共三道波峰。完成练习和公开放流都以同一个原点、速度和衰减绘制。
@@ -858,46 +956,131 @@ function crest(c,r,ry,alpha,phase,unit){
   c.restore()
  }
 }
-function spread(c,fx){
- const {waves,age,x,y,aspect}=fx
- c.save();c.translate(x,y)
- if(age<1900){
-  c.save();c.scale(1,.28)
-  c.globalAlpha=(1-age/1900)*.9
-  glow(c,0,0,Math.min(sw*.15,sh*.32),'#fff0b8a1')
-  c.restore()
+// 月光按月轮的直径铺在水面，窄屏上保留足够的碎光。每段水纹有明暗两面。
+const silver=document.createElement('canvas')
+let pathWidth=0,fragments=[],waterUnit=1,surfaceWaves=[]
+function layReflections(base){
+ waterUnit=sw/lake.clientWidth
+ pathWidth=Math.min($('#moon').offsetWidth*waterUnit,sw*.225)
+ const saved=seed
+ seed=9189
+ const count=Math.round(Math.min(990,sh/waterUnit*1.68+140))
+ fragments=[]
+ for(let i=0;i<count;i++){
+  const v=rand()**1.42,side=(rand()+rand()-1)
+  fragments.push([v,side,rand(),rand(),rand()*tau,(1-Math.abs(side)**1.4)*(1-v)**1.11])
  }
- for(const {r,alpha} of waves)crest(c,r,r*aspect,alpha,age*.0019+r/sw*11,sw/lake.clientWidth)
- c.restore()
+ seed=saved
+ base.save()
+ base.translate(sw*.5,sh*.24);base.scale(1,sh/pathWidth*.63)
+ glow(base,0,0,pathWidth*.84,'#ffe5ae2b')
+ glow(base,0,0,pathWidth*.36,'#fff1cb33')
+ base.restore()
+ if(silver.width===100)return
+ silver.width=100;silver.height=16
+ const c=silver.getContext('2d')
+ const a=c.createLinearGradient(0,0,100,0)
+ const tones=[[0,'#fff1bf00'],[.25,'#ffecc8b8'],[.48,'#fffce9'],[.68,'#fff5d2dc'],[1,'#ffe7ba00']]
+ tones.forEach(([u,k])=>a.addColorStop(u,k))
+ c.fillStyle=a
+ c.fill(new Path2D('M0 8 Q21 6 40 3 L64 5 L100 8 Q82 8 68 11 L37 10 L18 9Z'))
+ c.globalAlpha=.42;c.fillRect(19,13,36,2)
+}
+// 触水与放流共用波峰的位置。倒影被波前推开，越过波峰后回到原来的一侧。
+function waveFields(now,fx){
+ const fields=[]
+ function add(x,y,aspect,r,alpha,phase,size){
+  const width=Math.min(48*waterUnit,Math.max(20*waterUnit,pathWidth*.25))*size
+  fields.push({x,y,aspect,r,alpha,phase,size,width,limit:r+2.5*width})
+ }
+ if(fx){
+  for(const wave of fx.waves)add(fx.x,fx.y,fx.aspect,wave.r,wave.alpha,fx.age*.0019+wave.r/sw*11,1)
+ }else{
+  if(rings.length)rings=rings.filter(r=>now-r.born<2540)
+  for(const ring of rings){
+   for(let i=0;i<2;i++){
+    const p=(now-ring.born-i*340)/2200
+    if(p<0||p>=1)continue
+    const radius=(1-(1-p)**1.8)*Math.min(sw*.36,sh*.76)
+    add(ring.x*sw,ring.y*sh,.16+ring.y*.15,radius,Math.min(1,p*10)*(1-p)**1.4*.83,p*3,.8)
+   }
+  }
+ }
+ return fields
+}
+function bendAt(x,y,fields){
+ let lift=0,side=0,light=0
+ for(const f of fields){
+  const dx=x-f.x,dy=(y-f.y)/f.aspect
+  if(Math.abs(dx)>f.limit||Math.abs(dy)>f.limit)continue
+  const dist=Math.sqrt(dx*dx+dy*dy),k=(dist-f.r)/f.width
+  if(Math.abs(k)>2.5)continue
+  const envelope=Math.exp(-k*k)*f.alpha,delta=envelope*Math.sin(k*2.6)
+  const amount=Math.min(f.r*.45,pathWidth*.29)*delta/(1+dist)
+  side+=amount*dx
+  lift+=amount*dy*f.aspect
+  light+=envelope
+ }
+ return {lift,side,light:Math.min(1,light)}
+}
+function moonPath(c,t,fields){
+ const d=waterUnit
+ for(const [v,u,k,s,phase,intensity] of fragments){
+  const depth=.135+v*1.27
+  const flicker=.5+.5*Math.sin(phase+t*(.62+.51*s)+v*28)
+  const swell=Math.sin(v*51+t*.48)+.55*Math.sin(v*113-t*.55)
+  const width=pathWidth*(.115+.85*v)*(1+.19*swell)
+  let x=sw*.5+width*(u+.123*Math.sin(t*.34+v*49))+.035*pathWidth*Math.sin(phase+t*.39)
+  let y=sh*v+v*2.1*d*Math.cos(t*.51+phase),glint=0
+  if(fields.length){
+   const b=bendAt(x,y,fields)
+   // 波峰把相邻的碎光分成不同长度，波面归静时不改变原有相位。
+   x+=b.side+b.light*pathWidth*.31*Math.sin(phase)
+   y+=b.lift+b.light*d*3*Math.sin(phase*3)
+   glint=b.light
+  }
+  const length=pathWidth*(.024+.31*k)*depth*(.62+flicker*.72)*(1+glint*1.7)
+  const ht=d*(.98+1.9*s)*(.82+v*1.73)
+  c.globalAlpha=Math.min(1,intensity*(.17+.83*flicker**1.7)*(1+glint))
+  c.drawImage(silver,x-length*.5,y-ht*.5,length,ht)
+  if(flicker>.8&&s>.6&&k>.38){
+   c.globalAlpha*=.44
+   c.drawImage(silver,x-length*.84,y-ht*1.6,length*1.68,ht*3.2)
+  }
+ }
+ c.globalAlpha=1
 }
 function water(t){
  const now=performance.now(),fx=rippling(now),c=sea
+ surfaceWaves=waveFields(now,fx)
+ const fields=surfaceWaves
  c.drawImage(lakeBase,0,0)
- for(let [u,v,k,s,p] of ripples){
-  let a=u+Math.sin(p+t*.26+v*12)*.004,z=v+.003*v*Math.sin(p+t*.57)
-  if(fx){
-   const dx=a*sw-fx.x,dy=(z*sh-fx.y)/fx.aspect,distance=Math.hypot(dx,dy)
-   for(const wave of fx.waves){
-    const offset=(distance-wave.r)/Math.max(10,sw*.037)
-    if(Math.abs(offset)>2.7)continue
-    const bend=Math.sin(offset*Math.PI)*Math.exp(-offset*offset)*wave.alpha/(1+distance)
-    z+=bend*.027*dy;a+=bend*.016*dx
-   }
-  }
-  const mid=Math.abs(a-.5+.003*Math.sin(t*.68+v*61))
-  const flash=Math.max(0,1-mid/(.013+.083*v+.005*Math.sin(v*76+t*.44)))
+ for(const [u,v,k,s,p] of ripples){
+  let x=(u+Math.sin(p+t*.26+v*12)*.004)*sw,y=(v+.003*v*Math.sin(p+t*.57))*sh
   const power=.5+.5*Math.sin(p+t*(.55+s*.46)+v*38)
-  if(flash>0&&s>.32){
-   c.fillStyle='#fff1cf';c.globalAlpha=flash**.9*(.15+power*.67)*(1-v)**1.4
-  }else{
-   c.fillStyle=s>.56?'#b7d4e6':'#04101f';c.globalAlpha=(.029+s*.064+power*.045)*(1.1-v*.72)
+  let glint=0
+  if(fields.length){
+   const b=bendAt(x,y,fields)
+   x+=b.side;y+=b.lift;glint=b.light
   }
+  c.fillStyle=s>.56?'#bfdbec':'#04101f'
+  c.globalAlpha=(.025+s*.06+power*.039+glint*.22)*(1.1-v*.72)
   const len=k*sw*(.58+power*.78),ht=(.42+s*1.36)*(.7+v)
-  c.fillRect(a*sw-len*.5,z*sh,len,ht)
+  c.fillRect(x-len*.5,y,len,ht)
  }
  c.globalAlpha=1
- if(fx)spread(c,fx)
- else paintRings(c,now)
+ moonPath(c,t,fields)
+ if(fx&&fx.age<1900){
+  c.save();c.translate(fx.x,fx.y);c.scale(1,.28)
+  c.globalAlpha=(1-fx.age/1900)*.86
+  glow(c,0,0,Math.min(sw*.15,sh*.32),'#fff0b8a1')
+  c.restore()
+ }
+ for(const f of fields){
+  c.save();c.translate(f.x,f.y)
+  crest(c,f.r,f.r*f.aspect,f.alpha,f.phase,f.size*waterUnit)
+  c.restore()
+ }
 }
 function tick(now){
  const active=releasing(now)||rings.length>0
@@ -913,19 +1096,6 @@ function splash(x,y){
  if(reduce.matches||releasing(born))return
  rings.push({x,y,born})
  if(rings.length>4)rings.shift()
-}
-function paintRings(c,now){
- rings=rings.filter(r=>now-r.born<2540)
- for(const ring of rings){
-  c.save();c.translate(ring.x*sw,ring.y*sh)
-  for(let i=0;i<2;i++){
-   const p=(now-ring.born-i*340)/2200
-   if(p<0||p>=1)continue
-   const r=(1-(1-p)**1.8)*Math.min(sw*.36,sh*.76)
-   crest(c,r,r*(.16+ring.y*.15),Math.min(1,p*10)*(1-p)**1.4*.83,p*3,.8*sw/lake.clientWidth)
-  }
-  c.restore()
- }
 }
 function touchLake(e){
  if(afterWave){if(e.type==='pointerdown')revealLake();return}
@@ -1189,6 +1359,7 @@ function toggleQuiet(){
  let still=document.body.classList.toggle('still');
  $$('header,.hero,nav').forEach(el=>el.inert=still);
  document.body.classList.add('touched');
+ if(reduce.matches)drawScene(performance.now())
  updateMoon()
 }
 click('moon',toggleQuiet);
@@ -2141,7 +2312,9 @@ const isDue=e=>e.type===7&&e.opens&&e.opens<=day()&&!e.readOn&&e.lamp!==false;
 function refreshPost(){
  let count=0;try{count=records().filter(isDue).length}catch{}
  const light=$('#postLight');
+ const changed=light.hidden!==!count
  light.hidden=!count;$('#book').classList.toggle('arrival',!!count);
+ if(changed&&reduce.matches&&W)drawScene(performance.now())
  const title=bilingual('你有 '+count+' 封来信，轻点拆阅',count===1?'Open your letter':'Open your '+count+' letters');
  light.title=title;light.setAttribute('aria-label',title);
  txt('#postLight span',bilingual('来信',count===1?'Letter':'Letters')+(count>1?' · '+count:''))
@@ -2715,13 +2888,135 @@ function lotus(c,x,y,z,age,t,mood=-1){
  c.rotate(tilt);c.drawImage(image,-76,-68,152,76);
  c.restore()
 }
+// 一叶乌篷。竹篾、船舷和灯笼绘入同一张小画布，水中再逐行取样。
+const skiff=document.createElement('canvas')
+function paintSkiff(){
+ const c=skiff.getContext('2d'),d=3
+ skiff.width=220*d;skiff.height=80*d
+ c.setTransform(d,0,0,d,110*d,68*d)
+ c.lineCap='round';c.lineJoin='round'
+ function ink(path,color,width=0){
+  const p=new Path2D(path)
+  if(width){c.strokeStyle=color;c.lineWidth=width;c.stroke(p)}
+  else{c.fillStyle=color;c.fill(p)}
+ }
+ // 向月的一头略高，船尾探出一支长橹。
+ ink('M-81 -15 Q-60 -6 1 -7 L68 -11 L62 -4 Q46 1 -43 0 Q-65 0 -81 -15Z','#091528')
+ ink('M-82 -16 Q-68 -11 -26 -10 Q25 -9 67 -13 L73 -14 L69 -10 Q-23 -1 -75 -11Z','#121c2b')
+ ink('M-82 -16 Q-56 -9 -18 -10 L60 -12','#c7b595',1.05)
+ ink('M-78 -12 Q-57 -6 -21 -7 L52 -9','#5f5152',.75)
+ ink('M-68 -9 Q-58 -3 -26 -4 L41 -6','#6b5351',.55)
+ ink('M39 -21 L94 0 M58 -16 L58 -8','#101825',1.7)
+ ink('M72 -9 L95 -1 L99 2 L82 -3Z','#0c1d2d')
+ ink('M39 -22 L61 -14','#dfbf8f',.63)
+ // 篷顶以竹箍收边，篷口透出极暗的暖光。
+ const roof=grad(c,-35,-8,[[0,'#4b4545'],[.38,'#252937'],[1,'#0e192a']])
+ ink('M-28 -10 Q-27 -34 -12 -34 L26 -33 Q41 -32 42 -10Z',roof)
+ for(let j=0;j<4;j++){
+  c.save();c.translate(j*10.7,0)
+  ink('M-11 -33.5 Q1 -34 7 -11','#0c1925',2.3)
+  ink('M-10 -34 Q2 -33 7 -11','#b5a18c',.75)
+  c.restore()
+ }
+ ink('M-27 -10 Q-26 -33 -13 -34 Q-1 -34 2 -10Z','#0b1626')
+ ink('M-26 -10 Q-25 -33 -12 -34 L27 -33 Q37 -32 41 -15','#d0b896',1)
+ ink('M-20 -10 Q-21 -22 -15 -25 L-6 -25 L-3 -10Z','#73482d')
+ ink('M-19 -10 L-17 -23 L-8 -23 L-6 -10Z','#f4ad54')
+ ink('M-16 -25 L-16 -10 M-11 -25 L-10 -10 M-19 -18 H-6','#583323',1.5)
+ ink('M-26 -10 Q-24 -33 -13 -33 Q-15 -20 -18 -10Z','#18202b')
+ ink('M-32 -10 H42','#322d32',2)
+ ink('M-35 -11 H4','#b98452',.8)
+ // 前灯挑在微弯的竹竿下。
+ ink('M-54 -11 Q-55 -30 -57 -46 M-69 -40 L-49 -42 M-65 -40 V-35 M-61 -41 L-57 -45 L-51 -41','#111c29',1.55)
+ ink('M-66 -40 V-35 M-56 -32 L-55 -16','#d4a667',.65)
+ ink('M-75 -15 L-75 -20 L-72 -20 L-72 -14 M-44 -11 L-43 -14 H-35 L-34 -10','#1b2230')
+ glow(c,-65,-28,27,'#ffb65578');glow(c,-65,-28,13,'#ffb338e0')
+ oval(c,-65,-28,4.7,6.8,'#ffb750')
+ oval(c,-65,-28,3.4,6.4,'#ffefae')
+ oval(c,-65,-28,1.7,5.5,'#ffffec')
+ ink('M-68 -35 H-62 M-68 -21 H-62','#76422b',1.7)
+ ink('M-65 -21 V-18','#ed9251',1.1)
+ ink('M-70 -13 Q-57 -10 -34 -10','#ffce79',1.35)
+ glow(c,-14,-18,17,'#ffb5535e')
+}
+function driftBoat(c,t){
+ const compact=W<700,short=H<=715&&W<=900
+ const unit=compact?Math.min(.48,W/948,H/1540):Math.min(1.04,W/1640,H/1160)
+ const x=W*(compact?.724:.667)+unit*(5*Math.sin(.18*t)+1.8*Math.sin(.37*t))
+ const y=H*(short?.639:compact?.655:.672)+unit*(.81*Math.sin(1.19*t)+.32*Math.sin(1.98*t))
+ const level=dx=>surfaceWaves.length?bendAt((x+dx*unit)*waterUnit,(y-H*.55)*waterUnit,surfaceWaves).lift/waterUnit:0
+ const left=level(-48),right=level(48)
+ const roll=Math.max(-.038,Math.min(.038,(right-left)/(180*unit)))+.009*Math.sin(.84*t)-.004*Math.sin(1.31*t)
+ c.save();c.translate(x,y+Math.min(2*unit,Math.max(-2*unit,(left+right)*.18)));c.scale(unit,unit)
+ oval(c,1,1,87,3.4,'#0715286b')
+ c.save();c.rotate(roll)
+ c.drawImage(skiff,-110,-68,220,80);c.restore()
+ // 水线以下的船影由上到下逐渐被细浪打散。
+ for(let i=0;i<28;i++){
+  const k=i/28,f=Math.sin(i*1.88+t*1.08)+.65*Math.sin(i*3.71-t*1.4)
+  const a=1.45*i
+  c.globalAlpha=(.55+.14*f)*(1-k)**1.21
+  c.drawImage(skiff,0,(68-a-2)*3,660,6,-110+f*(.8+k*6.5),a*.86,220,1.35+.21*f)
+ }
+ c.globalAlpha=.24
+ c.save();c.translate(-65,19);c.scale(.49,1)
+ glow(c,0,0,39,'#ffb445a3');c.restore()
+ for(let i=0;i<28;i++){
+  const k=i/28,a=Math.sin(i*5.21+t*1.56),f=Math.cos(i*4.69-t*.91)
+  c.globalAlpha=(.53+.28*a+.16*f)*(1-k**1.16)
+  oval(c,-65+f*(2+5*k)+a*2,3+i*1.95+f*.46,1+(1+a)*4.2,.48+.25*(1+f),i%3?'#ffc474':'#fff0ac')
+ }
+ for(let i=0;i<14;i++){
+  c.globalAlpha=.22+.14*Math.cos(i*19+t)
+  oval(c,(i%2?1:-1)*(64+Math.sin(i*9.1)*18),1+i*.61,3+2.8*Math.cos(i*9.4+t*.72),.54,'#e7edf6')
+ }
+ c.restore()
+}
+
+// 写过心事才亮的岸灯。屋檐和窗格给远处的灯火一个落点。
+const eaves=new Path2D('M-21 -13 Q-13 -11 -4 -19 L5 -19 Q11 -13 20 -14 L15 -10 H-16Z')
+function windowLight(c,t,S){
+ c.save();c.translate(W*.215,H*.55)
+ const z=Math.max(.58,S*.95)
+ c.scale(z,z)
+ glow(c,0,-7,34,'#ffac576e')
+ c.fillStyle='#091a2b';c.fill(eaves);c.fillRect(-14,-11,27,11)
+ c.strokeStyle='#8293a1';c.lineWidth=.72;c.beginPath();c.moveTo(-21,-13);c.quadraticCurveTo(-12,-11,-4,-19);c.lineTo(5,-19);c.quadraticCurveTo(12,-13,20,-14);c.stroke()
+ for(let i=0;i<6;i++){
+  c.fillStyle=['#b5783c','#e59643','#ffe39e','#ffd588','#ffb451','#c57538'][i]
+  c.fillRect(-11+i*3.7,-9,2.48,5.6)
+ }
+ c.fillStyle='#7b4931';c.fillRect(-12,-7,23,.66)
+ glow(c,-1,-7,15,'#ffbf5f82')
+ c.fillStyle='#0a1e2e';c.fillRect(-23,-1.9,42,2.3)
+ for(let i=0;i<22;i++){
+  const k=1-i/22,f=Math.sin(i*7.8+t*1.32)
+  c.globalAlpha=k*(.36+.17*f)
+  oval(c,Math.sin(i*4.2+t)*(2+6*(1-k)),2+i*1.48,k*(6+4*f)+.4,.62,'#ffcb82')
+ }
+ c.restore()
+}
+// 水鸟沿用来访记录。脚尖入水，羽色与远景同一色温。
+const heron={
+ body:new Path2D('M18 -11 Q9 -14 4 -21 Q-1 -26 -9 -23 C-14 -30 -5 -30 -6 -35 Q-7 -40 -15 -36 L-19 -34 Q-15 -32 -10 -34 C-11 -29 -23 -26 -13 -16 Q-5 -8 7 -13Z'),
+ wing:new Path2D('M15 -13 Q9 -15 3 -20 C-4 -26 -14 -21 -6 -17 Q-2 -14 9 -14 L0 -17Z'),
+ legs:new Path2D('M-4 -14 L-6 -1 M0 -13 L1 -9 L4 -2'),
+ bill:new Path2D('M-16 -35 L-29 -34 L-16 -33Z')
+}
 function bird(c,x,y,S){
- c.save();c.translate(x,y);c.scale(S,S);
- c.fillStyle='#102a36';c.fillRect(-4,0,8,21);
- c.strokeStyle='#f1b96d';c.lineWidth=1.2;c.beginPath();c.moveTo(-3,-6);c.lineTo(-1,1);c.moveTo(2,-6);c.lineTo(4,1);c.stroke();
- c.fillStyle='#152b3c';c.fill(new Path2D('M-5 -15L-25 -9L-10 -9L-16 -6L0 -8Z'));
- oval(c,0,-12,12,8,'#d8d1ad',-.28);oval(c,-3,-13,10,5,'#315569',-.38);oval(c,8,-20,7,6.4,'#112737');
- c.fillStyle='#ffbd6f';c.fill(new Path2D('M13 -21L22 -19L13 -18Z'));oval(c,10,-21,1,1,'#ffffff');c.restore()
+ c.save();c.translate(x,y);c.scale(S,S)
+ oval(c,0,0,19,1.1,'#091b2e7f')
+ oval(c,-4,1,11,.52,'#f6e6c769')
+ c.strokeStyle='#181f29';c.lineWidth=1.36;c.stroke(heron.legs)
+ c.fillStyle='#c1d0d7';c.fill(heron.body)
+ c.fillStyle='#7992a6';c.fill(heron.wing)
+ c.fillStyle='#e7ad60';c.fill(heron.bill)
+ oval(c,-14,-35,.87,.87,'#1a2330')
+ for(let i=0;i<9;i++){
+  const k=i/9
+  oval(c,-2-9*k+Math.sin(i*26)*3,6+i*1.32,7-4*k,.53,'#dee7eb38')
+ }
+ c.restore()
 }
 // 月光从书写的位置收拢，落在第一道波峰的原点。画布不接触书写内容。
 function fallingLight(c,now){
@@ -2747,14 +3042,10 @@ function drawScene(now){
  c.clearRect(0,0,W,H);c.save();weatherLayer(c,t);c.restore();
  if(now<releaseAt)fallingLight(c,now)
  if(document.body.classList.contains('shared')||pop.classList.contains('ritual'))return;
+ if($('#postLight').hidden||document.body.classList.contains('still'))driftBoat(c,t)
  const S=lotusZoom(),{x,y,zoom}=lotusPosition(t,S);
- if(garden.light){
-  const a=.783*W,b=H*.548;
-  glow(c,a,b,35*S,'#ffa933ba');oval(c,a,b,3.2*S,4*S,'#ffe0a1');
-  for(let i=0;i<14;i++){let l=(14-i)/14;c.globalAlpha=l*.58;oval(c,a+Math.sin(i+t*2)*4,b+5+i*2,2+l*6,.7,'#ffd996')}
-  c.globalAlpha=1
- }
- if(garden.visits>=2){bird(c,W*.86,H*.632,S);oval(c,W*.86,H*.632+21*S,15*S,.7,'#ffebc353')}
+ if(garden.light)windowLight(c,t,S)
+ if(garden.visits>=2)bird(c,W*(W<700?.899:.86),H*(W<700?.609:.645),S*.84)
  if(garden.pad){lily(c,x+55*zoom,y+7*zoom,zoom);lily(c,x-38*zoom,y-3*zoom,zoom*.58)}
  if(garden.flower){
   const age=reduce.matches?1:Math.max(0,Math.min(1,(now-bloomStart)/lotusDuration));
@@ -3113,7 +3404,7 @@ async function readNote(id,flower){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.open&&!$('#shore').hidden)backHome()})
 
-syncPick();startGarden();updateLanguage();sky();
+paintSkiff();syncPick();startGarden();updateLanguage();sky();
 window.addEventListener('hashchange',receivePair)
 // 直接来到湖边，初次来访只在水面留一句短提示。
 if(!receivePair()){
