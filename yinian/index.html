@@ -26,19 +26,25 @@ button.logo{padding:0;min-height:44px;gap:12px;line-height:1;letter-spacing:norm
 .logo svg{width:43px;height:43px}
 .logo b{font:400 25px/1 var(--serif);letter-spacing:.2em}
 .logo small{display:block;font:9px/1.2 Georgia,serif;letter-spacing:.43em;margin:8px 0 0 1px;color:inherit;opacity:.86}
-.tools{gap:clamp(10px,2vw,31px);color:#e9ebee}
+.tools{gap:clamp(18px,2.25vw,34px);color:#e9ebee;white-space:nowrap}
 .tools button{min-height:44px;min-width:42px;gap:8px;padding:7px 2px;font-size:15px;letter-spacing:.09em}
 .tools svg{width:21px;height:21px;stroke-width:1.32}
 .tools button[aria-pressed=true],.tools button[aria-expanded=true],#audioMenu:has([aria-pressed=true]) #soundOpen{color:var(--gold)}
-#language{font:15px/1.4 Georgia,var(--serif);letter-spacing:.06em;min-width:34px;position:relative}
-#language:before{content:"";position:absolute;left:calc(-1 * clamp(5px,1vw,15.5px));height:14px;width:1px;background:#f4e8c743}
-#seasonNow{color:var(--gold);font-size:.88em}
-#sounds{position:absolute;top:calc(100% + 10px);right:0;width:min(212px,88vw);padding:7px 18px;background:linear-gradient(140deg,#192f45ef,#0c2035f5);border:1px solid #deebff2b;border-radius:18px;box-shadow:0 14px 40px #0002;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:show .25s ease-out}
+#language{font:15px/1.4 Georgia,var(--serif);letter-spacing:.06em;min-width:40px;position:relative}
+#language:before{content:"";position:absolute;left:calc(-1 * clamp(9px,1.125vw,17px));height:14px;width:1px;background:#f4e8c743}
+#sounds{position:absolute;top:calc(100% + 10px);right:0;width:min(262px,90vw);max-height:calc(92dvh - 60px);overflow:auto;overscroll-behavior:contain;padding:6px 19px;background:linear-gradient(140deg,#192f45ef,#0c2035f5);border:1px solid #deebff2b;border-radius:18px;box-shadow:0 14px 40px #0002;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:show .25s ease-out}
 #sounds button{width:100%;display:flex;justify-content:flex-start;min-height:52px;gap:14px}
 #sounds button+button{border-top:1px solid #fff1cd1f}
-#sounds button:after{content:"";width:32px;height:18px;margin-left:auto;background:radial-gradient(circle at 8px 50%,currentColor 5px,transparent 6px);border:1px solid #d3e3eb66;border-radius:11px}
+#sounds button[aria-pressed]:after{content:"";width:32px;height:18px;margin-left:auto;background:radial-gradient(circle at 8px 50%,currentColor 5px,transparent 6px);border:1px solid #d3e3eb66;border-radius:11px}
 #sounds button[aria-pressed=true]:after{background:radial-gradient(circle at 24px 50%,currentColor 5px,transparent 6px) #efdcb71c;border-color:currentColor}
 #sounds .slash{display:none}
+#sounds #seasonOpen{min-height:57px;gap:12px}
+html:lang(en) #sounds #seasonOpen{gap:9px}
+#seasonNow{margin-left:auto;color:var(--gold);font-size:14px;letter-spacing:.04em}
+#seasonOpen:after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:1px 1px 0 0;margin:0 3px 0 -6px;opacity:.75}
+#sounds button:focus-visible{outline-offset:-1px}
+#soundOpen svg{width:23px;height:23px}
+#book svg{width:20px;height:20px}
 #music.waiting{color:var(--gold)}
 .hero{position:absolute;top:33%;width:100%;text-align:center;text-shadow:0 2px 16px #041a33aa;background:radial-gradient(ellipse closest-side,#06193229,transparent)}
 h1,h2,h3,p{margin:0;font-weight:400}
@@ -55,10 +61,12 @@ nav button:lang(zh) span{padding-left:.12em}
 @media(hover:hover){nav button:hover svg{transform:translateY(-4px)}}
 @media(max-width:900px){
  header{top:max(env(safe-area-inset-top),3svh)}
+ /* No clipped headline peeking out behind the open popover on small screens. */
+ header:has(#soundOpen[aria-expanded=true])~.hero{visibility:hidden}
+
  .logo svg{width:36px;height:36px}
  .logo b{font-size:22px}.logo small{font-size:8px;margin-top:6px}
- #seasonNow{display:none}
- .tools{gap:clamp(2px,1.5vw,14px)}
+ .tools{gap:18px}
  .tools button{font-size:14px;gap:5px}
  .hero{top:32.4%}
  h1{font-size:clamp(23px,min(7.05vw,4.85svh),40px);letter-spacing:.15em;padding-left:.48em}
@@ -68,19 +76,22 @@ nav button:lang(zh) span{padding-left:.12em}
  nav button svg{width:31px;height:31px;stroke-width:1.45}
 }
 @media(max-width:620px){
- .logo svg,#book span,#soundOpen span,#seasonOpen svg{display:none}
- .tools{gap:clamp(3px,1.8vw,10px)}
- .tools button{min-width:40px;padding:6px 0;letter-spacing:.05em}
- .tools #lamp{margin-right:4px}
- #lamp svg{height:17px;width:17px}
- #language{font-size:14px;min-width:32px}
+ .logo svg{display:none}
+ .tools{gap:clamp(12px,4vw,22px)}
+ .tools button{min-width:44px;padding:6px 0;letter-spacing:.04em}
+ #soundOpen svg,#book svg{width:19px;height:19px}
+ #sounds button{font-size:15px}
+ #language{font-size:14px;min-width:42px;margin-right:-6px}
  #language:before{display:none}
+}
+@media(max-width:350px){
+ html:lang(en) .tools{gap:6px}
+ html:lang(en) .tools button{letter-spacing:0}
 }
 @media(max-width:359px){
  header{left:4%;right:4%}
  .logo b{font-size:20px}.logo small{font-size:8px}
- .tools button{min-width:36px}.tools #lamp{margin-right:0}
- #lamp svg{display:none}.tools{gap:3px}
+ #soundOpen svg,#book svg{display:none}
 }
 @media(max-height:715px) and (max-width:900px){
  nav{row-gap:6px;bottom:max(3%,env(safe-area-inset-bottom))}
@@ -176,9 +187,9 @@ html:lang(en) nav button{white-space:normal;line-height:1.3;text-wrap:balance}
  html:lang(en) nav button{font-size:15px}
 }
 @media(max-width:620px){
- html:lang(en) .tools{gap:4px}
- html:lang(en) #lamp span{display:none}
- html:lang(en) #lamp svg{display:block;width:20px;height:20px}
+ html:lang(en) .tools{gap:12px}
+ html:lang(en) #sounds button{font-size:14px}
+ html:lang(en) :is(#soundOpen,#book) svg{display:none}
  html:lang(en) nav button{font-size:clamp(13px,3.6vw,16px);padding:4px 1px;letter-spacing:0}
  html:lang(en) nav button span{max-width:5em;min-height:2.6em}
  html:lang(en) #first{font-size:16px}
@@ -219,12 +230,15 @@ body.still .home :is(header,.hero,nav){pointer-events:none}
 #practice .actions{margin-top:17px}
 @media(max-width:380px){#practice .actions{gap:8px}#practice .actions button{padding-inline:14px}#model{letter-spacing:.035em}}
 #scenery{position:absolute;inset:0;width:100%;height:max(568px,100svh);pointer-events:none}
-.tools .gardenLink{gap:7px;min-height:44px;white-space:nowrap}
-#lamp.lit,#lamp.lit svg,.gold{color:var(--gold)}
-#lamp.lit svg{fill:#ffca6c44;filter:drop-shadow(0 0 5px #ffac45ad)}
-#lamp.fresh{animation:lightup 1.6s ease-out}
-@keyframes lightup{35%{transform:scale(1.12);filter:drop-shadow(0 0 12px gold)}}
-#seasonNow{color:var(--gold)}
+/* 手记里的练习入口只在完成练习后点亮。 */
+#lamp{justify-content:flex-start;gap:13px;padding:0 0 15px;margin-bottom:14px}
+#lamp span{display:block;line-height:1.55}
+#lamp small{display:block;margin-top:3px;font-size:14px;line-height:1.6}
+#lamp>svg:first-child{width:25px;height:28px;color:var(--muted)}
+#lamp>svg:last-child{margin-left:auto}
+#lamp.lit>svg:first-child,.gold{color:var(--gold)}
+#lamp.lit>svg:first-child{fill:#ffca6c44;filter:drop-shadow(0 0 5px #ffac45ad)}
+.lampHead:not(.lit) svg{color:#e8e8e1;fill:none;filter:none}
 #gardenToast{position:absolute;left:50%;top:58.5%;width:92%;transform:translateX(-50%);color:var(--ivory);text-shadow:0 1px 8px #001225;text-align:center;letter-spacing:.075em;font-size:15px;pointer-events:none}
 body.still #gardenToast{visibility:hidden}
 #gardenToast:not(:empty)~#hint{opacity:0}
@@ -663,11 +677,10 @@ dialog:has(.readPage,.signPage,#entries,.sceneGrid)::backdrop{backdrop-filter:no
 <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" stroke="none" d="M39 10C25-8 0 5 2 27s36 27 43 4c3-10-1-17-5-20 8 14 1 33-15 32C3 42 2 13 20 8c7-2 14 0 18 4L35 8Z"/><path d="M9 30c9-2 19 2 29-1M15 34q8-1 16 0M19 25a5 5 0 0 1 10 0"/></svg>
 <div><b>一念</b><small>YINIAN</small></div></button>
 <div class="tools">
-<button class="gardenLink" id="seasonOpen"><svg aria-hidden="true" class="seasonsIcon" viewBox="0 0 24 24"><path d="M12 10C3 1 21 1 12 10C21 0 27 17 14 12C27 14 13 28 12 14C10 28 -3 17 10 12C-3 17 3 0 12 10Z"/></svg><span>四季</span><small id="seasonNow"></small></button>
-<button class="gardenLink" id="lamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c0 6-6 6-5 12-2-1-2.5-3-2.5-4.5C-1 24 21 26 20 13c-.2-3-2-7-7-11Z"/><path d="M12 21c-4-1-3-4 0-7 0 2 4 4 0 7Z"/></svg><span>心灯</span></button>
 <div id="audioMenu">
-<button id="soundOpen" aria-expanded="false" aria-controls="sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4"/></svg><span>声音</span></button>
+<button id="soundOpen" aria-expanded="false" aria-controls="sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.8" cy="5.8" r="2.25"/><path d="m2.5 14.5 6-8 5.5 7 3.3-3.5 4.2 4.5M2.5 17.6q4.8-1.4 9.5 0t9.5 0M7 21h10"/></svg><span>湖景与声音</span></button>
 <div id="sounds" hidden role="group">
+<button id="seasonOpen" aria-haspopup="dialog"><svg aria-hidden="true" class="seasonsIcon" viewBox="0 0 24 24"><path d="M12 10C3 1 21 1 12 10C21 0 27 17 14 12C27 14 13 28 12 14C10 28 -3 17 10 12C-3 17 3 0 12 10Z"/></svg><span>切换湖景</span><small id="seasonNow"></small></button>
 <button id="music" aria-label="开启音乐" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 18V6l12-3v13M8 9l12-3"/><ellipse cx="5.2" cy="18.9" rx="3.1" ry="2.5"/><ellipse cx="17.1" cy="16.9" rx="3.1" ry="2.5"/><path class="slash" d="M3 3l18 18"/></svg><span>乐</span></button>
 <button id="waterSound" aria-label="水声" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C10 6 5 10 5 14.5a7 7 0 1 0 14 0C19 10 14 6 12 2Z"/><path d="M8.5 14.5c0 1.9 1.5 3.5 3.5 3.5"/><path class="slash" d="M3 3l18 18"/></svg><span>水声</span></button>
 <button id="wind" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a2.8 2.8 0 1 0-2.8-2.8M4 16h10a2.7 2.7 0 1 1-2.7 2.7"/></svg><span>风声</span></button>
@@ -1050,6 +1063,56 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleSk
 // 八项练习和手记的名称与图标。顺序与 openSection 的页面索引一致。
 // 中文为界面文案的键。仅切换内置文案，用户自行书写的文字不做转换。
 const translations={
+  "今天看见的哪一种颜色，让你多停留了几秒？": "Which color held your gaze for a few seconds today?",
+  "心里那句「应该」，最早是谁对你说的？": "Whose voice first put that “should” in your mind?",
+  "如果今天是一张照片，你想留下哪一幕？": "If today were a photograph, what would you keep in the frame?",
+  "最近，你在谁身边可以不必解释自己？": "Who has let you be yourself lately without having to explain?",
+  "现在试着松开手指，你感觉到了什么？": "What do you notice as you let your fingers relax?",
+  "今天你说过的哪一个「好」，其实还想再想想？": "Which yes did you give today that you would like more time to consider?",
+  "走过熟悉的路时，你新发现了什么？": "What did you discover on a familiar route?",
+  "今天有没有一份好意，是你想好好收下的？": "What kindness would you like to let yourself receive today?",
+  "如果心事也有重量，你愿意先卸下哪一件？": "If worries had weight, which would you set down first?",
+  "最近，哪件小事让你想起了小时候的自己？": "What small thing brought your childhood self to mind lately?",
+  "今天什么时刻，你忽然忘了看时间？": "When did you forget to check the time today?",
+  "有哪一份疲惫，值得被你认真听一听？": "Which part of your tiredness deserves a closer listen?",
+  "你最愿意把今天的哪件小事说给朋友听？": "What little part of today would you share with a friend?",
+  "当你说「没关系」时，心里真正想说的是什么？": "When you said “it’s fine,” what did you really want to say?",
+  "现在周围有什么声音，让你知道自己在这里？": "What sound around you brings you into this room?",
+  "你为自己守住过哪一个小小的约定？": "What small promise to yourself have you kept?",
+  "最近一次感到委屈时，你希望对方听懂什么？": "The last time you felt hurt, what did you want the other person to understand?",
+  "假如今晚的月亮能收信，你会写下哪一句？": "If the moon took letters tonight, what line would you send?",
+  "哪一种熟悉的气味，会让你一下子放松下来？": "Which familiar scent helps you unwind at once?",
+  "今天有没有一次，你尊重了自己的不愿意？": "When did you honor your own reluctance today?",
+  "你盼望的那件事，最吸引你的部分是什么？": "What draws you most to the thing you hope for?",
+  "曾经让你紧张的事，如今做起来怎样了？": "How does something that once made you nervous feel now?",
+  "如果能让一个人安静地陪你坐一会儿，你希望是谁？": "Whom would you like beside you for a few minutes of quiet?",
+  "今天有哪个瞬间，你想对自己说「慢点也行」？": "When today did you want to tell yourself it was fine to take your time?",
+  "你所在的房间里，哪样东西最像你？": "Which object in this room feels most like you?",
+  "哪一次没按计划发生的事，后来成了惊喜？": "What unexpected turn became a pleasant surprise?",
+  "今天别人说过的哪句话，在你心里停得最久？": "Whose words stayed with you longest today?",
+  "最近一次一个人出门，最自在的是哪一刻？": "On your last outing alone, when did you feel most at ease?",
+  "此刻你想要的，是有人听你说，还是给你一点安静？": "Right now, would you prefer a listening ear or some quiet?",
+  "今天你给谁留出了一点方便？": "Whose day did you make a little easier today?",
+  "如果把「来不及了」换成一个具体的时间，你还有多久？": "If you put a time on “too late,” how much time do you actually have?",
+  "哪一件放在心上很久的事，最近变轻了一点？": "Which long-held concern feels a little lighter lately?",
+  "你还记得上次抬头看天时，云是什么样子吗？": "What did the clouds look like the last time you looked up?",
+  "做什么事的时候，你最能感觉到自己的节奏？": "When do you feel most in tune with your own rhythm?",
+  "要是有一个不用回应任何人的晚上，你会怎样过？": "How would you spend an evening with no messages to answer?",
+  "此刻你心里最舍不得的，是怎样的一段时光？": "What time in your life feels especially hard to leave behind?",
+  "最近你在哪件事上，允许自己做个新手？": "Where have you allowed yourself to be a beginner lately?",
+  "今天有什么念头来过几次，又自己走了？": "Which thought visited a few times today and left on its own?",
+  "什么时候，一句简单的问候让你觉得自己被记得？": "When has a simple hello made you feel remembered?",
+  "你想给明早醒来的自己留一点什么？": "What would you leave for yourself to find tomorrow morning?",
+  "最近哪一次等待，给了你意外的空闲？": "When did waiting recently give you an unexpected moment to yourself?",
+  "此刻如果能回到一个地方，你最先想起哪里？": "If you could return to one place right now, which comes to mind first?",
+  "今天有没有一件事，做到一半也值得肯定？": "What deserves some credit today even if it is only halfway done?",
+  "你正在替别人担心的事里，哪一部分可以交还给对方？": "Which part of a worry you carry for someone else could you hand back?",
+  "如果用一件日常物品比喻今天的心情，你会选什么？": "If you named today’s mood after an everyday object, what would it be?",
+  "这几天，你最想重新尝一口什么味道？": "What flavor have you been longing to taste again?",
+  "你最近一次改变主意，是听见了自己的什么需要？": "What need did you hear in yourself the last time you changed your mind?",
+  "今天，有什么普通的东西让你觉得幸好它在？": "Which ordinary thing were you glad to have around today?",
+  "如果只留下一句话，你想怎样记住今天？": "What one line would you keep to remember today?",
+
   "今日一念": "Daily Moment",
   "今日一偈": "Daily Verse",
   "在线抄经": "Sutra Practice",
@@ -1285,7 +1348,7 @@ function updateLanguage(){
  button.setAttribute('aria-label',english?'切换到中文':'Switch to English');
  txt('#wind span',t('风声'));
  txt('#book span',t('手记'));
- const soundName=english?'Sounds':'声音';
+ const soundName=english?'Lake & sound':'湖景与声音';
  txt('#soundOpen span',soundName);
  $('#soundOpen').setAttribute('aria-label',soundName);
  $('#sounds').setAttribute('aria-label',soundName);
@@ -1489,9 +1552,9 @@ function save(type,body,more={}){
  follow(saved,afterSaving(type,more.mood))
 }
 
-// 按本地日期轮换的短偈。每条内容中的换行对应分行显示。
+// 保留旧版 14 首小偈的原始顺序，以兼容已收藏的 verseIndex。
 const poems=['水静月自圆，\n心闲一叶舟。','一念随风起，\n回身听水声。','云来山有影，\n云去山仍青。','不问花开日，\n先浇眼前枝。','微雨敲窗久，\n灯前坐一人。','心事如潮汐，\n来去皆有时。','山月无分别，\n清光照满舟。','窗前留一隙，\n便有好风来。','夜深无所待，\n独坐看云行。','水上千重月，\n天边只一轮。','小径无人扫，\n落花自成诗。','长夜听风过，\n心灯一点明。','今朝一碗粥，\n温热到心头。','轻舟随水远，\n人在此时中。'];
-// 六种签境，各十八首。日签、短偈与旧版收藏都使用固定编号。
+// 六种签境，各十八首。按固定编号关联旧签与手记。
 const realms=[
  ['圆满','Wholeness','月光白','Moon white','#fff3d8','#f7f1df','#a4adc0','#697189'],
  ['花开','Blossom','胭脂粉','Rose pink','#ffb7c6','#ffa7b4','#de537e','#8a2c59'],
@@ -1610,44 +1673,118 @@ const readings=[
 ["一灯传一灯，巷尾见天明", "Light passes from lamp to lamp./Dawn reaches the end of the lane.", "重新开始时可以找个同伴。把需要的帮助说得小一点、具体一点。", "A fresh start can include company. Ask for one small, specific kind of help."],
 ["东窗才透白，已可起新稿", "A pale line at the eastern window./Enough light for a new draft.", "新的一页可以写得很笨拙。先留下第一行，往后有的是机会修改。", "A new page can begin awkwardly. Write the first line and let revision come later."]
 ];
+// 新签逐首配宜、忌和提问。旧收藏仍按原来的分组还原。
 const counsel=[
-["好好收尾", "一改再改", "哪件事做到这里，已经可以说一声完成了？", "Finish a task", "Endless revisions", "What feels complete enough to put down?"],
-["说声谢谢", "急着还人情", "谁曾让你觉得，自己是被惦记着的？", "Thank someone", "Rushing to repay kindness", "Who made you feel remembered?"],
-["细品日常", "匆忙添置", "今天手边哪样东西，已经足够好？", "Savor what you have", "Hasty purchases", "What do you already have that serves you well?"],
-["重看旧作", "只看不足", "一年前的你，会为今天的哪一点感到骄傲？", "Revisit old work", "Counting only flaws", "What would your past self be proud of?"],
-["留一句话", "反复重来", "这一段经历，给你留下了什么？", "Keep one line", "Replaying the past", "What remains with you from this experience?"],
-["留个闲夜", "与人攀比", "没有人评价时，你最喜欢怎样生活？", "Take the evening off", "Comparison", "How do you like to live when nobody is judging?"],
-["主动问候", "预设拒绝", "你想走近谁，第一句话会怎么说？", "Say hello", "Expecting rejection", "Who would you like to greet, and how?"],
-["随手创作", "急着打分", "如果只有自己看，你想做点什么？", "Make a rough draft", "Grading the first attempt", "What would you make just for yourself?"],
-["走条新路", "忽略好奇", "最近什么让你忍不住多看了一眼？", "Explore a side street", "Dismissing curiosity", "What caught your eye recently?"],
-["小步试试", "孤注一掷", "你愿意先尝试哪一个小变化？", "Try a small experiment", "Betting everything", "What small change would you try first?"],
-["分享喜悦", "赶着下一程", "今天哪一刻，值得你特意停一停？", "Share a delight", "Rushing ahead", "Which moment deserves a pause today?"],
-["坦诚表达", "勉强迎合", "有什么心意，你想用自己的方式表达？", "Speak honestly", "Trying to please everyone", "What would you like to express in your own way?"],
-["写下心事", "替人担责", "哪一份牵挂，可以先轻轻放下？", "Write it down", "Taking on others’ burdens", "Which concern could you set down for now?"],
-["清理一角", "排满日程", "今天少做一件什么，会让你松一口气？", "Clear a little space", "Overbooking", "What could you take off your list today?"],
-["给彼此空间", "照搬别人的路", "哪些声音，你愿意留在身后？", "Allow some space", "Copying others", "Which voices can you leave behind?"],
-["自在练习", "追赶进度", "按自己的速度，你愿意走到哪里？", "Practice freely", "Chasing a deadline you invented", "How far would you go at your own pace?"],
-["出门透气", "勉强应酬", "怎样的环境，让你的肩膀自然松下来？", "Get some air", "Forced conversation", "Where do you feel your shoulders relax?"],
-["松开一结", "反复纠缠", "有什么事，你已经可以换一种做法？", "Loosen one knot", "Going in circles", "What could you approach differently?"],
-["分清事实", "仓促判断", "你确定知道什么，还有哪些只是猜测？", "Check the facts", "Rushing to judge", "What do you know, and what are you assuming?"],
-["觉察身体", "硬撑到底", "此刻身体哪个地方最需要照顾？", "Notice your body", "Pushing through fatigue", "Which part of you needs care right now?"],
-["听完再说", "急着回应", "如果晚一点回答，你会多听见什么？", "Listen fully", "Instant replies", "What might you hear if you waited to answer?"],
-["换个角度", "揣测人心", "除了最担心的解释，还有哪些可能？", "Shift perspective", "Mind reading", "What else could explain this?"],
-["专注一处", "一心多用", "如果只看眼前这一小处，你看见了什么？", "Focus on one thing", "Multitasking", "What do you see when you look closely?"],
-["独坐片刻", "苛求平静", "现在的你，能容许哪两种心情同时存在？", "Sit quietly", "Forcing calm", "Which two feelings could you let coexist?"],
-["照常生活", "不停刷新", "你是在等一个结果，还是在等自己终于能够安心？", "Keep your plans", "Constant checking", "Are you waiting for an answer or for permission to feel at ease?"],
-["记录进步", "拔苗助长", "眼下有什么，正悄悄地长出根来？", "Note a small gain", "Forcing growth", "What is quietly taking root?"],
-["做点准备", "空等结果", "还有什么是今天就能由你决定的？", "Prepare one thing", "Waiting idly", "What is yours to decide today?"],
-["好好吃饭", "反复试探", "等待一个人时，你还想为自己做些什么？", "Enjoy a meal", "Testing someone’s feelings", "How can you care for yourself while you wait?"],
-["隔夜再看", "透支精力", "你愿意把哪件事交给明天？", "Sleep on it", "Wearing yourself out", "What can wait until tomorrow?"],
-["留个余地", "熬夜苦想", "还没看清远处时，你能先照顾好什么？", "Leave room for change", "Late-night rumination", "What can you tend to while the distance is unclear?"],
-["旧物新用", "全盘否定", "走到下一段路，你想带上什么？", "Repurpose something", "Discarding everything", "What do you want to carry into the next chapter?"],
-["试做五分钟", "等万事俱备", "今天最小的第一步会是什么？", "Try five minutes", "Waiting for perfection", "What is the smallest first step?"],
-["说出需要", "给自己设限", "如果可以重新选，你想给自己什么自由？", "Name a need", "Old labels", "What freedom would you give yourself?"],
-["重新起步", "补齐所有欠账", "从哪里重新接上，会让你觉得轻松一点？", "Start small again", "Catching up all at once", "Where would it feel easy to begin again?"],
-["安顿一角", "逼自己适应", "哪些熟悉的小事，会让你感到安心？", "Settle into one corner", "Forcing yourself to adapt", "Which familiar rituals help you feel at home?"],
-["允许初稿", "害怕出错", "要是第一遍可以不完美，你想试试什么？", "Allow a first draft", "Fear of mistakes", "What would you try if the first attempt could be messy?"]
+["好好收尾","一改再改","哪件事做到这里，已经可以说一声完成了？","Finish a task","Endless revisions","What feels complete enough to put down?"],
+["留点余力","耗尽心力","如果今天就此收笔，余下的力气你想用来做什么？","Save some energy","Working to exhaustion","If you stopped here, how would you spend the energy you have left?"],
+["合卷归家","把工作带上床","做完哪一个小动作，你才觉得自己下班了？","Close the book","Taking work to bed","What small ritual tells you the workday is over?"],
+["安静相伴","勉强找话","和谁坐在一起，沉默也很自在？","Sit together","Filling every silence","Who can you sit with in comfortable silence?"],
+["说声谢谢","急着还人情","谁曾让你觉得，自己是被惦记着的？","Thank someone","Rushing to repay kindness","Who made you feel remembered?"],
+["留意体贴","忽略关心","哪次有人为你留了位置，至今想起还觉得温暖？","Notice a kindness","Taking care for granted","When has someone saved you a seat in a way you still remember?"],
+["细品日常","匆忙添置","今天手边哪样东西，已经足够好？","Savor what you have","Hasty purchases","What do you already have that serves you well?"],
+["布置一隅","等换新居","在常坐的地方添一点什么，会让你更想回家？","Arrange a nook","Waiting for more space","What would make your favorite corner feel more like home?"],
+["趁热吃饭","边吃边忙","今天的第一口饭，有怎样的滋味？","Enjoy a warm meal","Working as you eat","What did the first bite of your meal taste like today?"],
+["珍惜旧痕","抹去来路","身边哪件用旧的东西，记得你走过的一段路？","Keep a worn treasure","Erasing every trace","Which worn object still holds a chapter of your life?"],
+["重看旧作","只看不足","一年前的你，会为今天的哪一点感到骄傲？","Revisit old work","Counting only flaws","What would your past self be proud of?"],
+["重拾旧趣","苛求手熟","隔了这么久，双手还记得哪件你爱做的事？","Return to an old joy","Expecting instant fluency","After all this time, what do your hands still remember how to do?"],
+["慢慢回味","强留旧时光","一段好时光过去后，什么还悄悄陪着你？","Savor the memory","Trying to keep the past","What still keeps you company from a lovely time gone by?"],
+["留一句话","反复重来","这一段经历，给你留下了什么？","Keep one line","Replaying the past","What remains with you from this experience?"],
+["安心靠岸","预支明天的忧虑","你已经尽了力，接下来哪件事可以交给时间？","Come to rest","Borrowing tomorrow’s worry","Having done your part, what can you leave to time?"],
+["留个闲夜","与人攀比","没有人评价时，你最喜欢怎样生活？","Take the evening off","Comparison","How do you like to live when nobody is judging?"],
+["欣赏他人","贬低自己","听见别人的好消息时，你也想祝福自己什么？","Celebrate a friend","Putting yourself down","When someone shares good news, what do you wish for yourself too?"],
+["卸下角色","背负所有期待","今天有哪些期待，可以留在家门外？","Set down a role","Carrying every expectation","Whose expectations could you leave at the door tonight?"],
+["主动问候","预设拒绝","你想走近谁，第一句话会怎么说？","Say hello","Expecting rejection","Who would you like to greet, and how?"],
+["问声能否同行","独自猜答案","如果有一个空位，你会想坐到谁的身边？","Ask to join","Guessing the answer","If there were a spare seat, who would you sit beside?"],
+["让人说完","抢着接话","上次谈话里，有哪半句话你还想听完？","Let them finish","Interrupting","What unfinished thought from your last conversation would you like to hear?"],
+["随手创作","急着打分","如果只有自己看，你想做点什么？","Make a rough draft","Grading the first attempt","What would you make just for yourself?"],
+["顺势添笔","急着擦掉","那一笔意外留下的痕迹，像什么？","Follow a stray mark","Erasing too soon","What does that accidental mark remind you of?"],
+["动手试做","苦等灵感","如果只有一张白纸，你想先折出什么？","Make something by hand","Waiting for inspiration","With a single sheet of paper, what would you fold first?"],
+["走条新路","忽略好奇","最近什么让你忍不住多看了一眼？","Explore a side street","Dismissing curiosity","What caught your eye recently?"],
+["真心发问","排练开场白","有谁身上的哪一点，让你一直很好奇？","Ask with interest","Rehearsing your opener","What have you long been curious to learn about someone?"],
+["循趣而行","匆匆划过","今天掠过眼前的事物里，哪一样值得你再看十分钟？","Follow an interest","Scrolling past","What caught your eye today that deserves ten more minutes?"],
+["小步试试","孤注一掷","你愿意先尝试哪一个小变化？","Try a small experiment","Betting everything","What small change would you try first?"],
+["请人看看","照单全收","谁的意见值得一听，哪些决定想留给自己？","Ask for feedback","Taking every suggestion","Whose advice would help, and which decisions would you keep for yourself?"],
+["翻翻旧稿","轻易搁下","再看当初搁下的想法，哪一点还让你心动？","Open an old draft","Dismissing an idea","Which part of a shelved idea still excites you?"],
+["空手逛逛","为留念而买","什么都没买的那次散步，你带回了怎样的记忆？","Wander empty-handed","Buying a souvenir by habit","What memory came home with you from a walk when you bought nothing?"],
+["分享喜悦","赶着下一程","今天哪一刻，值得你特意停一停？","Share a delight","Rushing ahead","Which moment deserves a pause today?"],
+["停步看看","凡事求用","最近哪件小事，光看着就叫你欢喜？","Pause to look","Needing a purpose","What gave you pleasure just to look at recently?"],
+["临时改意","拘泥原计划","如果顺着兴致走，今天的安排会有什么不同？","Change a plan","Sticking rigidly to a plan","If you followed your inclination, what would change in today’s plans?"],
+["坦诚表达","勉强迎合","有什么心意，你想用自己的方式表达？","Speak honestly","Trying to please everyone","What would you like to express in your own way?"],
+["珍护新芽","过早求评","有什么刚萌芽的想法，你愿意先留给自己？","Shelter a new idea","Seeking approval too soon","What budding idea would you like to keep to yourself for now?"],
+["写一封不寄的信","强求圆满告别","倘若这封信不用寄出，你想怎样道别？","Write an unsent letter","Forcing a perfect goodbye","If the letter needed no address, how would you say goodbye?"],
+["写下心事","替人担责","哪一份牵挂，可以先轻轻放下？","Write it down","Taking on others’ burdens","Which concern could you set down for now?"],
+["睡醒再想","深夜下结论","昨晚看起来很大的事，今天还剩多大？","Think again at dawn","Late-night verdicts","How big does last night’s worry feel in daylight?"],
+["留白一刻","把空闲填满","如果有半小时无人打扰，你想怎样度过？","Leave a little space","Filling every spare minute","What would you do with half an hour all to yourself?"],
+["轻装出门","样样都带","今天这一程，带上哪几样就够了？","Travel light","Packing for everything","What few things will be enough for today’s journey?"],
+["清理一角","排满日程","今天少做一件什么，会让你松一口气？","Clear a little space","Overbooking","What could you take off your list today?"],
+["听后自选","句句往心里去","哪一句评价，你愿意听到这里就让它过去？","Choose what stays","Taking every word to heart","Which remark can you let pass now that you have heard it?"],
+["给彼此空间","照搬别人的路","哪些声音，你愿意留在身后？","Allow some space","Copying others","Which voices can you leave behind?"],
+["另寻走法","勉强跟随","同一段路，怎么走更合你的脚步？","Find your own route","Following against your will","How might you walk this stretch at a pace that suits you?"],
+["自在练习","追赶进度","按自己的速度，你愿意走到哪里？","Practice freely","Chasing a deadline you invented","How far would you go at your own pace?"],
+["容许参差","事事求齐","家里哪一处小小的凌乱，其实也很有生活气？","Allow a little disorder","Making everything match","What small untidy corner makes your home feel lived in?"],
+["玩得尽兴","给爱好打分","哪件事就算永远做不熟，你也乐意一直玩下去？","Play for pleasure","Grading a hobby","What would you happily keep doing even if you never mastered it?"],
+["出门透气","勉强应酬","怎样的环境，让你的肩膀自然松下来？","Get some air","Forced conversation","Where do you feel your shoulders relax?"],
+["听远处的声音","久盯屏幕","把目光从屏幕移开，最远处有什么声音？","Listen into the distance","Staring at a screen","Looking away from the screen, what is the farthest sound you can hear?"],
+["适时离席","强听闲话","一场谈话让你不舒服时，你想怎样告辞？","Excuse yourself","Staying through gossip","How would you leave a conversation that feels uncomfortable?"],
+["松开一结","反复纠缠","有什么事，你已经可以换一种做法？","Loosen one knot","Going in circles","What could you approach differently?"],
+["承认变化","困在旧答案里","什么是你曾经真心喜欢，如今却已放下的？","Acknowledge change","Clinging to an old answer","What did you once love dearly and have since let go?"],
+["歇后慢行","马上赶工","休息过后，你想把哪份轻松带进下一件事？","Ease back in","Rushing back to work","What ease from your break could you carry into your next task?"],
+["让思绪沉淀","来回推演","反复想了很久的事，能否先搁到茶凉？","Let thoughts settle","Replaying every possibility","Could that circling thought rest until the tea has cooled?"],
+["分清事实","仓促判断","你确定知道什么，还有哪些只是猜测？","Check the facts","Rushing to judge","What do you know, and what are you assuming?"],
+["辨认感受","笼统说没事","如果把「难过」说得细一点，里面还有什么？","Name a feeling","Saying you are fine by habit","What other feelings live inside the word “sad”?"],
+["觉察身体","硬撑到底","此刻身体哪个地方最需要照顾？","Notice your body","Pushing through fatigue","Which part of you needs care right now?"],
+["感受掌温","匆忙喝完","手里的杯子，哪一处最暖？","Feel the warmth","Drinking in a rush","Which part of the cup feels warmest in your hands?"],
+["独处一会儿","接连应约","刚才那场谈话结束后，有什么情绪还留在身上？","Take time alone","Back-to-back plans","What feeling lingers in your body after that conversation?"],
+["听听两边","逼自己站队","心里那两个不同的声音，各自在保护什么？","Hear both sides","Forcing a choice","What is each of those two inner voices trying to protect?"],
+["听完再说","急着回应","如果晚一点回答，你会多听见什么？","Listen fully","Instant replies","What might you hear if you waited to answer?"],
+["重读原话","把感受当事实","那条让你心头一紧的消息，原文究竟怎么说？","Read the original words","Mistaking feeling for fact","What did the message that made you tense actually say?"],
+["耐心倾听","以貌断心","面对安静的朋友，你想怎样让对方知道你在听？","Listen patiently","Judging by appearances","How might you let a quiet friend know you are listening?"],
+["换个角度","揣测人心","除了最担心的解释，还有哪些可能？","Shift perspective","Mind reading","What else could explain this?"],
+["休息后再答","带着倦意争辩","等精神好一点，你还想用同样的语气回复吗？","Reply after a rest","Arguing when tired","Would you reply in the same tone after a little rest?"],
+["回看一天","只顾忙碌","这几天，最花力气的事也是你最在意的吗？","Look back on the day","Staying busy by default","Do the things taking most of your energy also matter most to you?"],
+["少读细读","贪多求快","只读懂一小段的话，你想从哪一段读起？","Read a little closely","Racing through pages","If you had energy for a single passage, where would you begin?"],
+["专注一处","一心多用","如果只看眼前这一小处，你看见了什么？","Focus on one thing","Multitasking","What do you see when you look closely?"],
+["静静坐着","急于分析自己","如果不必想通什么，今晚你想坐在哪里？","Sit in silence","Analyzing yourself","Where would you like to sit tonight if you had nothing to figure out?"],
+["察觉细微","忽视小变化","最近你比从前更早察觉了自己的哪一种需要？","Notice small changes","Overlooking subtle shifts","Which need do you notice sooner now than you used to?"],
+["独坐片刻","苛求平静","现在的你，能容许哪两种心情同时存在？","Sit quietly","Forcing calm","Which two feelings could you let coexist?"],
+["给今天留时间","把日子按下暂停","等待答复的日子里，你还想去赴谁的约？","Make time for today","Putting life on hold","While you wait for an answer, whom would you like to meet?"],
+["静待花期","拿别人作标尺","暂时放下别人的时间表，你觉得自己正走到哪儿？","Respect your season","Measuring yourself against others","Without anyone else’s timetable, where do you feel you are now?"],
+["照常生活","不停刷新","你是在等一个结果，还是在等自己终于能够安心？","Keep your plans","Constant checking","Are you waiting for an answer or for permission to feel at ease?"],
+["再尝一次","初试便放弃","从生疏到喜欢，你曾在哪件事上尝过回甘？","Give it another try","Quitting after one attempt","What was awkward at first but grew sweeter with practice?"],
+["记录进步","拔苗助长","眼下有什么，正悄悄地长出根来？","Note a small gain","Forcing growth","What is quietly taking root?"],
+["打好根基","只看成果","哪段旁人看不见的练习，支撑着今天的你？","Tend the roots","Counting results alone","What unseen practice supports you today?"],
+["做点准备","空等结果","还有什么是今天就能由你决定的？","Prepare one thing","Waiting idly","What is yours to decide today?"],
+["补足线索","无限拖延","作决定前，还缺哪一条能去求证的消息？","Find a missing fact","Delaying indefinitely","What fact could you check before making this decision?"],
+["划好一桨","被远路吓退","离你最近、今天就能做完的那一步是什么？","Take one stroke","Fearing the distance","What is the nearest step you could finish today?"],
+["好好吃饭","反复试探","等待一个人时，你还想为自己做些什么？","Enjoy a meal","Testing someone’s feelings","How can you care for yourself while you wait?"],
+["静候回音","把沉默当作拒绝","还没听到回复时，哪些话是你替对方说的？","Wait for a reply","Reading silence as rejection","What words have you supplied for someone who has yet to answer?"],
+["隔岸惦念","勉强靠近","想念一个人时，怎样的距离让彼此都舒服？","Care from afar","Forcing closeness","When you miss someone, what distance feels kind to you both?"],
+["慢火细煨","一天做完","哪一件喜欢的事，值得每天留一点力气慢慢做？","Work at a simmer","Doing it all in one day","What do you love enough to give a little energy to each day?"],
+["隔夜再看","透支精力","你愿意把哪件事交给明天？","Sleep on it","Wearing yourself out","What can wait until tomorrow?"],
+["照顾小事","硬赶原计划","计划临时变了，哪件小事终于有空照顾了？","Tend a small need","Forcing the old schedule","Now that plans have changed, which small need can you finally tend to?"],
+["留个余地","熬夜苦想","还没看清远处时，你能先照顾好什么？","Leave room for change","Late-night rumination","What can you tend to while the distance is unclear?"],
+["另备一份期待","只押一个答案","如果这回未能如愿，还有什么也让你期待？","Keep a second hope","Banking on one answer","If this wish goes unfulfilled, what else could you look forward to?"],
+["看清眼前","急着看完全程","眼下已经看得清的部分，够你走到哪儿？","Look at what is near","Demanding the whole route","How far can you go with what is already clear?"],
+["旧物新用","全盘否定","走到下一段路，你想带上什么？","Repurpose something","Discarding everything","What do you want to carry into the next chapter?"],
+["重用旧经验","低估旧本领","哪样闲置许久的本领，换个地方就用得上？","Reuse a skill","Underrating past experience","Where else could a long-unused skill come in handy?"],
+["带上旧习惯","一切从零开始","换一种生活，你还想保留过去的哪件小事？","Carry a familiar habit","Starting entirely from zero","In a new life, which little habit from your old one would you keep?"],
+["试做五分钟","等万事俱备","今天最小的第一步会是什么？","Try five minutes","Waiting for perfection","What is the smallest first step?"],
+["短程试走","仓促许诺","怎样试一次，就能知道这件事合不合适？","Try a short walk","Promising too soon","What small trial would tell you whether this fits?"],
+["随时调向","认准一条路","迈出第一步后，你发现了什么意料之外的选择？","Adjust your course","Insisting on one route","What unexpected option appeared once you started?"],
+["说出需要","给自己设限","如果可以重新选，你想给自己什么自由？","Name a need","Old labels","What freedom would you give yourself?"],
+["试试新角色","给自己贴标签","哪句「我不擅长」，你愿意重新试一试？","Try a new role","Labeling yourself","Which “I’m no good at that” would you like to revisit?"],
+["自己作答","逢人便问","听过许多建议后，独处时浮上来的答案是什么？","Answer for yourself","Polling everyone","After all the advice, what answer comes to you when you are alone?"],
+["重排先后","照搬昨天","给今天另起一页，第一行想写什么？","Choose a new priority","Copying yesterday","With a fresh page for today, what belongs on the first line?"],
+["重新起步","补齐所有欠账","从哪里重新接上，会让你觉得轻松一点？","Start small again","Catching up all at once","Where would it feel easy to begin again?"],
+["提前备好","让开头太难","今晚把什么放在手边，明早就能轻松一点？","Prepare in advance","Making the start too hard","What could you set out tonight to make tomorrow morning easier?"],
+["拼起零散成果","嫌积累太少","把最近做完的小事放到一起，你看出了什么轮廓？","Gather small results","Dismissing small gains","What takes shape when you gather the little things you have finished?"],
+["安顿一角","逼自己适应","哪些熟悉的小事，会让你感到安心？","Settle into one corner","Forcing yourself to adapt","Which familiar rituals help you feel at home?"],
+["做道家常菜","委屈自己的胃口","哪一样熟悉的饭菜，能让陌生地方有家的味道？","Cook a familiar dish","Ignoring your tastes","Which dish would make an unfamiliar place taste like home?"],
+["换个做法","拿旧失误定论","再给自己一次机会，你想在哪一步换种办法？","Change one step","Letting a mistake define you","Given another try, which step would you approach differently?"],
+["邀人搭把手","独自硬扛","想请人帮一个小忙，你会怎样开口？","Ask for a hand","Going it alone","How would you ask someone for one small favor?"],
+["允许初稿","害怕出错","要是第一遍可以不完美，你想试试什么？","Allow a first draft","Fear of mistakes","What would you try if the first attempt could be messy?"]
 ];
+const oldCounselIndex=[0,4,6,10,13,15,18,21,24,27,31,34,37,41,43,45,48,51,55,57,61,64,68,71,74,76,78,81,85,87,90,93,96,100,103,107];
 const earlierNotes=[
 ["心里乱时，连熟悉的事也会看不清。先停一停，等心里的水面静下来。", "Familiar things can blur when you feel unsettled. Let the surface grow still before looking again."],
 ["发现自己走神了，听一听身边的声音，就能回到此刻。", "When your mind wanders, listen to a nearby sound to find your way back."],
@@ -1666,22 +1803,136 @@ const earlierNotes=[
 ];
 const deck=readings.map((_,i)=>(i%6)*18+Math.floor(i/6));
 [deck[36],deck[4]]=[deck[4],deck[36]];
-const verseOrder=[...deck,...poems.map((_,n)=>n+readings.length)];
+// 仅小偈参与翻阅。诗句、英文分行、解读与英译同列，索引只追加。
+const moreVerses=[
+["天光先上枕，梦里尚闻潮","Light reaches my pillow./The tide is still in my dream.","醒来和起身之间，还有一小段只属于你的清晨。","Between waking and getting up lies a piece of morning all your own."],
+["竹帘筛晓日，满壁细金丝","Sunlight through bamboo blinds,/gold threads across the wall.","晨光每天都来，今天落在了不一样的地方。","The light comes every morning. Today it lands somewhere new."],
+["一雀临窗立，衔来半树声","One sparrow at my window/carries half a tree of song.","有时只是一声鸟鸣，就让人想起窗外还有一片天地。","One birdcall can remind you how much life there is beyond the window."],
+["晨雾开还合，山门时有无","Mist parts and closes./A mountain gate comes and goes.","看不清的那一会儿，山门依然在原处。","Even when the gate slips from view, it stays where it was."],
+["扫阶留桂子，香在过门时","I spare the fallen osmanthus./Its scent greets me at the door.","收拾好生活，也可以留下几分自然的散漫。","There is room in a tidy life for a little wildness."],
+["一线炊烟直，村前风未醒","One thread of kitchen smoke./The village wind still sleeps.","周围还安静的时候，听听自己做事的声音。","In the hush, listen to the small sounds of your own hands at work."],
+["水满青瓷盏，檐头倒挂松","A celadon bowl brims./A pine hangs upside down inside.","挪一挪杯子，眼前的风景就换了个角度。","Move the cup an inch and the view changes with it."],
+["朝露悬蛛网，一丝牵万光","Dew on a spider’s web./One thread catches countless lights.","有些细微的联系，要等光照过来才看得见。","Some delicate connections only show when the light finds them."],
+["洗手溪声里，指间过小鱼","I wash in a singing brook./A minnow slips between my fingers.","没打算抓住什么，反倒记住了水从指间流过的感觉。","With nothing to catch, I remember how the water felt between my fingers."],
+["鞋尖沾草露，行过半坡青","Dew wets my shoes./Half a green hillside behind me.","低头看看鞋尖，走过的路有它自己的记号。","A glance at your shoes can tell you where you have been."],
+["早市人声暖，青葱带水来","Warm voices at the market./Scallions arrive wet with dew.","日子里那些琐碎的声响，有时也让人安心。","The small bustle of a place can be a comfort."],
+["面团眠白布，日影过方砖","Dough sleeps under linen./Sunlight crosses a tile.","等面发起来的工夫，手也可以歇一歇。","While the dough rises, the hands that kneaded it can rest."],
+["一壶初沸水，满屋小松风","The kettle begins to sing./A pine wind fills the room.","山林很远，闭上眼，水壶里也有一阵松涛。","The woods are far away. Close your eyes and hear the pines in a kettle."],
+["掬水浇新土，清芬先报春","A palm of water for the soil./Its scent announces spring.","花盆里还没冒芽，泥土的气息已经变了。","No shoot has appeared yet, but the earth already smells different."],
+["晴光沿案走，停在旧书签","Sun travels down the desk/and rests on an old bookmark.","上回读到哪一页，今天就从那一页接着读。","Begin today on the page where you stopped last time."],
+["梳头临小镜，身后海棠红","Combing my hair in a small mirror,/I find red blossoms behind me.","镜子里也有风景。目光可以从自己身上移开一会儿。","A mirror holds a view too. Let your gaze wander past your own reflection."],
+["开窗迎细雨，一室有泥香","I open the window to drizzle./The room fills with earth.","换一口空气，有时就能辨出此刻的季节。","Sometimes one breath of fresh air tells you the season."],
+["晒被东墙下，留晴待夜归","Quilts sun by the eastern wall,/keeping daylight for tonight.","白天为自己做的小事，会在夜里轻轻接住你。","A small kindness to yourself in daylight may hold you tonight."],
+["碗底余三粒，田间又一秋","Three grains in the bowl./Another autumn in the fields.","一顿寻常的饭，曾在很远的地方慢慢长大。","An ordinary meal once grew slowly in a distant field."],
+["剪纸留弯月，空处也成花","I cut a crescent in paper./The space becomes a flower.","拿走一点，留下的轮廓会更清楚。","Remove a little and the shape of what remains comes into focus."],
+["线过银针眼，灯花近一分","Thread through a needle’s eye./I draw the lamplight closer.","手里的活儿费劲时，试着把灯移近一些。","When a task strains your eyes, bring the light a little closer."],
+["柴扉开一半，猫背卧斜阳","The gate stands half open./Sunlight naps on the cat’s back.","猫躺得那么踏实，看它一会儿，自己也慢了下来。","The cat rests so completely that just watching it slows me down."],
+["矮凳移檐下，坐看豆荚长","A low stool under the eaves./I sit and watch beans grow.","有一种陪伴，只需要常来坐坐。","Sometimes showing up to sit awhile is company enough."],
+["墨从毫末聚，山自纸边生","Ink gathers at the brush tip./A mountain rises at the paper’s edge.","整座山还没想好，第一笔已经有了去处。","Before the whole mountain takes shape in your mind, the first stroke has a home."],
+["案上摊新纸，风来替我翻","Fresh paper on my desk./A breeze turns the page for me.","空白的一页也能翻过去，随时都可以另起一行。","Even a blank page can turn. You can start a new line at any time."],
+["瓷勺敲碗沿，午梦开条缝","A spoon taps a bowl./A seam opens in my noon dream.","午睡刚醒时，先让周围的声音慢慢回来。","After a nap, give the sounds around you time to return."],
+["洗净青梅小，盘中滚未停","Little green plums, freshly washed,/still rolling on the plate.","手已经停下，心还在动。等它自己稳一稳。","Your hands have stopped. Your thoughts may need another moment to settle."],
+["针脚藏衣里，贴身才觉柔","Stitches hidden in a coat./Only the wearer knows their softness.","有些体贴看不见，靠近的时候才知道。","Some care is invisible until you come close enough to feel it."],
+["小剪修枯叶，新枝探碧窗","Small scissors trim dry leaves./A new stem reaches for the window.","照料一盆花，也包括认出哪些叶子已经走完了四季。","Tending a plant includes knowing which leaves have lived out their seasons."],
+["木纹经手暖，旧椅识归人","Wood grain warms under my palm./An old chair knows me home.","坐回熟悉的位置，让身体先认出这里是家。","Settle into a familiar seat and let your body recognize home."],
+["篾篓疏疏眼，盛瓜也盛风","Through the gaps in a basket,/room for melons and wind.","留一点空隙，手里装着东西也还透得过气。","A basket can be full and still let the air through."],
+["薄饼翻身处，微黄似小秋","A pancake turns in the pan./One side is a little autumn.","专心看一样东西变熟，几分钟也可以很丰盛。","A few minutes watching food turn golden can feel wonderfully full."],
+["瓶中斜一穗，案上便成田","One ear of grain in a jar./My desk becomes a field.","从路上带回的一点小东西，也能安放一整段记忆。","A tiny thing brought home can hold the memory of an entire walk."],
+["炉火烘双袜，窗前落碎银","Socks dry by the stove./Flecks of silver fall outside.","天冷的时候，先照顾好脚下这一点暖。","On a cold day, start with the warmth of your own feet."],
+["折角留诗页，重逢已隔年","The corner of a poem folded down./A year passes before we meet again.","旧句子有时要等我们多过一些日子，才读得懂。","Sometimes we need to live a little longer to understand an old line."],
+["晾衣绳一动，白袖向云招","The clothesline stirs./A white sleeve waves at clouds.","家务也有好玩的时候，比如一件衬衫忽然有了动作。","Even chores have playful moments, like a shirt suddenly waving hello."],
+["舟过芦花港，衣襟落白绒","We pass a bank of reeds./White down settles on my coat.","一段路走完了，有时还会带回来一点路上的轻。","A little of a journey’s lightness sometimes comes home on your sleeve."],
+["浅滩鹅卵石，各自枕清流","Pebbles in the shallows,/each pillowed by the stream.","在同一条溪里，每块石头都有自己安稳的位置。","Each stone finds its own resting place in the same stream."],
+["一叶停洄处，低头见小虾","A leaf lingers in an eddy./I bend and find a shrimp.","在平常一脚跨过的地方，也有小小的生活。","There is a small world in the places we tend to step over."],
+["松果敲空谷，余音入远岚","A pine cone taps the valley./Its echo slips into the mist.","周围安静下来，才知道一声轻响能走那么远。","Only in the quiet do we hear how far a small sound travels."],
+["鹭从沙上起，双足晚离波","An egret lifts from the sand./Its feet are last to leave the waves.","已经向前了，还有一点留恋，也很自然。","It is natural to feel a tug even as you move on."],
+["云低山近客，溪窄石相亲","Low clouds bring mountains close./Stones draw together in a narrow brook.","有些距离，在安静相处中就短了。","Some distances grow shorter in quiet company."],
+["石桥横两岸，桥下各行舟","A bridge joins two banks./Boats pass beneath on separate courses.","相遇的一刻很珍贵，往后也可以各有去处。","A brief meeting can matter even when the boats go separate ways."],
+["渔网悬空处，夕阳一格红","A fishing net hangs empty./Sunset fills one square with red.","今天原想带回的东西没有带回，倒看见了意料之外的颜色。","I came home without the catch I hoped for, carrying an unexpected color instead."],
+["林间行得慢，衣上有松香","Slow through the woods,/I come away scented with pine.","愿意多停留的地方，会在身上留下一点气息。","A place you linger in can leave a trace of itself on you."],
+["山径生苔处，足音轻下来","Where moss covers the trail,/my footsteps soften.","脚下换了一种触感，步子也跟着变了。","A change in the ground beneath you can change your step."],
+["船头分水去，船尾水相逢","Water parts at the bow/and meets again behind the boat.","水面有过一道缝，没过多久就合拢了。","A gap opened on the lake and closed in its own time."],
+["树影铺长坂，一身行绿中","Tree shadows cover the slope./I walk wrapped in green.","把注意力交给一种颜色，看看它一路上有多少深浅。","Follow a single color and notice how many shades it has along the way."],
+["雨脚追青岭，晴光到我衣","Rain chases the green ridge./Sunlight reaches my sleeve.","远处还在下雨，落在自己身上的这一点晴也是真的。","It is raining in the distance. The sun on your sleeve is just as real."],
+["云从峰背过，山顶白一回","A cloud passes behind the peak./For a moment the summit wears white.","有些变化短得来不及拍下，看见就很好。","Some changes pass too quickly for a photograph. Seeing them is enough."],
+["木桨斜搁久，蜻蜓试着陆","On an oar long at rest,/a dragonfly tries to land.","暂停划桨，才有了这一场小小的停靠。","It took a pause in the rowing for this little landing to happen."],
+["泉从石罅出，先润一丛蕨","Spring water slips through rock/and wets a fern first.","眼前能照顾到的一小处，也值得花心思。","One small patch within reach is worth your care."],
+["白帆收作枕，潮声入梦长","A folded sail for a pillow./The tide runs through a long dream.","陪你赶路的东西，到了岸边也可以陪你休息。","What carried you on your journey can help you rest on shore."],
+["远岫沉湖底，飞鱼越岭来","Hills sink into the lake./A fish leaps over a ridge.","换个角度看水面，连鱼也能翻山。","From one angle on the lake, even a fish can cross a mountain."],
+["并辔山前歇，两驹各听风","Two riders stop beside a hill./Each horse listens to the wind.","一路同行，也容得下各自出神的片刻。","A shared journey has room for separate daydreams."],
+["小巷灯初上，谁家唤乳名","Lamps come on in the lane./Someone calls a childhood name.","名字被熟悉的声音叫出来，听着格外亲切。","A familiar voice can make even your name feel like home."],
+["来客才敲户，犬尾已摇春","A traveler taps softly./The dog is already wagging.","有些重逢，在开口寒暄之前就已经很热闹了。","Some reunions begin long before the first hello."],
+["一锅汤煮好，两碗各添葱","One pot of soup,/scallions to taste in each bowl.","关心一个人，常常是记得他那一碗里喜欢多放什么。","Care can be remembering what someone likes extra in their bowl."],
+["伞向邻人侧，肩头湿半边","I tilt the umbrella toward you./One shoulder grows damp.","照顾身边的人时，也看看自己的肩膀有没有淋湿。","As you shelter someone, notice whether your own shoulder is getting wet."],
+["小儿分我饼，掰作两弯月","A child shares a biscuit,/breaking it into two moons.","一块点心分开吃，便多了一个一同看月亮的人。","Share a biscuit and you gain a companion to watch the moon with."],
+["门边多双履，屋里添笑声","Another pair of shoes by the door./Another laugh in the room.","有时只看一眼门口，就知道今天家里多了谁。","Sometimes a glance at the doorway tells you who has come home."],
+["家书才两页，折处有春山","Just two handwritten pages./A spring ridge rises at the fold.","慢慢展开一封手写的信，也是在走近写信的那个人。","Unfolding a handwritten letter slowly brings its writer a little closer."],
+["老友隔江住，开窗各见帆","Friends on opposite banks,/both watching the same sail.","隔着很远，也许还有一样风景能让你们聊上一会儿。","Even far apart, you might find a shared view to talk about."],
+["空椅朝南放，阳光来作客","An empty chair faces south./Sunlight comes to visit.","没有人来坐的下午，房间也有它自己的热闹。","On an afternoon without visitors, a room has a life of its own."],
+["别后收杯盏，一杯犹有温","Gathering cups after a farewell,/I find one still warm.","人已经走远，刚才相聚的暖意还可以留一会儿。","The warmth of a visit can stay awhile after the guest has gone."],
+["掌心传橘子，香气两人留","An orange passes between us./Both hands keep the scent.","递出去的一点善意，也会留一些在自己手里。","A kindness passed on leaves a trace with the giver too."],
+["同行逢细雪，各说故园冬","Fine snow catches us together./We trade stories of winters back home.","同一场雪，能让两个人想起不同的故乡。","One snowfall can bring two different hometowns to mind."],
+["扶门稍候客，身后步声迟","I hold the door a moment./Slow steps behind me.","有时最合适的照顾，只是多等几秒钟。","Sometimes the kindest thing is to wait a few more seconds."],
+["来信无多字，纸边画只猫","A letter of few words,/a cat drawn in the margin.","想问候一个人，画一只小猫也可以。","A little sketch can carry a whole greeting."],
+["借伞归来日，门前已是晴","The day I return the umbrella,/the doorstep is full of sun.","当初让人狼狈的那场雨，如今成了登门道谢的缘由。","That awkward dash through rain has become a reason to visit and say thanks."],
+["各点窗前烛，遥遥认旧邻","Candles in separate windows./From afar I know my old neighbor.","熟悉的生活习惯，有时候比一句自我介绍更好认。","A familiar habit can tell you who is there before anyone speaks."],
+["散席灯还亮，留茶与自己","The guests have gone, the lamp is on./I pour the last tea for myself.","招待完了所有人，也给自己留一个好好坐下的位置。","After tending to everyone else, keep a good seat for yourself."],
+["雪水沿阶下，春从低处来","Snowmelt runs down the steps./Spring arrives close to the ground.","季节换了，最先知道的或许是台阶下那点泥土。","The soil at the foot of the steps may be the first to know the season has turned."],
+["柳尖才染绿，已被水描长","Barely green at the tips,/willows lengthen in the water.","刚露出一点的绿意，已经足够让湖面变了颜色。","Just a hint of green is enough to tint the lake."],
+["新燕巡梁久，衔泥认旧家","A swallow circles the rafters./With mud in its beak it finds home.","回到熟悉的地方，也可以按现在的心意重新布置。","Even a familiar home can be made to fit who you are now."],
+["梨花沾袖白，归去尚携春","White petals on my sleeve./I carry spring on the way home.","离开花树以后，低头还能看见一点春天。","Long after you leave the tree, a glance down can still reveal spring."],
+["细草穿砖缝，先于庭树青","Grass slips between the bricks,/green before the courtyard tree.","院子里高的树和低的草，各有醒来的时辰。","Grass and tree wake at their own hours in the same courtyard."],
+["午后蝉声密，藤床一枕凉","Cicadas thicken the afternoon./One cool pillow on a cane bed.","在热闹的日子里，找一个身体喜欢的小地方。","On a busy day, find a little place your body likes."],
+["雨歇荷盘转，明珠滚向心","The lotus leaf tilts after rain./A pearl rolls to its heart.","四散的水滴慢慢聚在一起，叶子只轻轻动了一下。","The scattered drops gather as the leaf makes one small movement."],
+["蒲扇摇明灭，篱间一点萤","A palm fan moves to and fro./One firefly blinks by the fence.","夜色深一些，微弱的光才更容易被看见。","A faint light becomes easier to see as the evening deepens."],
+["瓜瓤红到齿，井水凉过心","Melon stains my teeth red./Cold well water cools me through.","有些夏天，想起来只剩下又甜又凉的一口。","A whole summer can come back in one cool, sweet bite."],
+["树下棋将散，斜晖占半盘","The game under the tree winds down./Sunset takes half the board.","下着下着，才发现阳光也在悄悄挪动。","While we planned our moves, the sunlight was making moves of its own."],
+["竹影穿凉席，风停绿未收","Bamboo shadows cross the mat./The wind rests. Green stays.","风停之后，刚才那阵清凉还在。可以多躺一会儿。","The breeze has passed but the coolness remains. Stay a little longer."],
+["初秋翻晒簟，草气满空庭","Mats turned to the autumn sun./Grass scents the courtyard.","收起一个季节时，手上还沾着它的气息。","Packing a season away can leave its scent on your hands."],
+["山柿经霜软，枝头挂晚霞","Frost softens the persimmons./Sunset hangs from their branches.","一只柿子慢慢变软，也慢慢变甜。","A persimmon grows soft in the same time it takes to grow sweet."],
+["梧叶飘书上，秋来有页码","A leaf falls on my book./Autumn gets a page number.","今年的秋天，可以从翻到这一页算起。","This year autumn can begin on the page you just turned to."],
+["薄霜描瓦脊，日出便收工","Frost draws the roof in white./At sunrise the work is done.","一幅只留到天亮的画，也值得认真画完。","Even a picture that lasts only until sunrise is worth finishing with care."],
+["围炉听栗响，一颗报冬来","Chestnuts pop by the fire./One announces winter.","季节有自己的声音，有时藏在一颗裂开的板栗里。","A season has its own sound, sometimes hidden in a chestnut splitting open."],
+["雪厚松枝俯，风过卸银装","A pine bows under snow./A gust slips off its silver coat.","枝条肯弯一弯，积雪便有了滑落的地方。","As the branch bends, the snow finds a way to slide off."],
+["春联揭一角，去岁露红边","A corner of the new couplet lifts./Last year’s red peeks through.","新的一年贴在旧的一年上，过去也留了一点颜色。","The new year rests on the old one, a little of its color still visible."],
+["暮鼓穿林远，归鸦落树低","An evening drum travels through trees./Crows settle on low branches.","忙了一天，听见某个熟悉的声音，便知道可以回去了。","After a busy day, a familiar sound tells you it is time to go home."],
+["巷深人语歇，茉莉暗中开","Voices fade down the lane./Jasmine opens in the dark.","花开得很静。走过那段路时，香气替它打了声招呼。","The blossom makes no sound. Its fragrance greets you as you pass."],
+["洗砚池微黑，星光照样来","Ink clouds the rinsing pool./Starlight arrives all the same.","心里还有些混沌的时候，也看得见值得喜欢的东西。","Even with a clouded mind, you can notice something you love."],
+["夜渡无人唤，船灯照岸花","No call for the night ferry./Its lamp lights flowers on the bank.","没有赶路人的时候，渡口也有自己的夜晚。","The landing has its own evening even when there are no passengers."],
+["银钩悬柳外，细线钓溪星","A silver hook beyond the willow,/fishing for stars in the stream.","月亮像什么，今晚可以有个孩子气的答案。","Tonight you can give a child’s answer to what the moon looks like."],
+["小院灯齐灭，银河近一层","The courtyard lights go out./The Milky Way comes closer.","少一点近处的光，远处细小的星便显出来了。","With less light nearby, the faintest stars come into view."],
+["风吹纱帐起，月坐枕头边","The breeze lifts the gauze./The moon sits by my pillow.","睡意迟迟未来，也还有月光陪着这一小段清醒。","While sleep takes its time, moonlight can keep this waking moment company."],
+["半卷摊膝上，虫声读下文","An open book on my knees./Crickets read the rest.","读到喜欢的地方停下，把余下的夜晚交给耳朵。","Pause at a line you love and let your ears have the rest of the evening."],
+["夜深收竹椅，阶上剩清辉","I take the chairs in late./Moonlight stays on the steps.","收了椅子，院子里的美好还会继续一会儿。","Even after the chairs go inside, the courtyard keeps its beauty awhile."],
+["瓦上疏疏雨，灯前缓缓针","Sparse rain on the tiles./Slow stitches by lamplight.","外面的雨有雨的快慢，手里的针有针的快慢。","Rain keeps one rhythm, the needle another."],
+["山僧归径晚，衣角带钟声","A monk walks home at dusk,/a bell still sounding in his robe.","有些声音已经停了，我们还会带着它走一段路。","Some sounds travel with us for a while after they have fallen silent."],
+["月移空碗底，盛得一庭霜","Moonlight slips into an empty bowl,/a courtyard full of frost.","空着的碗，今晚盛了满满一碗月色。","An empty bowl holds a full helping of moonlight tonight."],
+["枕畔翻身处，猫爪搭衣襟","As I turn in bed,/a small paw rests on my shirt.","有时安慰很轻，轻得只有一只小爪子的分量。","Sometimes comfort weighs no more than a paw."],
+["长桥灯次第，一步一微明","Lamps along the long bridge,/a little light for each step.","目光落在下一盏灯就好，不必一口气看到桥的那头。","Let your eyes rest on the next lamp. The far end can wait."],
+["风过空瓶口，低低一管箫","Wind crosses an empty bottle./A flute plays low.","生活里的乐声，有时只是一阵风遇见一只空瓶子。","Sometimes music is simply a breeze meeting an empty bottle."],
+["睡前掩书页，纸里夹花阴","I close my book before bed,/pressing a flower’s shadow inside.","今天看过的美好，可以连同书页一起轻轻合上。","You can close the page gently over the lovely things you saw today."],
+["半夜闻舟过，窗纱动水纹","A boat passes at midnight./Ripples stir across the curtain.","一艘船从远处经过，屋子里也有了水的光。","A boat goes by in the distance and the room fills with reflected light."],
+["一星留晓色，天色渐如瓷","One star stays for dawn./The sky turns porcelain blue.","黑夜与白天交接的时候，也有一小段并肩的路。","For a little while at dawn, night and day walk side by side."]
+];
+const verseOrder=Array.from({length:poems.length+moreVerses.length},(_,i)=>readings.length+i);
+const validVerseIndex=i=>Number.isInteger(i)&&i>=0&&i<verseOrder.length;
 const validPick=id=>Number.isInteger(id)&&id>=0&&id<readings.length;
 const moodOf=id=>Math.floor(id/18);
 const noOf=id=>String(deck.indexOf(id)+1).padStart(3,'0');
-const cardInfo=id=>{
- const r=realms[moodOf(id)],row=readings[id],g=counsel[Math.floor(id/3)],a=english?1:0,j=a*3;
+const cardInfo=(id,legacy=false)=>{
+ const r=realms[moodOf(id)],row=readings[id],g=counsel[legacy?oldCounselIndex[Math.floor(id/3)]:id],a=english?1:0,j=a*3;
  return {name:r[a],color:r[4],hue:r[a+2],line:a?row[1].replaceAll('/','\n'):row[0].replaceAll('，','，\n')+'。',gloss:row[2+a],doIt:g[j],avoid:g[j+1],ask:g[j+2],
  number:bilingual('第 '+noOf(id)+' 签','Lotus '+noOf(id))}
 };
 function asVerse(id){
  if(validPick(id))return cardInfo(id);
  const i=id-readings.length;
- return {line:t(poems[i]),gloss:earlierNotes[i][english?1:0]}
+ if(i<poems.length)return {line:t(poems[i]),gloss:earlierNotes[i][english?1:0]}
+ const [zh,en,note,detail]=moreVerses[i-poems.length]
+ return {line:english?en.replaceAll('/','\n'):zh.replace('，','，\n')+'。',gloss:bilingual(note,detail)}
 }
-function savedReading(id,sign){
- const p=asVerse(id);
+function savedReading(id,sign,legacy=false){
+ const p=sign?cardInfo(id,legacy):asVerse(id);
  if(!sign)return p.line+'\n\n'+p.gloss;
  return [p.line,p.gloss,bilingual('宜 · ','Try · ')+p.doIt+'\n'+bilingual('忌 · ','Avoid · ')+p.avoid,p.ask].join('\n\n')
 }
@@ -1911,14 +2162,41 @@ function verse(){
   step(start);ritualTimer=setTimeout(()=>{if(art.isConnected)showSign(id)},4950)
  }
 }
+function favoriteId(e){
+ if(e.type!==0)return null
+ if(validPick(e.signId))return e.signId
+ if(validPick(e.poemId))return e.poemId
+ return validVerseIndex(e.verseIndex)?readings.length+e.verseIndex:null
+}
 function keepReading(id,sign){
- const prior=id-readings.length;
  try{
-  if(records().some(e=>e.type===0&&(sign?e.signId===id:e.poemId===id||(prior>=0&&e.verseIndex===prior))))
+  const rows=records(),matches=rows.filter(e=>favoriteId(e)===id)
+  if(matches.length){
+   if(sign&&validPick(id)&&!matches.some(e=>validPick(e.signId))){
+    // Older short verse saved first. Preserve its date, body and original ID.
+    Object.assign(matches[0],{signId:id,readingVersion:2})
+    commit(rows)
+    return follow(bilingual('已为收藏的小偈补上签解。','Your saved verse now includes the reading.'),'copy')
+   }
    return warn(bilingual('这一篇已经在手记里了。','Already saved in your journal.'))
- }catch{}
- const meta=sign?{signId:id}:validPick(id)?{poemId:id}:{verseIndex:prior};
+  }
+ }catch{return warn(t('保存失败，请检查浏览器存储权限和剩余空间。文字还在这里。'))}
+ const meta=sign?{signId:id,readingVersion:2}:validPick(id)?{poemId:id}:{verseIndex:id-readings.length}
  save(0,savedReading(id,sign),meta)
+}
+// Merge old copies in the list only. Their original dates and records remain in storage.
+function groupFavorites(rows){
+ const seen=new Map(),list=[]
+ for(const row of rows){
+  const id=favoriteId(row)
+  if(id===null){list.push(row);continue}
+  if(!seen.has(id)){seen.set(id,list.length);list.push(row);continue}
+  const pos=seen.get(id),prev=list[pos]
+  const useSign=validPick(row.signId)&&!validPick(prev.signId)
+  const extra=useSign?prev:row
+  list[pos]={...(useSign?row:prev),otherDates:[...(prev.otherDates||[]),extra.date]}
+ }
+ return list
 }
 function showSign(id){
  const p=cardInfo(id),say=bilingual;
@@ -1939,8 +2217,12 @@ function showSign(id){
  click('browse',()=>readVerse());
  if(pickTemporary)warn(say('存储不可用，今日签只在本次打开期间保留。','Storage unavailable. Your draw lasts for this visit.'))
 }
-let versePage=Math.floor(Date.parse(day())/86400000)%verseOrder.length;
+let verseDay='',versePage=0;
 function readVerse(){
+ if(day()!==verseDay){
+  verseDay=day()
+  versePage=Math.floor(Date.parse(verseDay)/86400000)%verseOrder.length
+ }
  const say=bilingual;
  show(0,'<article class="readPage"><div class="signFoot">'+action(say('‹ 今日一念','‹ Reflections'),'backSign','quietLink')+'<small>'+say('随缘小偈 · 原创','Original verses')+'</small></div>'+
  '<div id="swipeVerse" aria-live="polite"><p class="couplet"></p><h3>'+say('偈语解读','In plain words')+'</h3><p class="meaning"></p></div>'+
@@ -2189,9 +2471,13 @@ const themes=[
  ['我只是有点累','今天，有哪一件事可以先不做？'],
  ['还有别的心事','如果此刻有人愿意静静地听，你会从哪一句说起？']
 ];
+function writeTheme(i){
+ const [tag,prompt]=themes[i]
+ write(6,t(prompt),t('慢慢写，想到哪里就写到哪里…'),t(tag))
+}
 function topics(n){
  show(n,'<h2>'+t('哪一句更像此刻的你？')+'</h2><div style="margin-top:12px">'+themes.map(([s],i)=>tile(t(s),i)).join('')+'</div>');
- $$('[data-n]').forEach(b=>b.onclick=()=>{let [tag,prompt]=themes[b.dataset.n];write(n,t(prompt),t('慢慢写，想到哪里就写到哪里…'),t(tag))})
+ $$('[data-n]').forEach(b=>b.onclick=()=>writeTheme(+b.dataset.n))
 }
 const space=(placeholder,rows=5)=>'<textarea aria-label="'+t('写下心里的话')+'" id="words" spellcheck="false" autocomplete="off" rows="'+rows+'" placeholder="'+placeholder+'"></textarea>';
 const localHint=()=>t('只保存在当前浏览器，未加密。清除网站数据会丢失记录。');
@@ -2209,7 +2495,68 @@ function write(n,prompt,place,label=''){
  })
  click('store',()=>save(n,$('#words').value,{prompt}));if(tree)treeChoices()
 }
-const questions=['今天哪一个瞬间，你感到自己可以慢下来？','此刻，你的身体最想告诉你什么？','今天，你为自己做过的一件小事是什么？','最近有什么是你一直想说，却没说出口的？','此刻，你想好好感谢自己什么？','今天，有什么小事值得再回味一次？','有什么答案，可以允许自己暂时不知道？','今天哪个瞬间，让你感觉被理解了？','上一次发自内心地笑，是为了什么？','接下来的一小时，你想留给什么？','如果心情像天气，此刻的天空是什么样的？'];
+const questions=[
+"今天哪一个瞬间，你感到自己可以慢下来？",
+"此刻，你的身体最想告诉你什么？",
+"今天，你为自己做过的一件小事是什么？",
+"最近有什么是你一直想说，却没说出口的？",
+"此刻，你想好好感谢自己什么？",
+"今天，有什么小事值得再回味一次？",
+"有什么答案，可以允许自己暂时不知道？",
+"今天哪个瞬间，让你感觉被理解了？",
+"上一次发自内心地笑，是为了什么？",
+"接下来的一小时，你想留给什么？",
+"如果心情像天气，此刻的天空是什么样的？",
+"今天看见的哪一种颜色，让你多停留了几秒？",
+"心里那句「应该」，最早是谁对你说的？",
+"如果今天是一张照片，你想留下哪一幕？",
+"最近，你在谁身边可以不必解释自己？",
+"现在试着松开手指，你感觉到了什么？",
+"今天你说过的哪一个「好」，其实还想再想想？",
+"走过熟悉的路时，你新发现了什么？",
+"今天有没有一份好意，是你想好好收下的？",
+"如果心事也有重量，你愿意先卸下哪一件？",
+"最近，哪件小事让你想起了小时候的自己？",
+"今天什么时刻，你忽然忘了看时间？",
+"有哪一份疲惫，值得被你认真听一听？",
+"你最愿意把今天的哪件小事说给朋友听？",
+"当你说「没关系」时，心里真正想说的是什么？",
+"现在周围有什么声音，让你知道自己在这里？",
+"你为自己守住过哪一个小小的约定？",
+"最近一次感到委屈时，你希望对方听懂什么？",
+"假如今晚的月亮能收信，你会写下哪一句？",
+"哪一种熟悉的气味，会让你一下子放松下来？",
+"今天有没有一次，你尊重了自己的不愿意？",
+"你盼望的那件事，最吸引你的部分是什么？",
+"曾经让你紧张的事，如今做起来怎样了？",
+"如果能让一个人安静地陪你坐一会儿，你希望是谁？",
+"今天有哪个瞬间，你想对自己说「慢点也行」？",
+"你所在的房间里，哪样东西最像你？",
+"哪一次没按计划发生的事，后来成了惊喜？",
+"今天别人说过的哪句话，在你心里停得最久？",
+"最近一次一个人出门，最自在的是哪一刻？",
+"此刻你想要的，是有人听你说，还是给你一点安静？",
+"今天你给谁留出了一点方便？",
+"如果把「来不及了」换成一个具体的时间，你还有多久？",
+"哪一件放在心上很久的事，最近变轻了一点？",
+"你还记得上次抬头看天时，云是什么样子吗？",
+"做什么事的时候，你最能感觉到自己的节奏？",
+"要是有一个不用回应任何人的晚上，你会怎样过？",
+"此刻你心里最舍不得的，是怎样的一段时光？",
+"最近你在哪件事上，允许自己做个新手？",
+"今天有什么念头来过几次，又自己走了？",
+"什么时候，一句简单的问候让你觉得自己被记得？",
+"你想给明早醒来的自己留一点什么？",
+"最近哪一次等待，给了你意外的空闲？",
+"此刻如果能回到一个地方，你最先想起哪里？",
+"今天有没有一件事，做到一半也值得肯定？",
+"你正在替别人担心的事里，哪一部分可以交还给对方？",
+"如果用一件日常物品比喻今天的心情，你会选什么？",
+"这几天，你最想重新尝一口什么味道？",
+"你最近一次改变主意，是听见了自己的什么需要？",
+"今天，有什么普通的东西让你觉得幸好它在？",
+"如果只留下一句话，你想怎样记住今天？"
+];
 function mood(){
  let selected='';
  show(5,'<h2>'+t('此刻，你感觉如何？')+'</h2><div class="row moods">'+[t('喜悦'),t('平静'),t('期待'),t('疲惫'),t('焦虑'),t('委屈'),t('难过'),t('生气'),t('说不清')].map(x=>'<button class="chip" aria-pressed="false">'+t(x)+'</button>').join('')+'</div>'+space(t('发生了什么？也可以只选一种心情。'),3)+'<p class="hint">'+localHint()+'</p>'+buttons(action(t('记下此刻'),'record')));
@@ -2392,11 +2739,15 @@ function journal(focusId=null,inbox=false){
  show(8,'<p class="hint">'+localHint()+'</p><div id="entries"></div><div class="rule"></div><details><summary style="cursor:pointer;letter-spacing:.08em">'+t('关于一念')+'</summary><p class="hint">'+t('一念 YINIAN · 月下观心')+'</p><p class="hint">'+say('手记和未来信仅保存在当前浏览器。树洞里选择「随水放下」会清空文字。只有确认公开放流的内容才会发送到众生湖，供所有访客阅读。','Journal entries and letters stay in this browser. Release clears the text. Only notes explicitly shared on the lake are sent for other visitors to read.')+'</p><p class="hint">'+t('保存网页源码不包含个人记录。下载后可用浏览器打开，或用文本编辑器修改。')+'</p><a href="./index.html" download="YINIAN.html">'+say('下载网页（离线版无众生湖）','Save page (shared lake requires the website)')+'</a></details>');
  refreshPost();
  if(!inbox){
+  const link=document.createElement('button')
+  link.id='lamp';link.className='tile';link.onclick=openLamp
+  panel.prepend(link);updatePracticeLink()
   const manage=document.createElement('button')
   manage.className='tile';manage.innerHTML=say('我的放流 · 查看或撤回','My public notes · View or withdraw')+go
   manage.onclick=myNotes;$('#entries').after(manage)
  }
  if(inbox)data=data.filter(isDue);
+ else data=groupFavorites(data);
  if(inbox){
   $('#heading').textContent=bilingual('一念 · 来信','Letters from the past');
   const all=document.createElement('button');all.className='postReply';all.textContent=bilingual('查看全部手记','All journal entries');all.onclick=()=>journal();$('#entries').after(all)
@@ -2408,19 +2759,25 @@ function journal(focusId=null,inbox=false){
  let name=e.type===7?(locked?t('信笺 · ')+e.opens+t(' 可拆'):t('未来信 · 可以拆阅')):t(sectionKeys[e.type])+(e.mood?' · '+translateLabel(e.mood):'');
  if(e.type===0){
   if(validPick(e.signId)){const info=cardInfo(e.signId);name=info.number+' · '+info.name}
-  else if(validPick(e.poemId)||Number.isInteger(e.verseIndex))name=bilingual('随缘读偈','Verses')
+  else if(validPick(e.poemId)||validVerseIndex(e.verseIndex))name=bilingual('随缘读偈','Verses')
  }
  if(e.type===7&&e.readOn&&!locked)name=bilingual('未来信 · 已拆阅','Letter · Opened');
  if(isDue(e))head.classList.add('newPost');
  head.textContent=e.date+'　'+name;head.setAttribute('aria-expanded','false');head.insertAdjacentHTML('beforeend',go);
  let detail=document.createElement('div');detail.hidden=true;
  if(!locked&&e.prompt){let p=document.createElement('p');p.className='tag';p.textContent=translateLabel(e.prompt);detail.append(p)}
- let content=document.createElement('p');content.className='entry';content.textContent=locked?t('这封信还在路上。请在 ')+e.opens+t(' 或之后回来。'):e.moodOnly?translateLabel(e.mood):Number.isInteger(e.verseIndex)&&poems[e.verseIndex]?t(poems[e.verseIndex]):e.body;if(e.type===0){
-  if(validPick(e.signId))content.textContent=savedReading(e.signId,true);
+ let content=document.createElement('p');content.className='entry';content.textContent=locked?t('这封信还在路上。请在 ')+e.opens+t(' 或之后回来。'):e.moodOnly?translateLabel(e.mood):e.body;if(e.type===0){
+  if(validPick(e.signId))content.textContent=savedReading(e.signId,true,!e.readingVersion);
   else if(validPick(e.poemId))content.textContent=savedReading(e.poemId,false);
-  else if(Number.isInteger(e.verseIndex)&&poems[e.verseIndex])content.textContent=savedReading(readings.length+e.verseIndex,false)
+  else if(validVerseIndex(e.verseIndex))content.textContent=savedReading(readings.length+e.verseIndex,false)
  }
  detail.append(content);
+ if(e.otherDates){
+  const note=document.createElement('p')
+  note.className='hint'
+  note.textContent=bilingual('此篇也收藏于 ','Also saved on ')+e.otherDates.join(' · ')+bilingual('。删除本条后仍保留其他记录。','. Removing this copy keeps the others.')
+  detail.append(note)
+ }
  if(e.type===7&&locked){
   const toggle=postSwitch(e.lamp!==false);
   toggle.onclick=()=>{
@@ -2483,7 +2840,7 @@ let weather=activeWeather();
 const seasonInfo=()=>seasons.find(x=>x[0]===weather);
 const seasonName=()=>english?seasonInfo()[2]:seasonInfo()[1].slice(-2);
 const flame='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c0 6-6 6-5 12-2-1-2.5-3-2.5-4.5C-1 24 21 26 20 13c-.2-3-2-7-7-11Z"/><path d="M12 21c-4-1-3-4 0-7 0 2 4 4 0 7Z"/></svg>';
-const lamp=$('#lamp'),sceneButton=$('#seasonOpen');
+const sceneButton=$('#seasonOpen');
 let sessionOnly=false,toastTimer,latestDay='',bloomStart=-10000;
 function loadGarden(){
  try{
@@ -2498,17 +2855,22 @@ function dayStats(g,today,yesterday){
  return {mask,streak:mask||g.date===yesterday?g.streak:0}
 }
 const stats=()=>dayStats(garden,day(),day(-1));
+function updatePracticeLink(){
+ const link=$('#lamp')
+ if(!link)return
+ const lit=!!stats().mask
+ link.classList.toggle('lit',lit)
+ link.innerHTML=flame+'<span>'+bilingual('今日练习','Today’s practice')+'<small>'+
+ (lit?bilingual('心灯已点亮，回看今天的练习。','Your lantern is lit. Revisit today’s practice.'):
+ bilingual('完成一项练习，点亮今天的心灯。','Complete a practice to light today’s lantern.'))+'</small></span>'+go
+}
 function updateGardenTools(){
- document.body.classList.toggle('hasLotus',!!garden.flower);
- const {mask}=stats();
- latestDay=day();
- lamp.classList.toggle('lit',!!mask);
- txt('#lamp span',bilingual('心灯','Heart light'));
- lamp.title=bilingual('心灯 · 一念花园','Heart light · Garden')+(mask?bilingual(' · 今日已点亮',' · Lit today'):'')
- lamp.setAttribute('aria-label',lamp.title);
- txt('#seasonOpen span',bilingual('四季','Seasons'));
- txt('#seasonNow',seasonName());
- sceneButton.title=bilingual('四季','Seasons')+' · '+seasonName();
+ document.body.classList.toggle('hasLotus',!!garden.flower)
+ latestDay=day()
+ updatePracticeLink()
+ txt('#seasonOpen span',bilingual('切换湖景','Lake scene'))
+ txt('#seasonNow',seasonName())
+ sceneButton.title=bilingual('切换湖景，当前为','Change scene. Now ')+seasonName()
  sceneButton.setAttribute('aria-label',sceneButton.title)
 }
 function toast(s){
@@ -2518,7 +2880,6 @@ function toast(s){
 function completePractice(n,wrote=false){
  if(!sessionOnly)garden=loadGarden();
  const today=day(),prior=dayStats(garden,today,day(-1)),bit=1<<n;
- const added=!(prior.mask&bit);
  if(!prior.mask){garden.visits++;garden.streak=prior.streak+1}
  garden.date=today;garden.mask=prior.mask|bit;
  if(n===1){garden.flower=true;bloomStart=performance.now()}
@@ -2526,16 +2887,15 @@ function completePractice(n,wrote=false){
  if(wrote)garden.light=true;
  if(!localWrite('garden-v1',JSON.stringify(garden)))sessionOnly=true;
  updateGardenTools();drawScene(performance.now());
- if(added){
-  lamp.classList.remove('fresh');void lamp.offsetWidth;lamp.classList.add('fresh');
- }
 }
 function specialPanel(title,svg,html){
  show(0,html);$('#heading').innerHTML=svg+title
 }
 function openSeasons(){
  const say=bilingual;
- specialPanel(say('四季','Seasons'),sceneButton.querySelector('svg').outerHTML,
+ // The popover closes when the dialog opens. Restore focus to its visible trigger.
+ $('#soundOpen').focus({preventScroll:true})
+ specialPanel(say('四季湖景','Lake scenes'),sceneButton.querySelector('svg').outerHTML,
  '<p class="hint">'+say('此刻 · ','Now · ')+seasonName()+say('　自动模式按当地月份切换。',' · Seasonal mode follows the month.')+'</p><div class="sceneGrid">'+seasons.map(([key,zh,en,color,path])=>'<button data-scene="'+key+'" aria-pressed="'+(key===chosen)+'" style="background:radial-gradient(ellipse at bottom,'+color+',#122839)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'+say(zh,en)+'</button>').join('')+'</div>');
  $$('[data-scene]').forEach(b=>b.onclick=()=>{
   chosen=b.dataset.scene;weather=activeWeather();const ok=localWrite('landscape',chosen);
@@ -2547,7 +2907,7 @@ function openLamp(){
  const {mask}=stats()
  const items=sectionKeys.slice(0,8).map((k,i)=>{
   const done=!!(mask&(1<<i))
-  return '<button data-practice="'+i+'" class="'+(done?'complete':'')+'" aria-label="'+t(k)+(done?say('，已完成',', completed'):'')+'">'+t(k)+(done?'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>':'')+'</button>'
+  return '<button data-practice="'+i+'" class="'+(done?'complete':'')+'" aria-label="'+t(k)+(done?say('，已完成',', completed'):'')+'">'+(i===7&&!english?'写给未来':t(k))+(done?'<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>':'')+'</button>'
  }).join('')
  const grown=[
   garden.flower&&say('抄过的经文，开成了莲花。','Your copied words became a lotus.'),
@@ -2555,12 +2915,14 @@ function openLamp(){
   garden.light&&say('写下的心事，点亮了岸边的灯。','Your writing lit a lantern on the shore.'),
   garden.visits>=2&&say('再回来时，水鸟也来了。','A waterbird has joined you.')
  ].filter(Boolean)
- specialPanel(say('心灯 · 一念花园','Heart light · Garden'),flame,
-  '<div class="lampHead">'+flame+'<h2>'+say(mask?'今天的灯，已为你点亮。':'在湖边，坐一会儿吧。',mask?'Your light is glowing.':'Sit by the lake awhile.')+'</h2>'+
+ specialPanel(say('今日练习','Today’s practice'),'',
+  '<div class="lampHead'+(mask?' lit':'')+'">'+flame+'<h2>'+say(mask?'今天的心灯已点亮。':'完成一项练习，点亮心灯。',mask?'Your lantern is lit for today.':'Light your lantern with one practice.')+'</h2>'+
   '<p>'+(grown.length?grown.join('<br>'):say('抄一段经，湖面会开出一朵莲。','Copy a passage to see a lotus bloom.'))+'</p>'+
   (garden.flower&&!reduce.matches?action(say('再看一次花开','Watch the lotus bloom'),'replayBloom','quietLink'):'')+'</div>'+
-  '<details class="growth"><summary>'+say('今天的练习','Today’s practices')+'</summary><div class="practiceGrid">'+items+'</div></details>'+
-  '<p class="hint">'+(sessionOnly?say('花园变化仅本次可见。','Changes will last for this visit only.'):say('花园只保存在当前浏览器。','Your garden stays in this browser.'))+'</p>')
+  '<details class="growth" open><summary>'+say('练习记录','Practice log')+'</summary><div class="practiceGrid">'+items+'</div></details>'+
+  '<p class="hint">'+(sessionOnly?say('练习记录仅本次可见。','Changes will last for this visit only.'):say('练习记录只保存在当前浏览器。','Your practice log stays in this browser.'))+'</p>'+
+  action(say('返回手记','Back to journal'),'backJournal','returnLink'))
+ click('backJournal',()=>{journal();$('#lamp').focus({preventScroll:true})})
  if($('#replayBloom'))click('replayBloom',()=>{finish();bloomStart=performance.now();document.body.classList.add('touched')})
  $$('[data-practice]').forEach(b=>b.onclick=()=>openSection(+b.dataset.practice))
 }
@@ -2574,7 +2936,7 @@ function refreshDay(){
  if(pop.open&&$('.lampHead'))openLamp()
 }
 function startGarden(){
- lamp.onclick=openLamp;sceneButton.onclick=openSeasons;
+ sceneButton.onclick=openSeasons;
  window.addEventListener('pageshow',refreshPost);
  setInterval(refreshDay,30000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay()});
@@ -2953,9 +3315,9 @@ function feelings(){
  choices(say('此刻，哪一句更像你？','How do you feel?'),4,[
   [2,'我有些焦虑','I feel anxious','月下呼吸 · 一分钟','Breathe for one minute',breathe],
   [3,'我有些难过','I feel sad','去树洞，说说心事','Write in a quiet space',()=>{intention='sad';openSection(3)}],
-  [7,'我放不下一个人','I miss someone','给未来的自己写一封信','Write to your future self',mail],
+  [6,themes[0][0],translations[themes[0][0]],'写下想念，随水放下','Write and let go',()=>writeTheme(0)],
   [0,'我有些迷茫','I feel unsure','带着问题，抽一支莲花签','Draw a lotus with a question in mind',()=>{intention='unsure';verse()}],
-  [6,'我只想静一静','I need some quiet','随缘读一首小偈','Read a short verse',readVerse],
+  [8,'我只想静一静','I need some quiet','随缘读一首小偈','Read a short verse',readVerse],
   [5,'我今天很开心','I feel happy','把这一刻记进手记','Save this moment in your journal',()=>{mood();$('.chip').click()}]
  ],'<button id="justLake" class="returnLink">'+say('什么都不做，看看月亮','Just watch the moon')+'</button>')
  click('justLake',()=>{finish();toggleQuiet()})
